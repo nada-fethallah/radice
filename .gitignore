@@ -1,0 +1,15 @@
+# Raw source brochures & heavy unreferenced documents (>100MB GitHub limit)
+Projets/
+assets/docs/*.pdf
+Compositions/
+*.docx
+*.pptx
+
+# Local helper scripts & editor/agent metadata
+*.ps1
+binaa_btns_dump.json
+.antigravity-context.json
+.agent/
+.vscode/
+.DS_Store
+Thumbs.db

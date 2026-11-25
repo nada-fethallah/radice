@@ -1,0 +1,2650 @@
+/* ==========================================================================
+   RADICE PROMOTION IMMOBILIÈRE - FEUILLE DE STYLE PRINCIPALE
+   Design System & Style Référence : https://binaaeaglehills.com/
+   Couleurs Officielles CDC : #19255A (Bleu Navy), #CBA36F (Or/Beige), #FFFFFF (Blanc)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap');
+
+:root {
+  /* Charte Graphique Officielle RADICE */
+  --radice-navy: #19255A;
+  --radice-navy-dark: #0F1738;
+  --radice-navy-deep: #0A0F24;
+  --radice-gold: #CBA36F;
+  --radice-gold-light: #E2C79D;
+  --radice-gold-dark: #A9834F;
+  --radice-white: #FFFFFF;
+
+  /* Teintes Neutres Haut Standing (Binaa Eagle Hills inspiration) */
+  --ink: #0C0D0E;
+  --ink-soft: #1E2024;
+  --muted: rgba(12, 13, 14, 0.62);
+  --muted-light: rgba(255, 255, 255, 0.75);
+  --line-light: rgba(255, 255, 255, 0.18);
+  --line-dark: rgba(12, 13, 14, 0.08);
+  --line-gold: rgba(203, 163, 111, 0.35);
+  --panel-light: #FAF8F5;
+  --panel-sand: #F3EFE8;
+  --panel-stone: #EAE5DC;
+  --card-bg: #FFFFFF;
+  --overlay-hero: linear-gradient(180deg, rgba(10, 15, 36, 0.65) 0%, rgba(15, 23, 56, 0.45) 50%, rgba(10, 15, 36, 0.85) 100%);
+  --overlay-soft: linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.7) 100%);
+
+  /* Typographies */
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-body: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-arabic: 'Tajawal', 'Jost', sans-serif;
+
+  /* Dimensions & Spacings */
+  --header-h: 104px;
+  --header-h-scrolled: 80px;
+  --container-max: 1380px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  /* Transitions */
+  --ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-fast: 0.2s var(--ease);
+  --transition-normal: 0.35s var(--ease);
+  --transition-slow: 0.6s var(--ease);
+}
+
+/* ==========================================================================
+   RESET & BASICS
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--panel-light);
+  color: var(--ink);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+body[dir="rtl"] {
+  font-family: var(--font-arabic);
+  text-align: right;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+/* ==========================================================================
+   HEADER & NAVIGATION — HAUTE ARCHITECTURE (Style Eagle Hills / RADICE Prestige)
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-h);
+  z-index: 1000;
+  color: var(--radice-white);
+  background: linear-gradient(180deg, rgba(10, 15, 36, 0.75) 0%, rgba(10, 15, 36, 0.35) 60%, rgba(10, 15, 36, 0) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background-color var(--transition-normal),
+              height var(--transition-normal),
+              color var(--transition-normal),
+              border-color var(--transition-normal),
+              box-shadow var(--transition-normal);
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 15, 36, 0.6) 0%, rgba(10, 15, 36, 0) 100%);
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+  z-index: -1;
+}
+
+/* État scrolled / fond blanc prestigieux */
+.site-header.is-scrolled {
+  height: var(--header-h-scrolled);
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: var(--radice-navy);
+  border-bottom: 1px solid rgba(203, 163, 111, 0.32);
+  box-shadow: 0 12px 35px -8px rgba(25, 37, 90, 0.08), 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.site-header.is-scrolled::before {
+  opacity: 0;
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem;
+}
+
+/* Logo */
+.header-logo {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  flex-shrink: 0;
+  transition: height var(--transition-normal), transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.header-logo:hover {
+  transform: scale(1.02);
+  opacity: 0.95;
+}
+
+.header-logo img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+.header-logo .logo-dark {
+  display: none;
+}
+
+.header-logo .logo-light {
+  display: block;
+}
+
+.site-header.is-scrolled .header-logo .logo-light {
+  display: none;
+}
+
+.site-header.is-scrolled .header-logo .logo-dark {
+  display: block;
+}
+
+.site-header.is-scrolled .header-logo {
+  height: 42px;
+}
+
+/* Navigation principale */
+.header-nav {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 1.85rem;
+  height: 100%;
+  list-style: none;
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: inherit;
+  padding: 0.5rem 0;
+  transition: color var(--transition-fast);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  height: 2px;
+  background-color: var(--radice-gold);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--transition-normal);
+}
+
+.nav-link:hover {
+  color: var(--radice-gold);
+}
+
+.nav-link:hover::after,
+.nav-item.active .nav-link::after {
+  transform: scaleX(1);
+}
+
+body[dir="rtl"] .nav-link::after {
+  transform-origin: center;
+}
+
+/* Chevron */
+.nav-link svg {
+  width: 10px;
+  height: 10px;
+  transition: transform var(--transition-normal), stroke var(--transition-fast);
+}
+
+.nav-item:hover .nav-link svg {
+  transform: rotate(180deg);
+  stroke: var(--radice-gold);
+}
+
+/* ==========================================================================
+   MEGA-DROPDOWN "NOS RÉSIDENCES" (Portfolio Haute Couture)
+   ========================================================================== */
+.mega-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(14px);
+  width: 720px;
+  max-width: 95vw;
+  background-color: var(--radice-white);
+  color: var(--ink);
+  box-shadow: 0 28px 65px rgba(10, 15, 36, 0.18), 0 4px 14px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(203, 163, 111, 0.28);
+  border-top: 3px solid var(--radice-gold);
+  border-radius: 0 0 12px 12px;
+  padding: 1.5rem 1.75rem 1.25rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-normal), transform var(--transition-normal), visibility var(--transition-normal);
+  z-index: 1050;
+}
+
+.nav-item:hover .mega-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Header strip inside dropdown */
+.mega-dropdown-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.mega-header-tag {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--radice-navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mega-header-tag::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--radice-gold);
+}
+
+.mega-header-link {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--radice-gold-dark);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.mega-header-link:hover {
+  color: var(--radice-navy);
+  transform: translateX(3px);
+}
+
+body[dir="rtl"] .mega-header-link:hover {
+  transform: translateX(-3px);
+}
+
+.dropdown-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.dropdown-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #faf9f6;
+  border-radius: 8px;
+  border: 1px solid rgba(12, 13, 14, 0.08);
+  overflow: hidden;
+  text-decoration: none;
+  transition: all var(--transition-normal);
+}
+
+.dropdown-card:hover {
+  border-color: var(--radice-gold);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(25, 37, 90, 0.09);
+  background-color: #ffffff;
+}
+
+.dropdown-card-img {
+  position: relative;
+  width: 100%;
+  height: 135px;
+  overflow: hidden;
+  background-color: #0c152f;
+}
+
+.dropdown-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow), filter var(--transition-normal);
+  filter: saturate(0.92);
+}
+
+.dropdown-card:hover .dropdown-card-img img {
+  transform: scale(1.06);
+  filter: saturate(1.05);
+}
+
+.dropdown-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: rgba(25, 37, 90, 0.92);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: #fff;
+  border: 1px solid rgba(203, 163, 111, 0.6);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 4px 9px;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+
+.dropdown-badge.badge-gold {
+  background-color: var(--radice-gold);
+  color: var(--radice-navy-deep);
+  border-color: var(--radice-gold);
+}
+
+body[dir="rtl"] .dropdown-badge {
+  left: auto;
+  right: 10px;
+}
+
+.dropdown-card-body {
+  padding: 1rem 1.15rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.dropdown-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.6875rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.dropdown-card-meta .meta-types {
+  color: var(--radice-gold-dark);
+  font-weight: 600;
+}
+
+.dropdown-card-body h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--radice-navy);
+  margin: 0.1rem 0;
+  letter-spacing: -0.01em;
+}
+
+.dropdown-card-body p {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-bottom: 0.35rem;
+}
+
+.dropdown-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--radice-gold-dark);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: auto;
+  transition: color var(--transition-fast), gap var(--transition-fast);
+}
+
+.dropdown-link-arrow svg {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  transition: transform var(--transition-fast);
+}
+
+.dropdown-card:hover .dropdown-link-arrow {
+  color: var(--radice-navy);
+  gap: 9px;
+}
+
+.dropdown-card:hover .dropdown-link-arrow svg {
+  transform: translate(2px, -2px);
+}
+
+body[dir="rtl"] .dropdown-card:hover .dropdown-link-arrow svg {
+  transform: translate(-2px, -2px);
+}
+
+/* Footer strip in mega-menu */
+.mega-dropdown-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  margin-top: 1.15rem;
+  border-top: 1px solid var(--line-dark);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.mega-footer-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mega-footer-item svg {
+  width: 15px;
+  height: 15px;
+  stroke: var(--radice-gold);
+  flex-shrink: 0;
+}
+
+.mega-footer-item strong {
+  color: var(--radice-navy);
+}
+
+.mega-footer-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--radice-navy);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.mega-footer-phone svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--radice-gold);
+}
+
+.mega-footer-phone:hover {
+  color: var(--radice-gold);
+}
+
+/* ==========================================================================
+   HEADER ACTIONS (Concierge Hotline, Lang Switcher, CTA, Burger)
+   ========================================================================== */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* Concierge Phone Pill */
+.header-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: inherit;
+  text-decoration: none;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: all var(--transition-fast);
+}
+
+.header-phone:hover {
+  background-color: rgba(203, 163, 111, 0.18);
+  border-color: var(--radice-gold);
+  color: var(--radice-gold);
+}
+
+.site-header.is-scrolled .header-phone {
+  color: var(--radice-navy);
+  background-color: #f6f5f0;
+  border-color: rgba(25, 37, 90, 0.12);
+}
+
+.site-header.is-scrolled .header-phone:hover {
+  background-color: #ebe7dc;
+  border-color: var(--radice-gold);
+  color: var(--radice-navy);
+}
+
+.phone-icon {
+  width: 13px;
+  height: 13px;
+  stroke: var(--radice-gold);
+}
+
+.phone-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #25d366;
+  box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+  animation: pulseGreen 2s infinite;
+}
+
+@keyframes pulseGreen {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+/* Lang Switcher */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: all var(--transition-fast);
+}
+
+.site-header.is-scrolled .lang-switcher {
+  background-color: #f6f5f0;
+  border-color: rgba(25, 37, 90, 0.12);
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 2px 7px;
+  border-radius: 999px;
+  opacity: 0.65;
+  transition: all var(--transition-fast);
+}
+
+.lang-btn.active,
+.lang-btn:hover {
+  opacity: 1;
+  color: var(--radice-gold);
+  font-weight: 700;
+}
+
+.site-header.is-scrolled .lang-btn.active {
+  color: var(--radice-navy);
+  background-color: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.lang-divider {
+  opacity: 0.35;
+  font-size: 0.7rem;
+}
+
+/* Header CTA Button */
+.btn-header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 1.5rem;
+  height: 44px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--radice-white);
+  border: 1px solid rgba(203, 163, 111, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all var(--transition-normal);
+}
+
+.btn-header-cta:hover {
+  background-color: var(--radice-gold);
+  border-color: var(--radice-gold);
+  color: var(--radice-navy-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(203, 163, 111, 0.4);
+}
+
+.site-header.is-scrolled .btn-header-cta {
+  background-color: var(--radice-navy);
+  color: var(--radice-white);
+  border-color: var(--radice-navy);
+}
+
+.site-header.is-scrolled .btn-header-cta:hover {
+  background-color: var(--radice-gold);
+  border-color: var(--radice-gold);
+  color: var(--radice-navy-deep);
+  box-shadow: 0 8px 22px rgba(203, 163, 111, 0.35);
+}
+
+.cta-arrow {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--transition-fast);
+}
+
+.btn-header-cta:hover .cta-arrow {
+  transform: translate(3px, -3px);
+}
+
+body[dir="rtl"] .btn-header-cta:hover .cta-arrow {
+  transform: translate(-3px, -3px);
+}
+
+/* Boutons CTA Style Eagle Hills */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 1.75rem;
+  height: 46px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: var(--radius-xs);
+  transition: all var(--transition-normal);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn svg {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--transition-fast);
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+body[dir="rtl"] .btn:hover svg {
+  transform: translateX(-3px);
+}
+
+.btn-outline-white {
+  color: var(--radice-white);
+  border: 1px solid var(--radice-white);
+  background: transparent;
+}
+
+.btn-outline-white:hover {
+  background: var(--radice-white);
+  color: var(--radice-navy);
+}
+
+.site-header.is-scrolled .btn-outline-white {
+  color: var(--radice-navy);
+  border-color: var(--radice-navy);
+}
+
+.site-header.is-scrolled .btn-outline-white:hover {
+  background: var(--radice-navy);
+  color: var(--radice-white);
+}
+
+.btn-primary-gold {
+  background-color: var(--radice-gold);
+  color: var(--radice-navy-deep);
+  border: 1px solid var(--radice-gold);
+  font-weight: 600;
+}
+
+.btn-primary-gold:hover {
+  background-color: var(--radice-gold-light);
+  border-color: var(--radice-gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(203, 163, 111, 0.35);
+}
+
+.btn-primary-navy {
+  background-color: var(--radice-navy);
+  color: var(--radice-white);
+  border: 1px solid var(--radice-navy);
+}
+
+.btn-primary-navy:hover {
+  background-color: var(--radice-gold);
+  border-color: var(--radice-gold);
+  color: var(--radice-navy-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(25, 37, 90, 0.25);
+}
+
+.btn-ghost-gold {
+  color: var(--radice-gold);
+  border: 1px solid var(--radice-gold);
+  background: transparent;
+}
+
+.btn-ghost-gold:hover {
+  background: var(--radice-gold);
+  color: var(--radice-navy);
+}
+
+/* Burger Toggle Mobile */
+.burger-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  padding: 10px;
+  cursor: pointer;
+  color: inherit;
+  transition: all var(--transition-fast);
+}
+
+.burger-btn:hover {
+  border-color: var(--radice-gold);
+}
+
+.site-header.is-scrolled .burger-btn {
+  border-color: rgba(25, 37, 90, 0.15);
+  color: var(--radice-navy);
+}
+
+.burger-bar {
+  display: block;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 2px;
+  transition: transform var(--transition-fast), width var(--transition-fast), opacity var(--transition-fast);
+}
+
+.burger-bar:nth-child(1) { width: 22px; }
+.burger-bar:nth-child(2) { width: 16px; }
+.burger-bar:nth-child(3) { width: 20px; }
+
+.burger-btn:hover .burger-bar {
+  background-color: var(--radice-gold);
+  width: 22px;
+}
+
+.burger-btn.is-active .burger-bar:nth-child(1) {
+  width: 22px;
+  transform: translateY(8px) rotate(45deg);
+}
+
+.burger-btn.is-active .burger-bar:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.burger-btn.is-active .burger-bar:nth-child(3) {
+  width: 22px;
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ==========================================================================
+   HERO SLIDER IMMERSIF (Sections & CDC 6.1)
+   Slide 1: RADICE Institutionnel
+   Slide 2: Résidence Liberté
+   Slide 3: Résidence Renaissance
+   ========================================================================== */
+.hero-slider-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+  background-color: var(--radice-navy-deep);
+}
+
+.slider-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s var(--ease), visibility 1s var(--ease);
+  z-index: 1;
+}
+
+.slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+/* Arrière-plans Médias (Vidéo / Image 4K) */
+.slide-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.slide-media img,
+.slide-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 7s ease-out;
+}
+
+.slide.is-active .slide-media img,
+.slide.is-active .slide-media video {
+  transform: scale(1);
+}
+
+.slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--overlay-hero);
+  z-index: 1;
+}
+
+/* Contenu textuel Slide */
+.slide-content-wrap {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  color: var(--radice-white);
+  padding-top: var(--header-h);
+}
+
+.slide-content {
+  max-width: 820px;
+}
+
+.slide-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--radice-gold);
+  margin-bottom: 1.25rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s var(--ease) 0.2s, transform 0.8s var(--ease) 0.2s;
+}
+
+.slide-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  background-color: var(--radice-gold);
+}
+
+.slide-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.25rem;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s var(--ease) 0.35s, transform 0.8s var(--ease) 0.35s;
+}
+
+.slide-subtitle {
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--muted-light);
+  margin-bottom: 2rem;
+  max-width: 680px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s var(--ease) 0.5s, transform 0.8s var(--ease) 0.5s;
+}
+
+/* Specs pills pour les slides résidences */
+.slide-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 2.25rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s var(--ease) 0.6s, transform 0.8s var(--ease) 0.6s;
+}
+
+.spec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 6px 14px;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--radice-white);
+  border-radius: var(--radius-xs);
+}
+
+.spec-pill svg {
+  width: 14px;
+  height: 14px;
+  color: var(--radice-gold);
+}
+
+.slide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s var(--ease) 0.7s, transform 0.8s var(--ease) 0.7s;
+}
+
+/* Animations à l'activation */
+.slide.is-active .slide-eyebrow,
+.slide.is-active .slide-title,
+.slide.is-active .slide-subtitle,
+.slide.is-active .slide-specs,
+.slide.is-active .slide-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Contrôles du Slider (Style Binaa Eagle Hills) */
+.slider-controls {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  color: var(--radice-white);
+}
+
+.slider-controls-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+/* Barre de progression des slides */
+.slider-pagination {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pagination-item {
+  position: relative;
+  width: 80px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color var(--transition-fast);
+}
+
+.pagination-item::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  background-color: var(--radice-gold);
+  transition: width 0.1s linear;
+}
+
+.pagination-item.is-active::after {
+  width: 100%;
+}
+
+.pagination-item.is-animating::after {
+  animation: progressFill 6.5s linear forwards;
+}
+
+@keyframes progressFill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* Compteur de slides */
+.slider-counter {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  letter-spacing: 0.1em;
+}
+
+.counter-current {
+  color: var(--radice-gold);
+  font-weight: 600;
+}
+
+.counter-separator {
+  opacity: 0.4;
+  font-size: 0.875rem;
+}
+
+.counter-total {
+  opacity: 0.65;
+  font-size: 0.875rem;
+}
+
+/* Flèches de navigation */
+.slider-arrows {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.arrow-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--radice-white);
+  border-radius: var(--radius-xs);
+  transition: all var(--transition-fast);
+}
+
+.arrow-btn:hover {
+  background-color: var(--radice-white);
+  color: var(--radice-navy);
+  border-color: var(--radice-white);
+}
+
+.arrow-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ==========================================================================
+   SECTION PRÉSENTATION INSTITUTIONNELLE (CDC 6.1.2)
+   "L'architecture qui revient à l'essentiel"
+   ========================================================================== */
+.section-about {
+  padding: 8rem 0;
+  background-color: var(--panel-light);
+  position: relative;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.about-header-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--radice-gold);
+  margin-bottom: 1.5rem;
+}
+
+.about-header-tag::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background-color: var(--radice-gold);
+}
+
+.about-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 500;
+  color: var(--radice-navy);
+  line-height: 1.25;
+  margin-bottom: 1.75rem;
+}
+
+.about-lead {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+}
+
+.about-text {
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+}
+
+/* Citation manifest */
+.about-quote {
+  border-left: 2px solid var(--radice-gold);
+  padding-left: 1.5rem;
+  margin-bottom: 2.5rem;
+  font-style: italic;
+  color: var(--radice-navy);
+  font-size: 1.05rem;
+}
+
+body[dir="rtl"] .about-quote {
+  border-left: none;
+  border-right: 2px solid var(--radice-gold);
+  padding-left: 0;
+  padding-right: 1.5rem;
+}
+
+/* Statistiques de Prestige */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line-dark);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: var(--radice-navy);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Visuel Asymétrique Prestige */
+.about-visual {
+  position: relative;
+}
+
+.about-img-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  box-shadow: 0 24px 50px rgba(25, 37, 90, 0.12);
+}
+
+.about-img-frame img {
+  width: 100%;
+  height: 560px;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.about-img-frame:hover img {
+  transform: scale(1.04);
+}
+
+/* Badge Flottant Signature */
+.about-floating-card {
+  position: absolute;
+  bottom: -30px;
+  left: -40px;
+  background-color: var(--radice-navy);
+  color: var(--radice-white);
+  padding: 1.75rem;
+  max-width: 260px;
+  border-radius: var(--radius-xs);
+  box-shadow: 0 16px 36px rgba(10, 15, 36, 0.25);
+  border-left: 3px solid var(--radice-gold);
+}
+
+body[dir="rtl"] .about-floating-card {
+  left: auto;
+  right: -40px;
+  border-left: none;
+  border-right: 3px solid var(--radice-gold);
+}
+
+.floating-icon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 0.75rem;
+}
+
+.floating-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--radice-gold);
+  margin-bottom: 4px;
+}
+
+.floating-desc {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted-light);
+}
+
+/* ==========================================================================
+   SECTION RÉSIDENCES PHARES (CDC 6.1.3 & 6.3)
+   Liberté & Renaissance
+   ========================================================================== */
+.section-residences {
+  padding: 8rem 0;
+  background-color: var(--radice-white);
+  position: relative;
+}
+
+.section-head-center {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 5rem;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--radice-gold);
+  margin-bottom: 1rem;
+}
+
+.section-main-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3.25rem);
+  font-weight: 500;
+  color: var(--radice-navy);
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+}
+
+.section-desc {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* Grille des Deux Résidences */
+.residences-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem;
+}
+
+.residence-card {
+  background-color: var(--panel-light);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  border: 1px solid var(--line-dark);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+}
+
+.residence-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 50px rgba(25, 37, 90, 0.1);
+  border-color: var(--radice-gold);
+}
+
+.residence-image-box {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+}
+
+.residence-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.residence-card:hover .residence-image-box img {
+  transform: scale(1.06);
+}
+
+.residence-status {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background-color: var(--radice-navy);
+  color: var(--radice-gold);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: var(--radius-xs);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+body[dir="rtl"] .residence-status {
+  left: auto;
+  right: 18px;
+}
+
+.residence-location-badge {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(10, 15, 36, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--radice-white);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  padding: 5px 12px;
+  border-radius: var(--radius-xs);
+}
+
+body[dir="rtl"] .residence-location-badge {
+  left: auto;
+  right: 18px;
+}
+
+.residence-location-badge svg {
+  width: 13px;
+  height: 13px;
+  color: var(--radice-gold);
+}
+
+/* Corps de la carte Résidence */
+.residence-card-content {
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.residence-tagline {
+  font-size: 0.8125rem;
+  font-style: italic;
+  color: var(--radice-gold-dark);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.residence-name {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--radice-navy);
+  margin-bottom: 1rem;
+}
+
+.residence-brief {
+  font-size: 0.9375rem;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 1.75rem;
+}
+
+/* Grille de caractéristiques techniques (CDC) */
+.specs-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+  margin-bottom: 1.75rem;
+}
+
+.spec-meta-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-meta-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.spec-meta-value {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--radice-navy);
+}
+
+/* Points forts / équipements */
+.residence-perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 2rem;
+}
+
+.perk-tag {
+  font-size: 0.725rem;
+  background-color: var(--radice-white);
+  border: 1px solid var(--line-dark);
+  color: var(--ink-soft);
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+}
+
+/* Actions de la carte */
+.residence-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+}
+
+.btn-download-pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--radice-navy);
+  transition: color var(--transition-fast);
+}
+
+.btn-download-pdf:hover {
+  color: var(--radice-gold);
+}
+
+.btn-download-pdf svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ==========================================================================
+   SECTION RÉASSURANCE & VALEURS (CDC 6.1.4)
+   Standing, Sécurité, Emplacement
+   ========================================================================== */
+.section-reassurance {
+  padding: 8rem 0;
+  background-color: var(--radice-navy);
+  color: var(--radice-white);
+  position: relative;
+  overflow: hidden;
+}
+
+.section-reassurance::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(203, 163, 111, 0.12) 0%, rgba(25, 37, 90, 0) 70%);
+  pointer-events: none;
+}
+
+.reassurance-head {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 5rem;
+}
+
+.reassurance-head .section-main-title {
+  color: var(--radice-white);
+}
+
+.reassurance-head .section-desc {
+  color: var(--muted-light);
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.pillar-card {
+  padding: 2.5rem 1.75rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-xs);
+  transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+}
+
+.pillar-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--radice-gold);
+  transform: translateY(-6px);
+}
+
+.pillar-icon-box {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(203, 163, 111, 0.15);
+  border: 1px solid var(--radice-gold);
+  border-radius: var(--radius-xs);
+  color: var(--radice-gold);
+  margin-bottom: 1.75rem;
+}
+
+.pillar-icon-box svg {
+  width: 26px;
+  height: 26px;
+}
+
+.pillar-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 0.85rem;
+  color: var(--radice-white);
+}
+
+.pillar-text {
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: var(--muted-light);
+}
+
+/* ==========================================================================
+   SECTION "ENREGISTREZ VOTRE INTÉRÊT" (Style Binaa Eagle Hills .binaa-register)
+   Lead Generation & Prise de contact
+   ========================================================================== */
+.section-register {
+  padding: 8rem 0;
+  background-color: var(--panel-sand);
+  position: relative;
+}
+
+.register-card-wrapper {
+  background-color: var(--radice-white);
+  border-radius: var(--radius-xs);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--line-gold);
+  overflow: hidden;
+}
+
+.register-layout {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+}
+
+/* Colonne Gauche / Éditorial */
+.register-info-col {
+  background: var(--radice-navy);
+  color: var(--radice-white);
+  padding: 4.5rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.register-info-col::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30z' fill='%23CBA36F' fill-opacity='0.02'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.register-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--radice-gold);
+  margin-bottom: 1.25rem;
+}
+
+.register-main-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.25;
+  margin-bottom: 1.5rem;
+  color: var(--radice-white);
+}
+
+.register-subtext {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--muted-light);
+  margin-bottom: 2.5rem;
+}
+
+.register-direct-contact {
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.direct-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.875rem;
+  color: var(--radice-white);
+}
+
+.direct-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(203, 163, 111, 0.15);
+  border: 1px solid var(--radice-gold);
+  border-radius: var(--radius-xs);
+  color: var(--radice-gold);
+  flex-shrink: 0;
+}
+
+.direct-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Colonne Droite / Formulaire Binaa Eagle Hills */
+.register-form-col {
+  padding: 4.5rem 3.5rem;
+  background-color: var(--radice-white);
+}
+
+.binaa-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.form-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 0.725rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.form-group label span.req {
+  color: #D32F2F;
+}
+
+.binaa-input,
+.binaa-select,
+.binaa-textarea {
+  width: 100%;
+  padding: 14px 16px;
+  background-color: var(--panel-light);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-xs);
+  color: var(--ink);
+  font-size: 0.875rem;
+  transition: all var(--transition-fast);
+  outline: none;
+}
+
+.binaa-input:focus,
+.binaa-select:focus,
+.binaa-textarea:focus {
+  border-color: var(--radice-gold);
+  background-color: var(--radice-white);
+  box-shadow: 0 0 0 3px rgba(203, 163, 111, 0.18);
+}
+
+.phone-input-wrap {
+  display: flex;
+  gap: 8px;
+}
+
+.country-code-select {
+  width: 110px;
+  flex-shrink: 0;
+  padding: 14px 10px;
+  background-color: var(--panel-light);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-xs);
+  font-size: 0.8125rem;
+}
+
+/* Checkboxes consentements */
+.checkbox-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 0.5rem;
+}
+
+.binaa-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.binaa-checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--radice-navy);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.privacy-link {
+  color: var(--radice-gold-dark);
+  text-decoration: underline;
+}
+
+/* Bouton Soumission */
+.btn-submit-lead {
+  width: 100%;
+  height: 54px;
+  background-color: var(--radice-navy);
+  color: var(--radice-white);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: 1px solid var(--radice-navy);
+  border-radius: var(--radius-xs);
+  transition: all var(--transition-normal);
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.btn-submit-lead:hover {
+  background-color: var(--radice-gold);
+  border-color: var(--radice-gold);
+  color: var(--radice-navy-deep);
+  box-shadow: 0 10px 24px rgba(203, 163, 111, 0.3);
+}
+
+.form-response-msg {
+  display: none;
+  padding: 14px 18px;
+  font-size: 0.85rem;
+  border-radius: var(--radius-xs);
+  margin-top: 1rem;
+}
+
+.form-response-msg.is-success {
+  display: block;
+  background-color: #E8F5E9;
+  border: 1px solid #4CAF50;
+  color: #1B5E20;
+}
+
+.form-response-msg.is-error {
+  display: block;
+  background-color: #FFEBEE;
+  border: 1px solid #F44336;
+  color: #B71C1C;
+}
+
+/* ==========================================================================
+   FOOTER DE PRESTIGE (CDC 6.1.5)
+   Coordonnées, Localisation Belgaïd, Réseaux
+   ========================================================================== */
+.site-footer {
+  background-color: var(--radice-navy-deep);
+  color: var(--radice-white);
+  padding: 6rem 0 2rem;
+  position: relative;
+  border-top: 1px solid var(--line-gold);
+}
+
+.footer-main-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+  gap: 3.5rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-logo {
+  height: 48px;
+  margin-bottom: 1.5rem;
+}
+
+.footer-logo img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+.footer-slogan {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--muted-light);
+  margin-bottom: 1.75rem;
+  max-width: 320px;
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.social-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-xs);
+  color: var(--radice-white);
+  transition: all var(--transition-fast);
+}
+
+.social-icon-btn:hover {
+  background-color: var(--radice-gold);
+  border-color: var(--radice-gold);
+  color: var(--radice-navy-deep);
+  transform: translateY(-2px);
+}
+
+.social-icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.footer-col-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--radice-gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.footer-link {
+  font-size: 0.85rem;
+  color: var(--muted-light);
+  transition: color var(--transition-fast), padding var(--transition-fast);
+}
+
+.footer-link:hover {
+  color: var(--radice-gold);
+  padding-left: 6px;
+}
+
+body[dir="rtl"] .footer-link:hover {
+  padding-left: 0;
+  padding-right: 6px;
+}
+
+/* Coordonnées officielles CDC */
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: var(--muted-light);
+  line-height: 1.6;
+}
+
+.footer-contact-item svg {
+  width: 18px;
+  height: 18px;
+  color: var(--radice-gold);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.footer-contact-item a:hover {
+  color: var(--radice-gold);
+}
+
+/* Footer Bottom Bar */
+.footer-bottom {
+  padding-top: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.775rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.footer-legal-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-legal-links a:hover {
+  color: var(--radice-gold);
+}
+
+/* ==========================================================================
+   BOUTON WHATSAPP FLOTTANT (CDC 7.3)
+   Concierge officiel Radice
+   ========================================================================== */
+.floating-whatsapp {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 990;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #25D366;
+  color: #FFFFFF;
+  padding: 12px 20px;
+  border-radius: 50px;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: all var(--transition-normal);
+}
+
+body[dir="rtl"] .floating-whatsapp {
+  right: auto;
+  left: 30px;
+}
+
+.floating-whatsapp:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 12px 30px rgba(37, 211, 102, 0.5);
+}
+
+.floating-whatsapp svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+/* ==========================================================================
+   MODAL DE RENDEZ-VOUS / BROCHURE RAPIDE
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(10, 15, 36, 0.8);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-normal);
+}
+
+.modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-container {
+  background-color: var(--radice-white);
+  border-radius: var(--radius-xs);
+  width: 100%;
+  max-width: 580px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+  position: relative;
+  overflow: hidden;
+  transform: translateY(20px);
+  transition: transform var(--transition-normal);
+}
+
+.modal-overlay.is-open .modal-container {
+  transform: translateY(0);
+}
+
+.modal-header {
+  padding: 1.75rem 2rem;
+  background-color: var(--radice-navy);
+  color: var(--radice-white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--radice-white);
+}
+
+.modal-close-btn {
+  color: var(--radice-white);
+  font-size: 1.5rem;
+  line-height: 1;
+  opacity: 0.7;
+  transition: opacity var(--transition-fast);
+}
+
+.modal-close-btn:hover {
+  opacity: 1;
+}
+
+.modal-body {
+  padding: 2rem;
+}
+
+/* ==========================================================================
+   MENU TIROIR MOBILE (Off-Canvas Drawer Haute Couture)
+   ========================================================================== */
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-normal), visibility var(--transition-normal);
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(10, 15, 36, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.drawer-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 380px;
+  max-width: 90%;
+  background: linear-gradient(180deg, #0b1129 0%, #080d20 100%);
+  color: var(--radice-white);
+  padding: 2.25rem 2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  border-left: 1px solid rgba(203, 163, 111, 0.25);
+  box-shadow: -15px 0 50px rgba(0, 0, 0, 0.4);
+  transform: translateX(100%);
+  transition: transform var(--transition-normal);
+  z-index: 2;
+}
+
+body[dir="rtl"] .drawer-panel {
+  right: auto;
+  left: 0;
+  border-left: none;
+  border-right: 1px solid rgba(203, 163, 111, 0.25);
+  transform: translateX(-100%);
+}
+
+.mobile-drawer.is-open .drawer-panel {
+  transform: translateX(0);
+}
+
+.drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.drawer-logo {
+  height: 38px;
+  display: block;
+}
+
+.drawer-logo img {
+  height: 100%;
+  width: auto;
+}
+
+.drawer-close-btn {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  color: var(--radice-white);
+  font-size: 1.5rem;
+  cursor: pointer;
+  line-height: 1;
+  transition: all var(--transition-fast);
+}
+
+.drawer-close-btn:hover {
+  background-color: var(--radice-gold);
+  border-color: var(--radice-gold);
+  color: var(--radice-navy-deep);
+  transform: rotate(90deg);
+}
+
+.drawer-location-tag {
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--radice-gold);
+  margin-top: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.drawer-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--radice-white);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.drawer-link-num {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--radice-gold);
+}
+
+.drawer-link:hover,
+.drawer-link.active {
+  color: var(--radice-gold);
+  padding-left: 6px;
+}
+
+body[dir="rtl"] .drawer-link:hover,
+body[dir="rtl"] .drawer-link.active {
+  padding-left: 0;
+  padding-right: 6px;
+}
+
+/* Accordion Residences in Mobile Drawer */
+.drawer-accordion {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.drawer-accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.drawer-accordion-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--radice-white);
+}
+
+.drawer-accordion-chevron {
+  width: 14px;
+  height: 14px;
+  stroke: var(--radice-gold);
+  transition: transform var(--transition-normal);
+}
+
+.drawer-accordion.is-expanded .drawer-accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.drawer-accordion-body {
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.5rem 0 1rem 1.85rem;
+}
+
+body[dir="rtl"] .drawer-accordion-body {
+  padding-left: 0;
+  padding-right: 1.85rem;
+}
+
+.drawer-accordion.is-expanded .drawer-accordion-body {
+  display: flex;
+}
+
+.drawer-residence-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--radice-white);
+  transition: all var(--transition-fast);
+}
+
+.drawer-residence-card:hover {
+  background: rgba(203, 163, 111, 0.12);
+  border-color: var(--radice-gold);
+}
+
+.drawer-residence-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.drawer-residence-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.drawer-residence-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.drawer-residence-info .residence-badge {
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--radice-gold);
+}
+
+.drawer-residence-info strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.drawer-residence-info span {
+  font-size: 0.6875rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Drawer Bottom Area */
+.drawer-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.drawer-quick-contacts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.drawer-contact-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: var(--radice-white);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.drawer-contact-item svg {
+  width: 15px;
+  height: 15px;
+  stroke: var(--radice-gold);
+}
+
+.drawer-contact-item:hover {
+  background: var(--radice-gold);
+  border-color: var(--radice-gold);
+  color: var(--radice-navy-deep);
+}
+
+.drawer-contact-item:hover svg {
+  stroke: var(--radice-navy-deep);
+}
+
+.drawer-lang-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.drawer-lang-wrap .lang-switcher {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 6px 16px;
+}
+
+.drawer-cta-btn {
+  height: 48px;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (Breakpoints)
+   ========================================================================== */
+@media (max-width: 1200px) {
+  .nav-list {
+    gap: 1.25rem;
+  }
+  .header-phone .phone-text {
+    display: none;
+  }
+  .header-phone {
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .header-nav {
+    display: none;
+  }
+  .header-phone {
+    display: none;
+  }
+  .burger-btn {
+    display: flex;
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  .about-img-frame img {
+    height: 440px;
+  }
+  .about-floating-card {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    margin-top: -30px;
+    margin-left: 20px;
+  }
+  body[dir="rtl"] .about-floating-card {
+    margin-left: 0;
+    margin-right: 20px;
+  }
+  .residences-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-main-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .register-layout {
+    grid-template-columns: 1fr;
+  }
+  .register-info-col,
+  .register-form-col {
+    padding: 3rem 2rem;
+  }
+  .slider-controls-inner {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .pagination-item {
+    width: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-h: 80px;
+  }
+  .slide-title {
+    font-size: 2.25rem;
+  }
+  .slide-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .slide-actions .btn {
+    width: 100%;
+  }
+  .stats-strip {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .footer-main-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+  .floating-whatsapp span {
+    display: none;
+  }
+  .floating-whatsapp {
+    padding: 14px;
+    border-radius: 50%;
+  }
+}

@@ -1,0 +1,1362 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Carrière et opportunités d'emploi chez RADICE Promotion Immobilière — Rejoignez une équipe d'architectes et de bâtisseurs passionnés.">
+  <title>Carrière & Recrutement | RADICE Promotion Immobilière</title>
+  <link rel="icon" type="image/svg+xml" href="assets/symbol-navy.svg" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/svg+xml" href="assets/symbol-white.svg" media="(prefers-color-scheme: dark)">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Jost:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --blue: #19255A;
+      --gold: #CBA36F;
+      --white: #ffffff;
+      --pale: #f6f5f1;
+      --text: #222634;
+      --muted: #727784;
+      --line: #e9e7e1;
+      --header-h: 96px;
+      --header-h-scrolled: 82px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      letter-spacing: 0.005em;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    h1, h2, h3, .job-card h3 {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      letter-spacing: -0.04em;
+    }
+
+    h2 { font-size: clamp(30px, 3.8vw, 48px); font-weight: 600; line-height: 1.15; margin: 0 0 20px; color: var(--blue); }
+    h3 { font-size: 20px; font-weight: 600; margin: 0 0 10px; color: var(--blue); }
+    section { padding: clamp(56px, 7vw, 96px) max(7%, calc((100vw - 1280px) / 2)); }
+
+    /* ==========================================================================
+       BINAA EAGLE HILLS HEADER (.bh) — EXACT ARCHITECTURE
+       ========================================================================== */
+    .bh {
+      --ink: #0C0D0E;
+      --muted: rgba(12,13,14,.55);
+      --line: rgba(12,13,14,.1);
+      --panel: #F5F3EF;
+      --blue: #19255A;
+      --gold: #CBA36F;
+      --h: 74px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      color: #fff;
+      transition: background .35s ease, color .35s ease, box-shadow .35s ease;
+    }
+
+    .bh,
+    .bh * {
+      font-family: 'Jost', Arial, Helvetica, sans-serif !important;
+      box-sizing: border-box;
+    }
+
+    body.admin-bar .bh { top: 32px; }
+
+    .bh::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,0));
+      transition: opacity .35s ease;
+    }
+
+    .bh::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: rgba(255,255,255,.22);
+      transition: background .35s ease;
+    }
+
+    .bh.is-solid,
+    .bh.is-scrolled,
+    .bh.is-mega {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 8px 24px rgba(0,0,0,.06);
+    }
+
+    .bh.is-solid::before,
+    .bh.is-scrolled::before,
+    .bh.is-mega::before {
+      opacity: 0;
+    }
+
+    .bh.is-solid::after,
+    .bh.is-scrolled::after,
+    .bh.is-mega::after {
+      background: var(--line);
+    }
+
+    .bh.is-scrolled {
+      --h: 84px;
+    }
+
+    .bh-bar {
+      max-width: 1320px;
+      height: var(--h);
+      margin: 0 auto;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      gap: 56px;
+      transition: height .35s ease;
+    }
+
+    .bh-logo {
+      display: flex;
+      align-items: center;
+      flex: none;
+      height: 80px;
+      color: inherit !important;
+      line-height: 0;
+      text-decoration: none !important;
+      transition: height .35s ease;
+    }
+
+    .bh-logo img {
+      height: 48px;
+      width: auto;
+      display: block;
+      transition: height .35s ease;
+    }
+
+    .bh.is-scrolled .bh-logo {
+      height: 64px;
+    }
+
+    .bh.is-scrolled .bh-logo img {
+      height: 48px;
+    }
+
+    .bh .bh-logo .logo-dark { display: none !important; }
+    .bh .bh-logo .logo-light { display: block !important; }
+
+    .bh.is-solid .bh-logo .logo-light,
+    .bh.is-scrolled .bh-logo .logo-light,
+    .bh.is-mega .bh-logo .logo-light,
+    .bh.is-menu .bh-logo .logo-light { display: none !important; }
+
+    .bh.is-solid .bh-logo .logo-dark,
+    .bh.is-scrolled .bh-logo .logo-dark,
+    .bh.is-mega .bh-logo .logo-dark,
+    .bh.is-menu .bh-logo .logo-dark { display: block !important; }
+
+    .bh-nav {
+      height: 100%;
+      flex: 1;
+    }
+
+    .bh-menu {
+      display: flex;
+      height: 100%;
+      gap: 40px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bh-item {
+      position: static;
+      display: flex;
+      align-items: center;
+    }
+
+    .bh-link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 100%;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: inherit !important;
+      text-decoration: none !important;
+      background: none !important;
+      white-space: nowrap;
+    }
+
+    .bh-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s ease;
+    }
+
+    .bh-link:hover::after,
+    .bh-link:focus-visible::after,
+    .bh-item.is-open > .bh-link::after,
+    .bh-link.is-current::after {
+      transform: scaleX(1);
+    }
+
+    .bh-link:focus-visible { outline: none; }
+    .bh-caret { width: 9px; height: 9px; transition: transform .3s ease; }
+    .bh-item.is-open .bh-caret { transform: rotate(180deg); }
+
+    .bh-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex: none;
+    }
+
+    .bh-lang {
+      font-size: 13px;
+      letter-spacing: .12em;
+      color: inherit !important;
+      text-decoration: none !important;
+      padding: 8px 0;
+      position: relative;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .bh-lang::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -15px;
+      width: 1px;
+      height: 16px;
+      margin-top: -8px;
+      background: currentColor;
+      opacity: .35;
+    }
+
+    .bh-cta {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 10px !important;
+      float: none !important;
+      width: auto !important;
+      height: 46px !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      margin: 0 !important;
+      vertical-align: middle !important;
+      padding: 0 26px !important;
+      font-size: 12px !important;
+      font-weight: 400 !important;
+      line-height: 1 !important;
+      letter-spacing: .14em !important;
+      text-transform: uppercase !important;
+      color: inherit !important;
+      text-decoration: none !important;
+      border: 1px solid currentColor !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      transition: background .3s ease, color .3s ease, border-color .3s ease;
+    }
+
+    .bh-cta svg { width: 14px; height: 14px; transition: transform .3s ease; }
+
+    .bh-cta:hover,
+    .bh-cta:focus-visible {
+      background: #fff !important;
+      color: var(--ink) !important;
+      border-color: #fff !important;
+      outline: none;
+    }
+
+    .bh.is-solid .bh-cta:hover, .bh.is-solid .bh-cta:focus-visible,
+    .bh.is-scrolled .bh-cta:hover, .bh.is-scrolled .bh-cta:focus-visible,
+    .bh.is-mega .bh-cta:hover, .bh.is-mega .bh-cta:focus-visible {
+      background: var(--ink) !important;
+      color: #fff !important;
+      border-color: var(--ink) !important;
+    }
+
+    .bh-cta:hover svg { transform: translateX(3px); }
+
+        /* Clean Luxury Dropdown for Nos Résidences */
+    .bh-item.bh-has-dropdown {
+      position: relative;
+    }
+
+    .bh-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 320px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid rgba(12, 13, 14, 0.1);
+      border-top: 2px solid var(--gold);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+      padding: 6px 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+      z-index: 1000;
+    }
+
+    .bh-item.is-open .bh-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .bh-drop-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 15px 22px;
+      text-decoration: none !important;
+      color: var(--ink) !important;
+      background: transparent;
+      border-bottom: 1px solid rgba(12, 13, 14, 0.06);
+      transition: background .2s ease, padding-left .2s ease;
+    }
+
+    .bh-drop-item:last-child { border-bottom: 0; }
+
+    .bh-drop-item:hover,
+    .bh-drop-item:focus-visible {
+      background: var(--panel);
+      padding-left: 26px;
+      outline: none;
+    }
+
+    .bh-drop-name {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bh-drop-name::after {
+      content: "→";
+      font-size: 13px;
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity .2s ease, transform .2s ease;
+      color: var(--gold);
+    }
+
+    .bh-drop-item:hover .bh-drop-name::after {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .bh-drop-desc {
+      font-size: 11px;
+      font-weight: 300;
+      color: var(--muted);
+      letter-spacing: .02em;
+    }
+
+    .bh-drop-all {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 22px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--blue) !important;
+      text-decoration: none !important;
+      background: rgba(25, 37, 90, 0.04);
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .bh-drop-all:hover,
+    .bh-drop-all:focus-visible {
+      background: var(--blue);
+      color: #ffffff !important;
+      outline: none;
+    }
+    /* Mega Menu */
+    .bh-mega {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--panel);
+      color: var(--ink);
+      border-top: 1px solid var(--line);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+      box-shadow: 0 24px 40px rgba(0,0,0,.08);
+    }
+
+    .bh-item.is-open .bh-mega {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    .bh-mega-in {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 44px 40px 52px;
+      display: grid;
+      grid-template-columns: minmax(0,1.1fr) minmax(0,2fr) minmax(0,1fr) minmax(0,1.1fr);
+      gap: 40px;
+    }
+
+    .bh-col-wide .bh-sub {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 32px;
+    }
+
+    .bh-col-intro {
+      padding-right: 24px;
+      border-right: 1px solid var(--line);
+    }
+
+    .bh-eyebrow {
+      display: block;
+      margin-bottom: 18px;
+      font-size: 11px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .bh-intro {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.7;
+      font-weight: 300;
+      color: var(--muted);
+    }
+
+    .bh-sub {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .bh-sub a {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ink) !important;
+      text-decoration: none !important;
+      background: none !important;
+      transition: color .2s ease;
+    }
+
+    .bh-sub a:hover,
+    .bh-sub a:focus-visible {
+      color: var(--blue) !important;
+      outline: none;
+    }
+
+    .bh-eyebrow.bh-next { margin-top: 32px; }
+
+    .bh-sub a.bh-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 12px !important;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--blue) !important;
+    }
+
+    .bh-sub a.bh-all:hover {
+      color: var(--gold) !important;
+    }
+
+    .bh-burger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      background: transparent !important;
+      border: 0 !important;
+      cursor: pointer;
+      gap: 5px;
+      color: inherit !important;
+      flex-shrink: 0;
+    }
+
+    .bh-burger .bh-bline {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 1px;
+      transition: transform .3s ease, opacity .2s ease;
+    }
+
+    .bh.is-menu .bh-burger .bh-bline:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .bh.is-menu .bh-burger .bh-bline:nth-child(2) { opacity: 0; }
+    .bh.is-menu .bh-burger .bh-bline:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .bh-mobile { display: none; }
+
+    @media (max-width: 1024px) {
+      .bh { --h: 76px; }
+      .bh.is-scrolled { --h: 72px; }
+      .bh-bar { padding: 0 16px; gap: 12px; justify-content: space-between; width: 100%; }
+      .bh-logo, .bh.is-scrolled .bh-logo { height: 50px; }
+      .bh-logo img, .bh.is-scrolled .bh-logo img { height: 34px; max-width: 145px; width: auto; object-fit: contain; }
+      .bh-nav, #bh .bh-right .bh-cta, .bh-mega { display: none !important; }
+      .bh-right { margin-left: auto; gap: 14px; display: flex; align-items: center; }
+      .bh-burger { display: flex !important; }
+
+      .bh.is-menu { background: #fff; color: var(--ink); }
+      .bh.is-menu::before { opacity: 0; }
+      .bh.is-menu::after { background: var(--line); }
+
+      .bh-mobile {
+        display: block;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: var(--h);
+        background: #fff;
+        color: var(--ink);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 12px 20px 32px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+      }
+      body.admin-bar .bh-mobile { top: calc(var(--h) + 46px); }
+      .bh.is-menu .bh-mobile { opacity: 1; visibility: visible; transform: none; }
+      .bh-m-list { margin: 0; padding: 0; list-style: none; }
+      .bh-m-list > li { border-bottom: 1px solid var(--line); }
+      .bh-m-link,
+      .bh-m-toggle {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 18px 0;
+        font-size: 15px;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+        text-align: left;
+        color: var(--ink) !important;
+        text-decoration: none !important;
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0;
+        cursor: pointer;
+      }
+      .bh-m-toggle::after { content: "+"; font-size: 20px; font-weight: 300; letter-spacing: 0; }
+      .bh-m-toggle[aria-expanded="true"]::after { content: "\2212"; }
+      .bh-m-panel { display: none; padding: 0 0 20px; }
+      .bh-m-toggle[aria-expanded="true"] + .bh-m-panel { display: block; }
+      .bh-m-group + .bh-m-group { margin-top: 18px; }
+      .bh-m-panel .bh-eyebrow { margin-bottom: 10px; }
+      .bh-m-panel .bh-sub { gap: 10px; }
+      .bh-m-panel .bh-sub a { font-size: 16px; }
+      #bh .bh-m-cta {
+        display: flex !important;
+        justify-content: center !important;
+        width: 100% !important;
+        height: 52px !important;
+        margin-top: 28px !important;
+        border-color: var(--ink) !important;
+        color: var(--ink) !important;
+      }
+      #bh .bh-m-cta:hover,
+      #bh .bh-m-cta:focus-visible {
+        background: var(--ink) !important;
+        color: #fff !important;
+        border-color: var(--ink) !important;
+      }
+    }
+
+    @media (max-width: 782px) { body.admin-bar .bh { top: 46px; } }
+
+    /* Detail Hero */
+    .detail-hero {
+      min-height: 500px;
+      height: 56vh;
+      max-height: 720px;
+      padding: clamp(100px, 14vw, 150px) max(9%, calc((100vw - 1240px) / 2)) 60px;
+      background: linear-gradient(0deg, rgba(16, 23, 39, 0.88) 0%, rgba(16, 23, 39, 0.45) 70%),
+                  url('assets/catalogue/liberte__blo_img_4.jpg') center 48% / cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: #fff;
+      position: relative;
+    }
+
+    .detail-hero p.eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #f4d7b0;
+      margin: 0 0 10px;
+    }
+
+    .detail-hero h1 {
+      font-size: clamp(38px, 5.5vw, 68px);
+      font-weight: 500;
+      line-height: 1.08;
+      margin: 0 0 14px;
+    }
+
+    .detail-hero p.tagline {
+      font-size: clamp(16px, 1.8vw, 20px);
+      color: #f3f3f5;
+      margin: 0;
+      font-weight: 400;
+      max-width: 760px;
+    }
+
+    /* Culture Cards */
+    .culture-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .culture-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 30px 28px;
+      border-radius: 0;
+      transition: all 0.3s ease;
+    }
+
+    .culture-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(25, 37, 90, 0.06);
+    }
+
+    .culture-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border: 1px solid rgba(203,163,111,.75);
+      border-radius: 50%;
+      color: var(--gold);
+    }
+    .culture-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+    .culture-card h3 {
+      font-size: 19px;
+      margin: 0 0 12px;
+      color: var(--blue);
+    }
+
+    .culture-card p {
+      font-size: 14px;
+      color: #687080;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* Opportunités / Job Openings */
+    .job-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .job-card {
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: #fff;
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+
+    .job-card:hover { border-color: rgba(203, 163, 111, 0.6); }
+
+    .job-header {
+      padding: 28px 32px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: #fff;
+      user-select: none;
+    }
+
+    .job-header:hover { background: #fafaf8; }
+
+    .job-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .job-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      background: #f4eee5;
+      color: var(--blue);
+      border-radius: 2px;
+    }
+
+    .job-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      font-size: 18px;
+      font-weight: 600;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .job-toggle:hover {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .job-card.active .job-toggle {
+      transform: rotate(45deg);
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .job-body {
+      display: none;
+      padding: 0 32px 32px;
+      border-top: 1px solid var(--line);
+      background: #fafaf8;
+      font-size: 14px;
+      line-height: 1.8;
+      color: #495057;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .job-card.active .job-body { display: block; }
+    .job-body h4 { font-size: 15px; color: var(--blue); margin: 24px 0 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .job-body ul { margin: 0 0 16px; padding-left: 20px; }
+    .job-body li { margin-bottom: 6px; }
+
+    .btn-apply-job {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 12px 24px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-apply-job:hover { background: var(--gold); color: var(--blue); }
+
+    /* Application Form */
+    .candidature-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+      margin-top: 36px;
+    }
+
+    .candidature-info p {
+      font-size: 15px;
+      color: #555b67;
+      line-height: 1.8;
+      margin: 0 0 20px;
+    }
+
+    .candidature-form {
+      display: grid;
+      gap: 16px;
+      background: #fff;
+      padding: 36px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+    }
+
+    .candidature-form label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: -6px;
+    }
+
+    .candidature-form input,
+    .candidature-form select,
+    .candidature-form textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      padding: 14px;
+      background: #fafaf8;
+      border-radius: 2px;
+      font: inherit;
+      font-size: 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    .candidature-form input:focus,
+    .candidature-form select:focus,
+    .candidature-form textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #fff;
+    }
+
+    .file-input-wrapper {
+      position: relative;
+      border: 2px dashed var(--line);
+      padding: 24px;
+      text-align: center;
+      background: #fafaf8;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .file-input-wrapper:hover { border-color: var(--gold); }
+    .file-input-wrapper input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .file-input-wrapper span { font-size: 13px; color: var(--muted); }
+
+    .candidature-form button {
+      border: 0;
+      border-radius: 2px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 16px;
+      background: var(--blue);
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      margin-top: 8px;
+    }
+
+    .candidature-form button:hover { background: var(--gold); color: var(--blue); }
+
+    /* Footer */
+    .footer { display: block; background: #111c49; color: #fff; padding: 0 max(6%, calc((100vw - 1380px) / 2)); }
+    .footer-main { display: grid; grid-template-columns: 1.3fr 1fr 1.3fr 1fr; gap: 44px; padding: 58px 0 48px; }
+    .footer-main h3 { font-size: 13px; letter-spacing: 0.08em; color: #d9ba92; margin: 0 0 18px; text-transform: uppercase; }
+    .footer-main a { display: block; text-decoration: none; color: #e5e6ed; font-size: 13px; margin: 0 0 12px; }
+    .footer-main a:hover { color: var(--gold); }
+    .footer-brand img { width: 195px; max-width: 100%; height: auto; margin-bottom: 14px; display: block; }
+    .footer-brand p { font-family: 'Manrope', Arial, sans-serif; font-size: 15px; color: #fff; margin: 0; }
+    .contact-item { display: flex !important; align-items: flex-start; gap: 11px; }
+    .contact-item svg, .footer-address-icon svg { width: 16px; height: 16px; flex: 0 0 16px; margin-top: 2px; fill: none; stroke: #d9ba92; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .footer-address { display: flex; align-items: flex-start; gap: 11px; font-size: 13px; line-height: 1.6; color: #c5c8d4; margin: 10px 0 0; }
+    .social-icons { display: flex; gap: 12px; margin-top: 14px; }
+    .social-icon { width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 50%; display: grid !important; place-items: center; margin: 0 !important; color: #e7c89f !important; text-decoration: none; }
+    .social-icon:hover { background: #e7c89f; color: #111c49 !important; }
+    .social-icon svg { width: 18px; height: 18px; fill: currentColor; }
+    .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.16); padding: 20px 0; display: flex; justify-content: space-between; color: #c5c8d4; font-size: 11px; }
+    .footer-bottom a { color: #e5e6ed; text-decoration: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+
+    .whatsapp-float { position: fixed; right: 24px; bottom: 24px; z-index: 50; width: 56px; height: 56px; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 50%; background: var(--blue); color: #fff; box-shadow: 0 10px 28px rgba(25, 37, 90, 0.28); transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease; text-decoration: none; }
+    .whatsapp-float:hover { transform: translateY(-4px); background: #263574; box-shadow: 0 14px 34px rgba(25, 37, 90, 0.4); }
+    .whatsapp-float svg { width: 28px; height: 28px; fill: currentColor; }
+
+    @media (max-width: 900px) {
+      .culture-grid { grid-template-columns: 1fr; }
+      .candidature-wrap { grid-template-columns: 1fr; gap: 40px; }
+      .candidature-form { padding: 24px; }
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
+    }
+
+    @media (max-width: 700px) {
+      .whatsapp-float { right: 16px; bottom: 16px; width: 50px; height: 50px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       HEADER BINAA EAGLE HILLS (.bh)
+       ========================================================================= -->
+  <header class="bh" id="bh">
+    <div class="bh-bar">
+      <!-- Logo RADICE : Blanc sur fond transparent / Dark au scroll ou mega-menu -->
+      <a class="bh-logo" href="index.html" aria-label="RADICE home">
+        <img class="logo-light" src="assets/4.svg" alt="RADICE">
+        <img class="logo-dark" src="assets/6.svg" alt="RADICE">
+      </a>
+
+      <!-- Menu Principal Desktop -->
+      <nav class="bh-nav" aria-label="Main">
+        <ul class="bh-menu">
+          <li class="bh-item">
+            <a class="bh-link" href="a-propos.html" data-fr="À propos" data-ar="من نحن">À propos</a>
+          </li>
+
+          <!-- Menu Déroulant Simplifié pour Nos Résidences -->
+          <li class="bh-item bh-has-dropdown">
+            <a class="bh-link" href="#" aria-haspopup="true" aria-expanded="false" data-fr="Nos résidences" data-ar="إقاماتنا">
+              <span>Nos résidences</span>
+              <svg class="bh-caret" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg>
+            </a>
+            <div class="bh-dropdown">
+              <a class="bh-drop-item" href="liberte.html">
+                <span class="bh-drop-name" data-fr="Résidence Liberté" data-ar="إقامة الحرية">Résidence Liberté</span>
+                <span class="bh-drop-desc" data-fr="Belgaïd · 3 Blocs de Standing (F3 à F6)" data-ar="بلقايد · 3 مبان فاخرة (F3 إلى F6)">Belgaïd · 3 Blocs de Standing (F3 à F6)</span>
+              </a>
+              <a class="bh-drop-item" href="renaissance.html">
+                <span class="bh-drop-name" data-fr="Résidence Renaissance" data-ar="إقامة رينيسانس">Résidence Renaissance</span>
+                <span class="bh-drop-desc" data-fr="Belgaïd · Attiques & Terrasses Panoramiques" data-ar="بلقايد · شقق علوية وشرفات بانورامية">Belgaïd · Attiques & Terrasses Panoramiques</span>
+              </a>
+            </div>
+          </li>
+<li class="bh-item">
+            <a class="bh-link is-current" href="carriere.html" data-fr="Carrière" data-ar="وظائف">Carrière</a>
+          </li>
+          <li class="bh-item">
+            <a class="bh-link" href="contact.html" data-fr="Contact" data-ar="اتصل بنا">Contact</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Éléments de droite (Langue, Bouton CTA, Burger) -->
+      <div class="bh-right">
+        <button class="bh-lang" id="lang" aria-label="Changer la langue">AR</button>
+        <a class="bh-cta" href="contact.html" data-fr="Prendre Contact" data-ar="تواصل معنا">
+          <span class="bh-cta-text">Prendre Contact</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+        <button class="bh-burger" id="bh-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="bh-mobile">
+          <span class="bh-bline"></span>
+          <span class="bh-bline"></span>
+          <span class="bh-bline"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tiroir Mobile Accordéon (Binaa Eagle Hills Mobile Drawer) -->
+    <div class="bh-mobile" id="bh-mobile">
+      <ul class="bh-m-list">
+        <li><a class="bh-m-link" href="a-propos.html" data-fr="À propos" data-ar="من نحن">À propos</a></li>
+        <li>
+          <button class="bh-m-toggle" type="button" aria-expanded="false" data-fr="Nos résidences" data-ar="إقاماتنا">Nos résidences</button>
+          <div class="bh-m-panel">
+            <ul class="bh-sub">
+              <li><a href="liberte.html" data-fr="Résidence Liberté" data-ar="إقامة الحرية">Résidence Liberté</a></li>
+              <li><a href="renaissance.html" data-fr="Résidence Renaissance" data-ar="إقامة رينيسانس">Résidence Renaissance</a></li>
+            </ul>
+          </div>
+        </li>
+<li><a class="bh-m-link" href="carriere.html" data-fr="Carrière" data-ar="وظائف">Carrière</a></li>
+        <li><a class="bh-m-link" href="contact.html" data-fr="Contact" data-ar="اتصل بنا">Contact</a></li>
+      </ul>
+      <a class="bh-cta bh-m-cta" href="contact.html" data-fr="Prendre Contact" data-ar="تواصل معنا">
+        <span class="bh-cta-text">Prendre Contact</span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Carrière -->
+  <div class="detail-hero">
+    <p class="eyebrow" data-fr="CARRIÈRE & TALENTS" data-ar="الوظائف والمواهب">CARRIÈRE & TALENTS</p>
+    <h1 data-fr="Concevoir l'Avenir avec RADICE" data-ar="نصنع المستقبل مع راديس">Concevoir l'Avenir avec RADICE</h1>
+    <p class="tagline" data-fr="« Donnez du sens à votre talent en participant à la création d'espaces de vie d'exception. »" data-ar="« شاركونا شغفكم لبناء مساحات عيش استثنائية ترتقي بنمط الحياة. »">« Donnez du sens à votre talent en participant à la création d'espaces de vie d'exception. »</p>
+  </div>
+
+  <main>
+    <!-- Opportunités Actuelles -->
+    <section id="opportunites" style="background:var(--pale);">
+      <p class="eyebrow" data-fr="POSTES OUVERTS" data-ar="الوظائف المتاحة">POSTES OUVERTS</p>
+      <h2 data-fr="Nos opportunités d'emploi actuelles" data-ar="فرص العمل المتاحة حاليًا">Nos opportunités d'emploi actuelles</h2>
+
+      <div class="job-list">
+        <!-- Job 1 -->
+        <div class="job-card">
+          <div class="job-header">
+            <div>
+              <h3 data-fr="Architecte Concepteur / Chef de Projet" data-ar="مهندس معماري مصمم / مدير مشاريع">Architecte Concepteur / Chef de Projet</h3>
+              <div class="job-meta">
+                <span class="job-badge">CDI · Temps Plein</span>
+                <span>📍 Siège & Projets Nationaux</span>
+                <span>Département Études & Conception</span>
+              </div>
+            </div>
+            <div class="job-toggle">+</div>
+          </div>
+          <div class="job-body">
+            <h4 data-fr="Missions Principales" data-ar="المهام الرئيسية">Missions Principales</h4>
+            <ul>
+              <li data-fr="Élaboration des esquisses architecturales et des dossiers d'exécution (APD, DCE)." data-ar="إعداد المخططات المعمارية وملفات التنفيذ الكاملة.">Élaboration des esquisses architecturales et des dossiers d'exécution (APD, DCE).</li>
+              <li data-fr="Modélisation 3D avancée, rendus photoréalistes et intégration paysagère." data-ar="النمذجة ثلاثية الأبعاد المتقدمة والإخراج الواقعي للتصاميم.">Modélisation 3D avancée, rendus photoréalistes et intégration paysagère.</li>
+              <li data-fr="Coordination avec les bureaux d'études techniques (Génie Civil, Fluides, Électricité)." data-ar="التنسيق التقني مع مكاتب الدراسات المختصة (هندسة مدنية، كهرباء، سوائل).">Coordination avec les bureaux d'études techniques (Génie Civil, Fluides, Électricité).</li>
+              <li data-fr="Suivi de la conformité architecturale et du respect des détails sur chantier." data-ar="متابعة مطابقة الإنجاز في الورشات مع التصاميم المعتمدة.">Suivi de la conformité architecturale et du respect des détails sur chantier.</li>
+            </ul>
+            <h4 data-fr="Profil Recherché" data-ar="المؤهلات المطلوبة">Profil Recherché</h4>
+            <ul>
+              <li data-fr="Diplôme d'Architecte d'État (EPAU ou Université)." data-ar="شهادة مهندس معماري دولة.">Diplôme d'Architecte d'État (EPAU ou Université).</li>
+              <li data-fr="Minimum 3 à 5 ans d'expérience réussie en promotion immobilière résidentielle haut de gamme." data-ar="خبرة سابقة من 3 إلى 5 سنوات في الترقية العقارية السكنية الفاخرة.">Minimum 3 à 5 ans d'expérience réussie en promotion immobilière résidentielle haut de gamme.</li>
+              <li data-fr="Maîtrise d'AutoCAD, Revit / Archicad, 3ds Max / Lumion et suite Adobe." data-ar="إتقان برامج AutoCAD، Revit/Archicad، Lumion وأدوات التصميم.">Maîtrise d'AutoCAD, Revit / Archicad, 3ds Max / Lumion et suite Adobe.</li>
+            </ul>
+            <a href="#candidature" class="btn-apply-job" data-fr="Postuler à cette offre ↗" data-ar="التقدم لهذه الوظيفة ↗">Postuler à cette offre ↗</a>
+          </div>
+        </div>
+
+        <!-- Job 2 -->
+        <div class="job-card">
+          <div class="job-header">
+            <div>
+              <h3 data-fr="Conducteur de Travaux Gros Œuvre & Finitions" data-ar="مشرف أشغال البناء والتشطيبات">Conducteur de Travaux Gros Œuvre & Finitions</h3>
+              <div class="job-meta">
+                <span class="job-badge">CDI · Temps Plein</span>
+                <span>📍 Chantiers & Déploiements</span>
+                <span>Département Travaux & Réalisation</span>
+              </div>
+            </div>
+            <div class="job-toggle">+</div>
+          </div>
+          <div class="job-body">
+            <h4 data-fr="Missions Principales" data-ar="المهام الرئيسية">Missions Principales</h4>
+            <ul>
+              <li data-fr="Supervision quotidienne des équipes et des sous-traitants sur chantier." data-ar="الإشراف اليومي على فرق العمل ومقاولي الباطن في الورشة.">Supervision quotidienne des équipes et des sous-traitants sur chantier.</li>
+              <li data-fr="Contrôle rigoureux de la qualité d'exécution (béton armé, étanchéité, finitions)." data-ar="مراقبة جودة التنفيذ الصارمة (الخرسانة، العزل، أعمال التشطيب).">Contrôle rigoureux de la qualité d'exécution (béton armé, étanchéité, finitions).</li>
+              <li data-fr="Suivi rigoureux du planning d'avancement et approvisionnement des matériaux." data-ar="متابعة الجداول الزمنية لتسليم المراحل وتأمين المواد.">Suivi rigoureux du planning d'avancement et approvisionnement des matériaux.</li>
+              <li data-fr="Respect strict des règles de sécurité et propreté de la zone de chantier." data-ar="التطبيق الصارم لقواعد الأمن والسلامة في بيئة العمل.">Respect strict des règles de sécurité et propreté de la zone de chantier.</li>
+            </ul>
+            <h4 data-fr="Profil Recherché" data-ar="المؤهلات المطلوبة">Profil Recherché</h4>
+            <ul>
+              <li data-fr="Ingénieur en Génie Civil ou Conducteur de travaux diplômé." data-ar="مهندس في الهندسة المدنية أو تقني سامي ذو خبرة ميدانية.">Ingénieur en Génie Civil ou Conducteur de travaux diplômé.</li>
+              <li data-fr="5 ans minimum d'expérience confirmée sur des projets d'immeubles collectifs." data-ar="خبرة لا تقل عن 5 سنوات في تسيير أوراش العمارات السكنية.">5 ans minimum d'expérience confirmée sur des projets d'immeubles collectifs.</li>
+              <li data-fr="Rigueur technique, sens du commandement et réactivité sur le terrain." data-ar="دقة تقنية، حزم قيادي وقدرة على معالجة المشكلات التقنية.">Rigueur technique, sens du commandement et réactivité sur le terrain.</li>
+            </ul>
+            <a href="#candidature" class="btn-apply-job" data-fr="Postuler à cette offre ↗" data-ar="التقدم لهذه الوظيفة ↗">Postuler à cette offre ↗</a>
+          </div>
+        </div>
+
+        <!-- Job 3 -->
+        <div class="job-card">
+          <div class="job-header">
+            <div>
+              <h3 data-fr="Conseiller Commercial Immobilier Haut Standing" data-ar="مستشار مبيعات عقارية راقية">Conseiller Commercial Immobilier Haut Standing</h3>
+              <div class="job-meta">
+                <span class="job-badge">CDI · Temps Plein</span>
+                <span>📍 Showroom & Réseau Commercial</span>
+                <span>Département Commercial & Ventes</span>
+              </div>
+            </div>
+            <div class="job-toggle">+</div>
+          </div>
+          <div class="job-body">
+            <h4 data-fr="Missions Principales" data-ar="المهام الرئيسية">Missions Principales</h4>
+            <ul>
+              <li data-fr="Accueil personnalisé des prospects au showroom et présentation des résidences." data-ar="استقبال الزبائن في قاعة العرض وتقديم شروحات وافية حول المشاريع.">Accueil personnalisé des prospects au showroom et présentation des résidences.</li>
+              <li data-fr="Accompagnement des acquéreurs dans le choix de leur typologie (F3 à F6)." data-ar="مرافقة المشترين في اختيار الشقق المناسبة لاحتياجاتهم وإمكانياتهم.">Accompagnement des acquéreurs dans le choix de leur typologie (F3 à F6).</li>
+              <li data-fr="Suivi administratif des dossiers de vente et relation client jusqu'à la remise des clés." data-ar="المتابعة الإدارية لعقود البيع وبناء علاقة ثقة مستمرة حتى تسليم المفاتيح.">Suivi administratif des dossiers de vente et relation client jusqu'à la remise des clés.</li>
+              <li data-fr="Participation aux salons immobiliers et actions de prospection ciblée." data-ar="المشاركة في المعارض والفعاليات الترويجية الخاصة بالعقار.">Participation aux salons immobiliers et actions de prospection ciblée.</li>
+            </ul>
+            <h4 data-fr="Profil Recherché" data-ar="المؤهلات المطلوبة">Profil Recherché</h4>
+            <ul>
+              <li data-fr="Formation supérieure en Commerce, Marketing ou Gestion." data-ar="مؤهل جامعي في التجارة، التسويق أو التسيير.">Formation supérieure en Commerce, Marketing ou Gestion.</li>
+              <li data-fr="Excellente présentation, aisance relationnelle et négociation dans le secteur haut de gamme." data-ar="حضور متميز، لباقة في الحديث ومهارات إقناع وتفاوض راقية.">Excellente présentation, aisance relationnelle et négociation dans le secteur haut de gamme.</li>
+              <li data-fr="Bilinguisme parfait Français / Arabe." data-ar="إتقان تام للغتين العربية والفرنسية.">Bilinguisme parfait Français / Arabe.</li>
+            </ul>
+            <a href="#candidature" class="btn-apply-job" data-fr="Postuler à cette offre ↗" data-ar="التقدم لهذه الوظيفة ↗">Postuler à cette offre ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Candidature Spontanée Form -->
+    <section id="candidature">
+      <p class="eyebrow" data-fr="RECRUTEMENT" data-ar="التوظيف">RECRUTEMENT</p>
+      <h2 data-fr="Déposez votre candidature spontanée" data-ar="أرسلوا ترشحكم للانضمام إلينا">Déposez votre candidature spontanée</h2>
+
+      <div class="candidature-wrap">
+        <div class="candidature-info">
+          <p data-fr="Votre profil ne correspond à aucun poste actuellement ouvert ? Nous sommes en recherche constante de talents passionnés par la qualité et l'innovation immobilière." data-ar="هل لم تجد الوظيفة المناسبة لمؤهلاتك أعلاه؟ نحن نبحث باستمرار عن كفاءات شغوفة بالجودة والابتكار العقاري.">Votre profil ne correspond à aucun poste actuellement ouvert ? Nous sommes en recherche constante de talents passionnés par la qualité et l'innovation immobilière.</p>
+          <p data-fr="Transmettez-nous votre CV ainsi que quelques mots décrivant vos réalisations et vos ambitions. Notre direction des ressources humaines étudie chaque profil avec la plus grande attention." data-ar="شاركونا سيرتكم الذاتية مع نبذة عن إنجازاتكم وتطلعاتكم المهنية. تقوم إدارتنا بدراسة كل ترشح بكل عناية واهتمام.">Transmettez-nous votre CV ainsi que quelques mots décrivant vos réalisations et vos ambitions. Notre direction des ressources humaines étudie chaque profil avec la plus grande attention.</p>
+          
+          <div style="background:var(--pale); padding:24px; border-left:3px solid var(--gold); margin-top:28px;">
+            <strong style="color:var(--blue); font-size:15px; display:block; margin-bottom:6px;" data-fr="Email Recrutement Direct" data-ar="البريد المباشر للتوظيف">Email Recrutement Direct</strong>
+            <span style="font-size:14px; color:#555b67;" data-fr="Vous pouvez également envoyer votre portfolio à :" data-ar="يمكنكم أيضًا إرسال أعمالكم وسيرتكم إلى:">Vous pouvez également envoyer votre portfolio à :</span><br>
+            <a href="mailto:info@radicepromotion.com" style="color:var(--blue); font-weight:700; font-size:15px; text-decoration:underline;">info@radicepromotion.com</a>
+          </div>
+        </div>
+
+        <form class="candidature-form" onsubmit="event.preventDefault(); alert('Votre candidature a été transmise avec succès à notre équipe RH. Nous vous remercions pour votre intérêt envers RADICE !'); this.reset();">
+          <div>
+            <label>Nom & Prénom *</label>
+            <input type="text" placeholder="Ex: Sarah Benali" required>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+            <div>
+              <label>Email *</label>
+              <input type="email" placeholder="nom@exemple.com" required>
+            </div>
+            <div>
+              <label>Téléphone *</label>
+              <input type="tel" placeholder="06XX XX XX XX" required>
+            </div>
+          </div>
+
+          <div>
+            <label>Poste ou domaine souhaité *</label>
+            <select required>
+              <option value="" disabled selected>Sélectionnez un poste *</option>
+              <option value="architecte">Architecte Concepteur / Chef de Projet</option>
+              <option value="conducteur">Conducteur de Travaux Gros Œuvre</option>
+              <option value="commercial">Conseiller Commercial Immobilier</option>
+              <option value="ingénieur">Ingénieur d'Études / Métré</option>
+              <option value="autre">Autre spécialité / Candidature spontanée</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Votre CV *</label>
+            <div class="file-input-wrapper">
+              <input type="file" accept=".pdf,.doc,.docx" required>
+              <span>📄 Glissez votre CV ici ou cliquez pour parcourir vos fichiers</span>
+            </div>
+          </div>
+
+          <div>
+            <label>Message de motivation</label>
+            <textarea rows="4" placeholder="Présentez brièvement votre parcours et vos motivations..."></textarea>
+          </div>
+
+          <button type="submit" data-fr="Envoyer ma candidature ↗" data-ar="إرسال طلب الترشح ↗">Envoyer ma candidature ↗</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <img src="assets/4.svg" alt="RADICE">
+        <p>L’architecture qui revient à l’essentiel.</p>
+      </div>
+      <div>
+        <h3>Navigation</h3>
+        <a href="index.html">Accueil</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="liberte.html">Résidence Liberté</a>
+        <a href="renaissance.html">Résidence Renaissance</a>
+        <a href="carriere.html">Carrière</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <a href="tel:+213660673938"><span class="contact-item"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 6h6M10 18h4"/></svg><span>0660 67 39 38</span></span></a>
+        <a href="tel:+213658030820"><span class="contact-item"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 6h6M10 18h4"/></svg><span>0658 03 08 20</span></span></a>
+        <a href="mailto:info@radicepromotion.com"><span class="contact-item"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>info@radicepromotion.com</span></span></a>
+        <p class="footer-address"><span class="footer-address-icon"><svg viewBox="0 0 24 24"><path d="M12 21s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/></svg></span><span>311 Chemin de wilaya 75, Belgaïd, Bir El Djir, Oran</span></p>
+      </div>
+      <div>
+        <h3>Suivez RADICE</h3>
+        <div class="social-icons">
+          <a class="social-icon" href="https://www.instagram.com/radicepromotion/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span class="sr-only">Instagram</span></a>
+          <a class="social-icon" href="https://web.facebook.com/people/Radice/61594361141129/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 21v-8h3l.5-3H14V8c0-.9.3-1.5 1.6-1.5h2V3.8c-.4-.1-1.5-.2-2.8-.2-2.8 0-4.7 1.7-4.7 4.9V10H7v3h3.1v8H14Z"/></svg><span class="sr-only">Facebook</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 RADICE Promotion Immobilière. Tous droits réservés.</span>
+      <a href="contact.html">Nous contacter</a>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/213660673938" target="_blank" rel="noopener noreferrer" aria-label="Contacter RADICE sur WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.2A11.6 11.6 0 0 0 6 21.7L4.5 27l5.5-1.4A11.6 11.6 0 1 0 16 4.2Z"/><path d="M12.1 10.2c-.3-.6-1-.6-1.4-.1-.6.6-1.1 1.4-1 2.5.1 1.5 1.3 3.5 3 5.2 1.7 1.7 3.8 2.9 5.3 3 1.1.1 1.9-.4 2.5-1 .5-.5.4-1.2-.2-1.5l-2.2-1.1c-.4-.2-.8-.1-1.1.2l-.8.9a9 9 0 0 1-3.8-3.8l.9-.8c.3-.3.4-.7.2-1.1l-1.4-2.4Z" fill="#19255A"/></svg></a>
+
+  <script>
+        // =========================================================================
+    // HEADER INTERACTION (Binaa Eagle Hills Architecture)
+    // =========================================================================
+    (function () {
+      var bh = document.getElementById('bh');
+      if (!bh) return;
+
+      function onScroll() {
+        bh.classList.toggle('is-scrolled', window.scrollY > 15);
+      }
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+            var timer;
+      function openItem(item) {
+        clearTimeout(timer);
+        bh.querySelectorAll('.bh-has-dropdown.is-open, .bh-has-mega.is-open').forEach(function (o) { if (o !== item) closeItem(o); });
+        item.classList.add('is-open');
+        var link = item.querySelector('.bh-link');
+        if (link) link.setAttribute('aria-expanded', 'true');
+        bh.classList.add('is-dropdown-open');
+      }
+
+      function closeItem(item) {
+        item.classList.remove('is-open');
+        var link = item.querySelector('.bh-link');
+        if (link) link.setAttribute('aria-expanded', 'false');
+        if (!bh.querySelector('.bh-has-dropdown.is-open, .bh-has-mega.is-open')) {
+          bh.classList.remove('is-dropdown-open', 'is-mega');
+        }
+      }
+
+      bh.querySelectorAll('.bh-has-dropdown, .bh-has-mega').forEach(function (item) {
+        item.addEventListener('mouseenter', function () { openItem(item); });
+        item.addEventListener('mouseleave', function () { timer = setTimeout(function () { closeItem(item); }, 160); });
+        item.addEventListener('focusin', function () { openItem(item); });
+        item.addEventListener('focusout', function (e) { if (!item.contains(e.relatedTarget)) closeItem(item); });
+        var link = item.querySelector('.bh-link');
+        if (link) {
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (item.classList.contains('is-open')) {
+              closeItem(item);
+            } else {
+              openItem(item);
+            }
+          });
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        bh.querySelectorAll('.bh-has-dropdown.is-open, .bh-has-mega.is-open').forEach(closeItem);
+        setMobileMenu(false);
+      });
+
+      // Mobile Menu Drawer
+      var burger = document.getElementById('bh-burger');
+      function setMobileMenu(open) {
+        bh.classList.toggle('is-menu', open);
+        if (burger) burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      if (burger) {
+        burger.addEventListener('click', function () {
+          var open = !bh.classList.contains('is-menu');
+          setMobileMenu(open);
+        });
+      }
+
+      bh.querySelectorAll('.bh-m-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var open = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        });
+      });
+
+      bh.querySelectorAll('.bh-m-list a, .bh-m-cta').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMobileMenu(false);
+        });
+      });
+    })();
+
+    // Job Accordion — Déroulement au survol du bouton "+" & fermeture en quittant
+    document.querySelectorAll('.job-card').forEach(card => {
+      const toggleBtn = card.querySelector('.job-toggle');
+      const headerEl = card.querySelector('.job-header');
+
+      if (toggleBtn) {
+        // Dérouler uniquement quand la souris touche le bouton "+"
+        toggleBtn.addEventListener('mouseenter', () => {
+          card.classList.add('active');
+        });
+      }
+
+      // Refermer dès que la souris quitte la carte
+      card.addEventListener('mouseleave', () => {
+        card.classList.remove('active');
+      });
+
+      // Clic pour ouvrir/fermer (mobile et accessibilité)
+      if (headerEl) {
+        headerEl.addEventListener('click', (e) => {
+          card.classList.toggle('active');
+        });
+      }
+    });
+
+    // Bilingual Switcher
+    let arabic = false;
+    const langBtn = document.querySelector('#lang');
+    if (langBtn) {
+      langBtn.addEventListener('click', () => {
+        arabic = !arabic;
+        document.documentElement.lang = arabic ? 'ar' : 'fr';
+        document.documentElement.dir = arabic ? 'rtl' : 'ltr';
+        langBtn.textContent = arabic ? 'FR' : 'العربية';
+        document.querySelectorAll('[data-fr]').forEach(el => el.textContent = arabic ? el.dataset.ar : el.dataset.fr);
+      });
+    }
+  </script>
+</body>
+</html>
