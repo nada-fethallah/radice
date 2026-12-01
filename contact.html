@@ -2,9 +2,48 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <script>
+    (function(){
+      var d = document.documentElement;
+      d.classList.add('is-loading');
+      var isAr = false;
+      try { isAr = localStorage.getItem('radice_lang') === 'ar'; } catch (e) {}
+      if (isAr) {
+        d.lang = 'ar';
+        d.dir = 'rtl';
+        var tr = function (el) {
+          if (el.id === 'lang') { el.textContent = 'FR'; return; }
+          if (el.tagName === 'TITLE' && el.dataset && el.dataset.ar) { document.title = el.dataset.ar; return; }
+          var v = el.dataset && el.dataset.ar;
+          if (typeof v !== 'string') return;
+          if (el.tagName === 'OPTION') { el.textContent = v; }
+          else if (el.dataset.html === 'true' || v.indexOf('<br') !== -1 || v.indexOf('<span') !== -1) { el.innerHTML = v; }
+          else { el.textContent = v; }
+        };
+        var mo = new MutationObserver(function (muts) {
+          for (var i = 0; i < muts.length; i++) {
+            var nodes = muts[i].addedNodes;
+            for (var j = 0; j < nodes.length; j++) {
+              var n = nodes[j];
+              if (n.nodeType !== 1) continue;
+              if (n.hasAttribute('data-fr') || n.id === 'lang') tr(n);
+              var kids = n.querySelectorAll ? n.querySelectorAll('[data-fr], #lang') : [];
+              for (var k = 0; k < kids.length; k++) tr(kids[k]);
+            }
+          }
+        });
+        mo.observe(d, { childList: true, subtree: true });
+        document.addEventListener('DOMContentLoaded', function () { mo.disconnect(); }, { once: true });
+      }
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { d.classList.remove('is-loading'); });
+      });
+      setTimeout(function () { d.classList.remove('is-loading'); }, 400);
+    })();
+  </script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Contactez RADICE Promotion Immobilière à Oran — Showroom et bureaux de vente à Belgaïd. Téléphones, email, adresse et formulaire de contact.">
-  <title>Contactez-nous | RADICE Promotion Immobilière</title>
+  <title data-fr="Contactez-nous | RADICE Promotion Immobilière" data-ar="اتصل بنا | راديس للترقية العقارية">Contactez-nous | RADICE Promotion Immobilière</title>
   <link rel="icon" type="image/svg+xml" href="assets/symbol-navy.svg" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/svg+xml" href="assets/symbol-white.svg" media="(prefers-color-scheme: dark)">
   <style>
@@ -625,7 +664,7 @@
       background-color: #0c1424;
       background-image: linear-gradient(to right, rgba(11, 18, 36, 0.78) 0%, rgba(11, 18, 36, 0.35) 45%, rgba(11, 18, 36, 0.05) 75%),
                         linear-gradient(to top, rgba(11, 18, 36, 0.7) 0%, transparent 45%),
-                        url('assets/images/contact-hero.jpg');
+                        url('assets/images/contact-hero.jpg?v=4');
       background-size: 100% 100%;
       background-position: center center;
       background-repeat: no-repeat;
@@ -942,6 +981,277 @@
     @media (max-width: 700px) {
       .whatsapp-float { right: 16px; bottom: 16px; width: 50px; height: 50px; }
     }
+
+
+/* Prevent any transition/flip animation flash during initial page load */
+html.is-loading *,
+html.is-loading *::before,
+html.is-loading *::after {
+  transition: none !important;
+}
+
+/* ==========================================================================
+   RADICE — GLOBAL ARABIC (RTL) LAYOUT & IMAGE MIRRORING
+   ========================================================================== */
+
+html[dir="rtl"],
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .bh-lang,
+html[dir="rtl"] .bhero-tab-num,
+html[dir="rtl"] [dir="ltr"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ==========================================================================
+   HEADER, DROPDOWN & DIRECTIONAL ARROWS (RTL)
+   ========================================================================== */
+html[dir="rtl"] .bh-dropdown {
+  left: auto;
+  right: 0;
+  text-align: right;
+}
+
+html[dir="rtl"] .bh-drop-item {
+  transition: background .2s ease, padding-right .2s ease;
+}
+
+html[dir="rtl"] .bh-drop-item:hover,
+html[dir="rtl"] .bh-drop-item:focus-visible {
+  padding-left: 22px;
+  padding-right: 26px;
+}
+
+html[dir="rtl"] .bh-drop-name::after {
+  content: "←";
+  transform: translateX(4px);
+}
+
+html[dir="rtl"] .bh-drop-item:hover .bh-drop-name::after {
+  transform: translateX(0);
+}
+
+html[dir="rtl"] .bh-cta svg,
+html[dir="rtl"] .bhero-link svg {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .bh-cta:hover svg {
+  transform: scaleX(-1) translateX(-3px);
+}
+
+html[dir="rtl"] .bhero-link:hover svg {
+  transform: scaleX(-1) translateX(-4px);
+}
+
+html[dir="rtl"] .bh-sub {
+  padding-left: 0;
+  padding-right: 14px;
+}
+
+/* ==========================================================================
+   IMAGE & MEDIA MIRRORING IN ARABIC VERSION
+   ========================================================================== */
+
+/* 1. Home Hero Video & Poster: flip horizontally + flip gradient + move switcher to left */
+html[dir="rtl"] .bhero-media {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .bhero::after {
+  background:
+    linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.3) 45%, rgba(0,0,0,.15) 100%),
+    linear-gradient(to left, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 60%);
+}
+
+html[dir="rtl"] .bhero-switch {
+  right: auto;
+  left: 40px;
+}
+
+@media (max-width: 1080px) {
+  html[dir="rtl"] .bhero-switch {
+    left: auto;
+    right: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  html[dir="rtl"] .bhero-switch {
+    left: auto;
+    right: 20px;
+  }
+}
+
+/* 2. Subpage Detail Heroes: dedicated forward-logo RTL renders for About & Contact */
+html[dir="rtl"] .detail-hero--about {
+  background-image:
+    linear-gradient(to left, rgba(11, 18, 36, 0.78) 0%, rgba(11, 18, 36, 0.35) 50%, rgba(11, 18, 36, 0.1) 80%),
+    linear-gradient(to top, rgba(11, 18, 36, 0.75) 0%, transparent 50%),
+    url('assets/images/about-hero-rtl.jpg') !important;
+}
+
+html[dir="rtl"] .detail-hero--contact {
+  background-image:
+    linear-gradient(to left, rgba(11, 18, 36, 0.78) 0%, rgba(11, 18, 36, 0.35) 50%, rgba(11, 18, 36, 0.1) 80%),
+    linear-gradient(to top, rgba(11, 18, 36, 0.75) 0%, transparent 50%),
+    url('assets/images/contact-hero-rtl.jpg?v=4') !important;
+}
+
+@media (max-width: 768px) {
+  html[dir="rtl"] .detail-hero--about,
+  html[dir="rtl"] .detail-hero--contact {
+    background-position: 30% center !important;
+  }
+}
+
+/* 3. Subpage Detail Heroes without embedded text (Liberté, Renaissance, Carrière): mirror image layer */
+.detail-hero--flip {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+html[dir="rtl"] .detail-hero--flip {
+  background: #0e1526 !important;
+}
+
+html[dir="rtl"] .detail-hero--flip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .detail-hero--liberte::before {
+  background-image: url('assets/catalogue/hero_page_liberte_-_1.jpg');
+  background-position: center 50%;
+}
+
+html[dir="rtl"] .detail-hero--renaissance::before {
+  background-image: url('assets/catalogue/renaissance/hero-renaissance.webp');
+  background-position: center center;
+}
+
+html[dir="rtl"] .detail-hero--carriere::before {
+  background-image: url('assets/catalogue/liberte__blo_img_4.jpg');
+  background-position: center 48%;
+}
+
+html[dir="rtl"] .detail-hero--flip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, rgba(16, 23, 39, 0.88) 0%, rgba(16, 23, 39, 0.38) 70%),
+    linear-gradient(to left, rgba(16, 23, 39, 0.55) 0%, rgba(16, 23, 39, 0) 60%);
+}
+
+/* 4. Home Residence Cards & Gallery Architectural Photos (excluding floor plans & logos) */
+html[dir="rtl"] .home-residence-cards .card img {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .home-residence-cards .card:hover img {
+  transform: scaleX(-1) scale(1.045);
+}
+
+html[dir="rtl"] .card strong {
+  left: auto;
+  right: 28px;
+}
+
+html[dir="rtl"] .card:hover strong {
+  transform: translateX(-6px);
+}
+
+html[dir="rtl"] .card-kicker {
+  left: auto;
+  right: 26px;
+}
+
+html[dir="rtl"] .gallery-card img:not([src*="/plans/"]) {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .gallery-card:hover img:not([src*="/plans/"]) {
+  transform: scaleX(-1) scale(1.05);
+}
+
+html[dir="rtl"] #lightbox.is-mirrored img {
+  transform: scaleX(-1);
+}
+
+/* ==========================================================================
+   SECTIONS, BORDERS, FORMS & FLOOR PLAN VIEWER RTL ADJUSTMENTS
+   ========================================================================== */
+html[dir="rtl"] .signature-stamp {
+  border-left: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 900px) {
+  html[dir="rtl"] .signature-stamp {
+    border-right: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
+
+html[dir="rtl"] .type-col {
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+html[dir="rtl"] .type-col:last-child {
+  border-left: 0;
+}
+
+html[dir="rtl"] .type-col::before {
+  transform-origin: right;
+}
+
+html[dir="rtl"] .majd-row-label {
+  margin-right: 0;
+  margin-left: 6px;
+  min-width: 72px;
+}
+
+html[dir="rtl"] .majd-inv-row strong {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .candidature-email-box {
+  border-left: 0 !important;
+  border-right: 3px solid var(--gold) !important;
+}
+
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] input[type="email"] {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .whatsapp-float {
+  right: auto;
+  left: 24px;
+}
+
+@media (max-width: 700px) {
+  html[dir="rtl"] .whatsapp-float {
+    right: auto;
+    left: 16px;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -965,23 +1275,23 @@
           </li>
           <!-- Menu Déroulant Simplifié pour Nos Résidences -->
           <li class="bh-item bh-has-dropdown">
-            <a class="bh-link" href="#" aria-haspopup="true" aria-expanded="false" data-fr="Nos résidences" data-ar="إقاماتنا">
-              <span>Nos résidences</span>
+            <a class="bh-link" href="#" aria-haspopup="true" aria-expanded="false">
+              <span data-fr="Nos résidences" data-ar="إقاماتنا">Nos résidences</span>
               <svg class="bh-caret" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg>
             </a>
             <div class="bh-dropdown">
               <a class="bh-drop-item" href="liberte.html">
                 <span class="bh-drop-name" data-fr="Résidence Liberté" data-ar="إقامة الحرية">Résidence Liberté</span>
-                <span class="bh-drop-desc" data-fr="Belgaïd · 3 Blocs de Standing (F3 à F6)" data-ar="بلقايد · 3 مبان فاخرة (F3 إلى F6)">Belgaïd · 3 Blocs de Standing (F3 à F6)</span>
+                <span class="bh-drop-desc" data-fr="Belgaïd · 3 Blocs · Appartements F2 à F6 &amp; Duplex" data-ar="بلقايد · 3 عمارات · شقق من F2 إلى F6 ودوبلكس">Belgaïd · 3 Blocs · Appartements F2 à F6 &amp; Duplex</span>
               </a>
               <a class="bh-drop-item" href="renaissance.html">
                 <span class="bh-drop-name" data-fr="Résidence Renaissance" data-ar="إقامة رينيسانس">Résidence Renaissance</span>
-                <span class="bh-drop-desc" data-fr="Belgaïd · Attiques & Terrasses Panoramiques" data-ar="بلقايد · شقق علوية وشرفات بانورامية">Belgaïd · Attiques & Terrasses Panoramiques</span>
+                <span class="bh-drop-desc" data-fr="Belgaïd · Appartements F3 à F6 &amp; Attiques" data-ar="بلقايد · شقق من F3 إلى F6 وطوابق أتيك">Belgaïd · Appartements F3 à F6 &amp; Attiques</span>
               </a>
             </div>
           </li>
 <li class="bh-item">
-            <a class="bh-link" href="carriere.html" data-fr="Carrière" data-ar="وظائف">Carrière</a>
+            <a class="bh-link" href="carriere.html" data-fr="Carrière" data-ar="التوظيف">Carrière</a>
           </li>
           <li class="bh-item">
             <a class="bh-link is-current" href="contact.html" data-fr="Contact" data-ar="اتصل بنا">Contact</a>
@@ -992,11 +1302,11 @@
       <!-- Éléments de droite (Langue, Bouton CTA, Burger) -->
       <div class="bh-right">
         <button class="bh-lang" id="lang" aria-label="Changer la langue">AR</button>
-        <a class="bh-cta" href="contact.html" data-fr="Prendre Contact" data-ar="تواصل معنا">
-          <span class="bh-cta-text">Prendre Contact</span>
+        <a class="bh-cta" href="contact.html">
+          <span class="bh-cta-text" data-fr="Prendre Contact" data-ar="تواصل معنا">Prendre Contact</span>
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg>
         </a>
-        <button class="bh-burger" id="bh-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="bh-mobile">
+        <button class="bh-burger" id="bh-burger" type="button" aria-label="Ouvrir le menu" data-aria-fr="Ouvrir le menu" data-aria-ar="فتح القائمة" aria-expanded="false" aria-controls="bh-mobile">
           <span class="bh-bline"></span>
           <span class="bh-bline"></span>
           <span class="bh-bline"></span>
@@ -1017,27 +1327,27 @@
             </ul>
           </div>
         </li>
-<li><a class="bh-m-link" href="carriere.html" data-fr="Carrière" data-ar="وظائف">Carrière</a></li>
+<li><a class="bh-m-link" href="carriere.html" data-fr="Carrière" data-ar="التوظيف">Carrière</a></li>
         <li><a class="bh-m-link" href="contact.html" data-fr="Contact" data-ar="اتصل بنا">Contact</a></li>
       </ul>
-      <a class="bh-cta bh-m-cta" href="contact.html" data-fr="Prendre Contact" data-ar="تواصل معنا">
-        <span class="bh-cta-text">Prendre Contact</span>
+      <a class="bh-cta bh-m-cta" href="contact.html">
+        <span class="bh-cta-text" data-fr="Prendre Contact" data-ar="تواصل معنا">Prendre Contact</span>
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg>
       </a>
     </div>
   </header>
 
-  <div class="detail-hero">
-    <p class="eyebrow" data-fr="CONTACT &amp; ÉCHANGE" data-ar="التواصل والاستفسار">CONTACT &amp; ÉCHANGE</p>
+  <div class="detail-hero detail-hero--contact">
+    <p class="eyebrow" data-fr="CONTACT &amp; ÉCHANGE" data-ar="التواصل والاستشارة">CONTACT &amp; ÉCHANGE</p>
     <h1 data-fr="Contactez RADICE" data-ar="تواصلوا مع راديس">Contactez RADICE</h1>
-    <p class="tagline" data-fr="« Une écoute attentive et un accompagnement sur mesure pour votre investissement immobilier. »" data-ar="« إصغاء متمعن ومرافقة مخصصة لاستثماركم العقاري. »">« Une écoute attentive et un accompagnement sur mesure pour votre investissement immobilier. »</p>
+    <p class="tagline" data-fr="« Une écoute attentive et un accompagnement sur mesure pour votre investissement immobilier. »" data-ar="« إصغاء وافٍ ومرافقة مخصّصة لإنجاح مشروعكم واستثماركم العقاري. »">« Une écoute attentive et un accompagnement sur mesure pour votre investissement immobilier. »</p>
   </div>
 
   <main>
     <!-- Coordonnées Clés Simplifiées -->
     <section>
       <p class="eyebrow" data-fr="COORDONNÉES" data-ar="الاتصال المباشر">COORDONNÉES</p>
-      <h2 data-fr="Toujours à votre écoute à Oran" data-ar="دائمًا في خدمتكم بوهران">Toujours à votre écoute à Oran</h2>
+      <h2 data-fr="Toujours à votre écoute à Oran" data-ar="دائماً في خدمتكم بوهران">Toujours à votre écoute à Oran</h2>
 
       <div class="coords-single-card">
         <!-- Item 1 : Showroom -->
@@ -1046,9 +1356,9 @@
             <svg viewBox="0 0 24 24"><path d="M12 21s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/></svg>
           </div>
           <div class="coords-info">
-            <span class="coords-label" data-fr="Siège & Showroom" data-ar="المقر وقاعة العرض">Siège & Showroom</span>
-            <p class="coords-main">Belgaïd, Bir El Djir, Oran</p>
-            <p class="coords-sub">311 Chemin de wilaya 75</p>
+            <span class="coords-label" data-fr="Siège &amp; Showroom" data-ar="المقر الرئيسي وقاعة العرض">Siège & Showroom</span>
+            <p class="coords-main" data-fr="Belgaïd, Bir El Djir, Oran" data-ar="بلقايد، بئر الجير، وهران">Belgaïd, Bir El Djir, Oran</p>
+            <p class="coords-sub" data-fr="311 Chemin de wilaya 75" data-ar="311 الطريق الولائي رقم 75">311 Chemin de wilaya 75</p>
           </div>
         </div>
 
@@ -1060,11 +1370,11 @@
             <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           </div>
           <div class="coords-info">
-            <span class="coords-label" data-fr="Téléphones" data-ar="الهاتف">Téléphones</span>
+            <span class="coords-label" data-fr="Téléphones" data-ar="أرقام الهاتف">Téléphones</span>
             <p class="coords-main">
-              <a href="tel:+213660673938">0660 67 39 38</a> &nbsp;·&nbsp; <a href="tel:+213658030820">0658 03 08 20</a>
+              <a href="tel:+213660673938" dir="ltr">0660 67 39 38</a> &nbsp;·&nbsp; <a href="tel:+213658030820" dir="ltr">0658 03 08 20</a>
             </p>
-            <p class="coords-sub" data-fr="Samedi – Jeudi : 09h00 – 17h30" data-ar="السبت – الخميس : 09:00 – 17:30">Samedi – Jeudi : 09h00 – 17h30</p>
+            <p class="coords-sub" data-fr="Samedi – Jeudi : 09h00 – 17h30" data-ar="السبت – الخميس: 09:00 – 17:30">Samedi – Jeudi : 09h00 – 17h30</p>
           </div>
         </div>
 
@@ -1078,7 +1388,7 @@
           <div class="coords-info">
             <span class="coords-label" data-fr="Email Direct" data-ar="البريد الإلكتروني">Email Direct</span>
             <p class="coords-main">
-              <a href="mailto:info@radicepromotion.com">info@radicepromotion.com</a>
+              <a href="mailto:info@radicepromotion.com" dir="ltr">info@radicepromotion.com</a>
             </p>
             <p class="coords-sub" data-fr="Réponse sous 24h ouvrées" data-ar="الرد خلال 24 ساعة عمل">Réponse sous 24h ouvrées</p>
           </div>
@@ -1087,70 +1397,71 @@
     </section>
 
     <!-- Formulaire et Carte -->
-    <section style="background:var(--pale);">
+    <section id="contact" style="background:var(--pale);">
       <p class="eyebrow" data-fr="FORMULAIRE EN LIGNE" data-ar="استمارة التواصل">FORMULAIRE EN LIGNE</p>
-      <h2 data-fr="Envoyez-nous un message" data-ar="أرسلوا لنا رسالتكم">Envoyez-nous un message</h2>
+      <h2 data-fr="Envoyez-nous un message" data-ar="راسلوا فريقنا التجاري">Envoyez-nous un message</h2>
 
       <div class="contact-layout">
         <!-- Form -->
         <div class="contact-form-box">
-          <form onsubmit="event.preventDefault(); alert('Merci pour votre message ! Notre conseiller commercial dédié prendra contact avec vous très rapidement.'); this.reset();">
+          <form onsubmit="event.preventDefault(); alert(window.getRadiceLang && window.getRadiceLang() === 'ar' ? 'شكراً لتواصلكم معنا! سيتصل بكم مستشارنا التجاري المختص في أقرب الآجال.' : 'Merci pour votre message ! Notre conseiller commercial dédié prendra contact avec vous très rapidement.'); this.reset();">
             <div>
-              <label>Nom & Prénom *</label>
-              <input type="text" placeholder="Ex: Karim Benmansour" required>
+              <label data-fr="Nom &amp; Prénom *" data-ar="الاسم واللقب *">Nom & Prénom *</label>
+              <input type="text" placeholder="Ex: Karim Benmansour" data-placeholder-fr="Ex: Karim Benmansour" data-placeholder-ar="مثال: كريم بن منصور" required>
             </div>
 
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
               <div>
-                <label>Téléphone *</label>
-                <input type="tel" placeholder="06XX XX XX XX" required>
+                <label data-fr="Téléphone *" data-ar="رقم الهاتف *">Téléphone *</label>
+                <input type="tel" placeholder="06XX XX XX XX" data-placeholder-fr="06XX XX XX XX" data-placeholder-ar="06XX XX XX XX" required>
               </div>
               <div>
-                <label>Adresse Email *</label>
-                <input type="email" placeholder="nom@exemple.com" required>
+                <label data-fr="Adresse Email *" data-ar="البريد الإلكتروني *">Adresse Email *</label>
+                <input type="email" placeholder="nom@exemple.com" data-placeholder-fr="nom@exemple.com" data-placeholder-ar="name@example.com" required>
               </div>
             </div>
 
             <div>
-              <label>Projet concerné *</label>
+              <label data-fr="Projet concerné *" data-ar="الإقامة المعنية *">Projet concerné *</label>
               <select required>
-                <option value="" disabled selected>Sélectionnez une résidence *</option>
-                <option value="liberte">Résidence Liberté (3 Blocs A, B, C)</option>
-                <option value="renaissance">Résidence Renaissance (Attiques & Terrasses)</option>
-                <option value="general">Renseignement général / Investissement</option>
+                <option value="" disabled selected data-fr="Sélectionnez une résidence *" data-ar="اختر الإقامة *">Sélectionnez une résidence *</option>
+                <option value="liberte" data-fr="Résidence Liberté (3 Blocs A, B, C)" data-ar="إقامة الحرية (العمارات A، B، C)">Résidence Liberté (3 Blocs A, B, C)</option>
+                <option value="renaissance" data-fr="Résidence Renaissance (Attiques &amp; Terrasses)" data-ar="إقامة رينيسانس (طوابق أتيك وتراسات)">Résidence Renaissance (Attiques & Terrasses)</option>
+                <option value="general" data-fr="Renseignement général / Investissement" data-ar="استفسار عام / استثمار عقاري">Renseignement général / Investissement</option>
               </select>
             </div>
 
             <div>
-              <label>Typologie souhaitée</label>
+              <label data-fr="Typologie souhaitée" data-ar="نمط الشقة المطلوب">Typologie souhaitée</label>
               <select>
-                <option value="" selected>Toutes typologies / Je ne sais pas encore</option>
-                <option value="f3">F3 (67 à 102 m²)</option>
-                <option value="f4">F4 (90 à 114 m²)</option>
-                <option value="f5">F5 (128 à 172 m²)</option>
-                <option value="f6">F6 / Attique d'exception (jusqu'à 192 m²)</option>
+                <option value="" selected data-fr="Toutes typologies / Je ne sais pas encore" data-ar="جميع الأنماط / لم أحدد بعد">Toutes typologies / Je ne sais pas encore</option>
+                <option value="f2" data-fr="F2 (46 m²)" data-ar="شقة F2 (46 م²)">F2 (46 m²)</option>
+                <option value="f3" data-fr="F3 (67 à 102 m²)" data-ar="شقة F3 (من 67 إلى 102 م²)">F3 (67 à 102 m²)</option>
+                <option value="f4" data-fr="F4 (82 à 156 m²)" data-ar="شقة F4 (من 82 إلى 156 م²)">F4 (82 à 156 m²)</option>
+                <option value="f5" data-fr="F5 (128 à 172 m²)" data-ar="شقة F5 (من 128 إلى 172 م²)">F5 (128 à 172 m²)</option>
+                <option value="f6" data-fr="F6 / Duplex / Attique (jusqu'à 221 m²)" data-ar="شقة F6 / دوبلكس / أتيك (حتى 221 م²)">F6 / Duplex / Attique (jusqu'à 221 m²)</option>
               </select>
             </div>
 
             <div>
-              <label>Votre message ou demande particulière</label>
-              <textarea rows="5" placeholder="Indiquez vos préférences, vos questions sur les plans ou vos disponibilités pour un rendez-vous..."></textarea>
+              <label data-fr="Votre message ou demande particulière" data-ar="رسالتكم أو طلبكم الخاص">Votre message ou demande particulière</label>
+              <textarea rows="5" placeholder="Indiquez vos préférences, vos questions sur les plans ou vos disponibilités pour un rendez-vous..." data-placeholder-fr="Indiquez vos préférences, vos questions sur les plans ou vos disponibilités pour un rendez-vous..." data-placeholder-ar="اذكروا تفضيلاتكم، استفساراتكم حول المخططات أو الموعد المناسب لزيارة قاعة العرض..."></textarea>
             </div>
 
-            <button type="submit" data-fr="Envoyer le message" data-ar="إرسال الرسالة">Envoyer le message</button>
+            <button type="submit" data-fr="Envoyer le message" data-ar="إرسال الطلب">Envoyer le message</button>
           </form>
         </div>
 
         <!-- Carte & Accès -->
         <div class="map-sidebar">
           <div class="map-container">
-            <h3 data-fr="Accès Showroom Belgaïd" data-ar="الوصول إلى قاعة العرض">Accès Showroom Belgaïd</h3>
+            <h3 data-fr="Accès Showroom Belgaïd" data-ar="موقع قاعة العرض ببلقايد">Accès Showroom Belgaïd</h3>
             <div class="map-canvas">
               <div>
                 <div style="font-size:32px; margin-bottom:8px;">📍</div>
-                <strong style="font-size:17px; color:var(--blue); display:block; margin-bottom:4px;">RADICE Promotion Immobilière</strong>
-                <span style="color:#687080; font-size:13px; display:block; margin-bottom:14px;">Belgaïd · Bir El Djir, Oran</span>
-                <a href="https://maps.google.com/?q=Belgaid+Oran" target="_blank" rel="noopener noreferrer" style="display:inline-block; padding:10px 18px; background:var(--blue); color:#fff; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; text-decoration:none; border-radius:2px;">Ouvrir l'Itinéraire Maps</a>
+                <strong style="font-size:17px; color:var(--blue); display:block; margin-bottom:4px;" data-fr="RADICE Promotion Immobilière" data-ar="راديس للترقية العقارية">RADICE Promotion Immobilière</strong>
+                <span style="color:#687080; font-size:13px; display:block; margin-bottom:14px;" data-fr="Belgaïd · Bir El Djir, Oran" data-ar="بلقايد · بئر الجير، وهران">Belgaïd · Bir El Djir, Oran</span>
+                <a href="https://maps.google.com/?q=Belgaid+Oran" target="_blank" rel="noopener noreferrer" style="display:inline-block; padding:10px 18px; background:var(--blue); color:#fff; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; text-decoration:none; border-radius:2px;" data-fr="Ouvrir l'Itinéraire Maps" data-ar="فتح الاتجاهات على خرائط Google">Ouvrir l'Itinéraire Maps</a>
               </div>
             </div>
 
@@ -1166,26 +1477,26 @@
     <div class="footer-main">
       <div class="footer-brand">
         <img src="assets/4.svg" alt="RADICE">
-        <p>L’architecture qui revient à l’essentiel.</p>
+        <p data-fr="L’architecture qui revient à l’essentiel." data-ar="هندسة معمارية تعود إلى الجوهر.">L’architecture qui revient à l’essentiel.</p>
       </div>
       <div>
-        <h3>Navigation</h3>
-        <a href="index.html">Accueil</a>
-        <a href="a-propos.html">À propos</a>
-        <a href="liberte.html">Résidence Liberté</a>
-        <a href="renaissance.html">Résidence Renaissance</a>
-        <a href="carriere.html">Carrière</a>
-        <a href="contact.html">Contact</a>
+        <h3 data-fr="Navigation" data-ar="روابط سريعة">Navigation</h3>
+        <a href="index.html" data-fr="Accueil" data-ar="الرئيسية">Accueil</a>
+        <a href="a-propos.html" data-fr="À propos" data-ar="من نحن">À propos</a>
+        <a href="liberte.html" data-fr="Résidence Liberté" data-ar="إقامة الحرية">Résidence Liberté</a>
+        <a href="renaissance.html" data-fr="Résidence Renaissance" data-ar="إقامة رينيسانس">Résidence Renaissance</a>
+        <a href="carriere.html" data-fr="Carrière" data-ar="التوظيف">Carrière</a>
+        <a href="contact.html" data-fr="Contact" data-ar="اتصل بنا">Contact</a>
       </div>
       <div>
-        <h3>Contact</h3>
-        <a href="tel:+213660673938"><span class="contact-item"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 6h6M10 18h4"/></svg><span>0660 67 39 38</span></span></a>
-        <a href="tel:+213658030820"><span class="contact-item"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 6h6M10 18h4"/></svg><span>0658 03 08 20</span></span></a>
-        <a href="mailto:info@radicepromotion.com"><span class="contact-item"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>info@radicepromotion.com</span></span></a>
-        <p class="footer-address"><span class="footer-address-icon"><svg viewBox="0 0 24 24"><path d="M12 21s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/></svg></span><span>311 Chemin de wilaya 75, Belgaïd, Bir El Djir, Oran</span></p>
+        <h3 data-fr="Contact" data-ar="معلومات التواصل">Contact</h3>
+        <a href="tel:+213660673938"><span class="contact-item"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 6h6M10 18h4"/></svg><span dir="ltr">0660 67 39 38</span></span></a>
+        <a href="tel:+213658030820"><span class="contact-item"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 6h6M10 18h4"/></svg><span dir="ltr">0658 03 08 20</span></span></a>
+        <a href="mailto:info@radicepromotion.com"><span class="contact-item"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span dir="ltr">info@radicepromotion.com</span></span></a>
+        <p class="footer-address"><span class="footer-address-icon"><svg viewBox="0 0 24 24"><path d="M12 21s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/></svg></span><span data-fr="311 Chemin de wilaya 75, Belgaïd, Bir El Djir, Oran" data-ar="311 الطريق الولائي رقم 75، بلقايد، بئر الجير، وهران">311 Chemin de wilaya 75, Belgaïd, Bir El Djir, Oran</span></p>
       </div>
       <div>
-        <h3>Suivez RADICE</h3>
+        <h3 data-fr="Suivez RADICE" data-ar="تابعوا راديس">Suivez RADICE</h3>
         <div class="social-icons">
           <a class="social-icon" href="https://www.instagram.com/radicepromotion/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span class="sr-only">Instagram</span></a>
           <a class="social-icon" href="https://web.facebook.com/people/Radice/61594361141129/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 21v-8h3l.5-3H14V8c0-.9.3-1.5 1.6-1.5h2V3.8c-.4-.1-1.5-.2-2.8-.2-2.8 0-4.7 1.7-4.7 4.9V10H7v3h3.1v8H14Z"/></svg><span class="sr-only">Facebook</span></a>
@@ -1193,12 +1504,12 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 RADICE Promotion Immobilière. Tous droits réservés.</span>
-      <a href="contact.html">Nous contacter</a>
+      <span data-fr="© 2026 RADICE Promotion Immobilière. Tous droits réservés." data-ar="© 2026 راديس للترقية العقارية. جميع الحقوق محفوظة.">© 2026 RADICE Promotion Immobilière. Tous droits réservés.</span>
+      <a href="contact.html" data-fr="Nous contacter" data-ar="تواصل معنا">Nous contacter</a>
     </div>
   </footer>
 
-  <a class="whatsapp-float" href="https://wa.me/213660673938" target="_blank" rel="noopener noreferrer" aria-label="Contacter RADICE sur WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.2A11.6 11.6 0 0 0 6 21.7L4.5 27l5.5-1.4A11.6 11.6 0 1 0 16 4.2Z"/><path d="M12.1 10.2c-.3-.6-1-.6-1.4-.1-.6.6-1.1 1.4-1 2.5.1 1.5 1.3 3.5 3 5.2 1.7 1.7 3.8 2.9 5.3 3 1.1.1 1.9-.4 2.5-1 .5-.5.4-1.2-.2-1.5l-2.2-1.1c-.4-.2-.8-.1-1.1.2l-.8.9a9 9 0 0 1-3.8-3.8l.9-.8c.3-.3.4-.7.2-1.1l-1.4-2.4Z" fill="#19255A"/></svg></a>
+  <a class="whatsapp-float" href="https://wa.me/213660673938" target="_blank" rel="noopener noreferrer" aria-label="Contacter RADICE sur WhatsApp" data-aria-fr="Contacter RADICE sur WhatsApp" data-aria-ar="تواصل مع راديس عبر واتساب"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.2A11.6 11.6 0 0 0 6 21.7L4.5 27l5.5-1.4A11.6 11.6 0 1 0 16 4.2Z"/><path d="M12.1 10.2c-.3-.6-1-.6-1.4-.1-.6.6-1.1 1.4-1 2.5.1 1.5 1.3 3.5 3 5.2 1.7 1.7 3.8 2.9 5.3 3 1.1.1 1.9-.4 2.5-1 .5-.5.4-1.2-.2-1.5l-2.2-1.1c-.4-.2-.8-.1-1.1.2l-.8.9a9 9 0 0 1-3.8-3.8l.9-.8c.3-.3.4-.7.2-1.1l-1.4-2.4Z" fill="#19255A"/></svg></a>
 
   <script>
         // =========================================================================
@@ -1285,19 +1596,131 @@
         });
       });
     })();
+  </script>
+  <script>
+(function () {
+  var STORAGE_KEY = 'radice_lang';
 
-    // Bilingual Switcher
-    let arabic = false;
-    const langBtn = document.querySelector('#lang');
+  function getSavedLang() {
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === 'ar' || saved === 'fr') return saved;
+    } catch (e) {}
+    return 'fr';
+  }
+
+  function saveLang(lang) {
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch (e) {}
+  }
+
+  function applyLang(lang, persist) {
+    var isAr = (lang === 'ar');
+    if (persist !== false) {
+      saveLang(isAr ? 'ar' : 'fr');
+    }
+
+    document.documentElement.lang = isAr ? 'ar' : 'fr';
+    document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+    if (document.body) {
+      document.body.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+    }
+
+    var titleEl = document.querySelector('title[data-fr]');
+    if (titleEl) {
+      document.title = isAr ? (titleEl.dataset.ar || titleEl.dataset.fr) : titleEl.dataset.fr;
+    }
+
+    var langBtn = document.getElementById('lang');
     if (langBtn) {
-      langBtn.addEventListener('click', () => {
-        arabic = !arabic;
-        document.documentElement.lang = arabic ? 'ar' : 'fr';
-        document.documentElement.dir = arabic ? 'rtl' : 'ltr';
-        langBtn.textContent = arabic ? 'FR' : 'العربية';
-        document.querySelectorAll('[data-fr]').forEach(el => el.textContent = arabic ? el.dataset.ar : el.dataset.fr);
+      langBtn.textContent = isAr ? 'FR' : 'AR';
+      langBtn.setAttribute('aria-label', isAr ? 'Passer le site en français' : 'تغيير اللغة إلى العربية');
+    }
+
+    document.querySelectorAll('[data-fr]').forEach(function (el) {
+      if (el.tagName === 'TITLE') return;
+      var nextVal = isAr ? el.dataset.ar : el.dataset.fr;
+      if (typeof nextVal !== 'string') return;
+
+      if (el.tagName === 'OPTION') {
+        el.textContent = nextVal;
+        return;
+      }
+
+      if (el.dataset.html === 'true' || nextVal.indexOf('<br') !== -1 || nextVal.indexOf('<span') !== -1) {
+        el.innerHTML = nextVal;
+      } else {
+        el.textContent = nextVal;
+      }
+    });
+
+    document.querySelectorAll('[data-placeholder-fr]').forEach(function (el) {
+      el.placeholder = isAr ? (el.dataset.placeholderAr || '') : (el.dataset.placeholderFr || '');
+    });
+
+    document.querySelectorAll('[data-title-fr]').forEach(function (el) {
+      el.title = isAr ? (el.dataset.titleAr || '') : (el.dataset.titleFr || '');
+    });
+
+    document.querySelectorAll('[data-aria-fr]').forEach(function (el) {
+      el.setAttribute('aria-label', isAr ? (el.dataset.ariaAr || '') : (el.dataset.ariaFr || ''));
+    });
+
+    document.querySelectorAll('[data-alt-fr]').forEach(function (el) {
+      el.alt = isAr ? (el.dataset.altAr || '') : (el.dataset.altFr || '');
+    });
+
+    if (typeof window.__refreshHeroLang === 'function') {
+      window.__refreshHeroLang(isAr);
+    }
+    if (typeof window.__refreshLibertePlans === 'function') {
+      window.__refreshLibertePlans();
+    }
+    if (typeof window.__refreshRenaissancePlans === 'function') {
+      window.__refreshRenaissancePlans();
+    }
+
+    document.documentElement.classList.remove('i18n-pending');
+  }
+
+  window.getRadiceLang = function () {
+    return document.documentElement.dir === 'rtl' ? 'ar' : 'fr';
+  };
+
+  window.setRadiceLang = function (lang) {
+    applyLang(lang === 'ar' ? 'ar' : 'fr', true);
+  };
+
+  function initLang() {
+    var current = getSavedLang();
+    applyLang(current, false);
+
+    var langBtn = document.getElementById('lang');
+    if (langBtn && !langBtn.dataset.langBound) {
+      langBtn.dataset.langBound = 'true';
+      langBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        var next = (window.getRadiceLang() === 'ar') ? 'fr' : 'ar';
+        applyLang(next, true);
       });
     }
+  }
+
+  // Execute immediately at the end of <body> before first paint (with DOMContentLoaded fallback if ever placed in <head>)
+  if (document.getElementById('lang') || document.body) {
+    initLang();
+  } else {
+    document.addEventListener('DOMContentLoaded', initLang);
+  }
+
+  window.addEventListener('storage', function (e) {
+    if (e.key === STORAGE_KEY && (e.newValue === 'ar' || e.newValue === 'fr')) {
+      applyLang(e.newValue, false);
+    }
+  });
+})();
+
   </script>
 </body>
 </html>

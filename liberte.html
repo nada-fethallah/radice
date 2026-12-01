@@ -2,9 +2,48 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <script>
+    (function(){
+      var d = document.documentElement;
+      d.classList.add('is-loading');
+      var isAr = false;
+      try { isAr = localStorage.getItem('radice_lang') === 'ar'; } catch (e) {}
+      if (isAr) {
+        d.lang = 'ar';
+        d.dir = 'rtl';
+        var tr = function (el) {
+          if (el.id === 'lang') { el.textContent = 'FR'; return; }
+          if (el.tagName === 'TITLE' && el.dataset && el.dataset.ar) { document.title = el.dataset.ar; return; }
+          var v = el.dataset && el.dataset.ar;
+          if (typeof v !== 'string') return;
+          if (el.tagName === 'OPTION') { el.textContent = v; }
+          else if (el.dataset.html === 'true' || v.indexOf('<br') !== -1 || v.indexOf('<span') !== -1) { el.innerHTML = v; }
+          else { el.textContent = v; }
+        };
+        var mo = new MutationObserver(function (muts) {
+          for (var i = 0; i < muts.length; i++) {
+            var nodes = muts[i].addedNodes;
+            for (var j = 0; j < nodes.length; j++) {
+              var n = nodes[j];
+              if (n.nodeType !== 1) continue;
+              if (n.hasAttribute('data-fr') || n.id === 'lang') tr(n);
+              var kids = n.querySelectorAll ? n.querySelectorAll('[data-fr], #lang') : [];
+              for (var k = 0; k < kids.length; k++) tr(kids[k]);
+            }
+          }
+        });
+        mo.observe(d, { childList: true, subtree: true });
+        document.addEventListener('DOMContentLoaded', function () { mo.disconnect(); }, { once: true });
+      }
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { d.classList.remove('is-loading'); });
+      });
+      setTimeout(function () { d.classList.remove('is-loading'); }, 400);
+    })();
+  </script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Résidence Liberté à Belgaïd – Bir El Djir, Oran — 3 Blocs (A, B, C), appartements T2 à T6, duplex avec terrasses, bureaux et locaux sur 2 sous-sols + 1 entre-sol.">
-  <title>Résidence Liberté | RADICE Promotion Immobilière</title>
+  <title data-fr="Résidence Liberté | RADICE Promotion Immobilière" data-ar="إقامة الحرية | راديس للترقية العقارية">Résidence Liberté | RADICE Promotion Immobilière</title>
   <link rel="icon" type="image/svg+xml" href="assets/symbol-navy.svg" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/svg+xml" href="assets/symbol-white.svg" media="(prefers-color-scheme: dark)">
   <style>
@@ -895,7 +934,7 @@
     .gallery-track {
       display: flex;
       width: max-content;
-      animation: galleryAutoScroll 36s linear infinite;
+      animation: galleryAutoScroll 110s linear infinite;
       will-change: transform;
     }
 
@@ -961,6 +1000,11 @@
       object-fit: cover;
       display: block;
       transition: transform 0.45s ease, filter 0.3s ease;
+    }
+    .gallery-card img[src*="/plans/"] {
+      object-fit: contain;
+      background: #f3f5f8;
+      padding: 8px;
     }
     .gallery-card:hover img {
       transform: scale(1.05);
@@ -1671,35 +1715,33 @@
       gap: 10px;
     }
 
-    .btn-devis-cta {
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 8px;
-      background: var(--gold);
-      color: #0b0f17 !important;
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+    .brochure-box .btn {
+      border: 0;
+      border-bottom: 1px solid var(--gold);
+      border-radius: 0;
+      padding: 10px 0;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      text-decoration: none;
+      text-decoration: none !important;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: all 0.2s ease;
+      gap: 16px;
+      background: transparent;
+      color: var(--blue) !important;
+      box-shadow: none;
+      white-space: nowrap;
+      transition: gap 0.2s ease, border-color 0.2s ease;
     }
 
-    .btn-devis-cta:hover {
-      background: #dfba88;
-      transform: translateY(-1px);
-    }
-
-    .btn-devis-cta svg {
-      width: 16px;
-      height: 16px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
+    .brochure-box .btn:hover {
+      gap: 22px;
+      background: transparent;
+      border-bottom-color: currentColor;
+      transform: none;
+      box-shadow: none;
     }
 
     @media (max-width: 960px) {
@@ -1726,6 +1768,277 @@
         right: 4px;
       }
     }
+
+
+/* Prevent any transition/flip animation flash during initial page load */
+html.is-loading *,
+html.is-loading *::before,
+html.is-loading *::after {
+  transition: none !important;
+}
+
+/* ==========================================================================
+   RADICE — GLOBAL ARABIC (RTL) LAYOUT & IMAGE MIRRORING
+   ========================================================================== */
+
+html[dir="rtl"],
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .bh-lang,
+html[dir="rtl"] .bhero-tab-num,
+html[dir="rtl"] [dir="ltr"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ==========================================================================
+   HEADER, DROPDOWN & DIRECTIONAL ARROWS (RTL)
+   ========================================================================== */
+html[dir="rtl"] .bh-dropdown {
+  left: auto;
+  right: 0;
+  text-align: right;
+}
+
+html[dir="rtl"] .bh-drop-item {
+  transition: background .2s ease, padding-right .2s ease;
+}
+
+html[dir="rtl"] .bh-drop-item:hover,
+html[dir="rtl"] .bh-drop-item:focus-visible {
+  padding-left: 22px;
+  padding-right: 26px;
+}
+
+html[dir="rtl"] .bh-drop-name::after {
+  content: "←";
+  transform: translateX(4px);
+}
+
+html[dir="rtl"] .bh-drop-item:hover .bh-drop-name::after {
+  transform: translateX(0);
+}
+
+html[dir="rtl"] .bh-cta svg,
+html[dir="rtl"] .bhero-link svg {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .bh-cta:hover svg {
+  transform: scaleX(-1) translateX(-3px);
+}
+
+html[dir="rtl"] .bhero-link:hover svg {
+  transform: scaleX(-1) translateX(-4px);
+}
+
+html[dir="rtl"] .bh-sub {
+  padding-left: 0;
+  padding-right: 14px;
+}
+
+/* ==========================================================================
+   IMAGE & MEDIA MIRRORING IN ARABIC VERSION
+   ========================================================================== */
+
+/* 1. Home Hero Video & Poster: flip horizontally + flip gradient + move switcher to left */
+html[dir="rtl"] .bhero-media {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .bhero::after {
+  background:
+    linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.3) 45%, rgba(0,0,0,.15) 100%),
+    linear-gradient(to left, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 60%);
+}
+
+html[dir="rtl"] .bhero-switch {
+  right: auto;
+  left: 40px;
+}
+
+@media (max-width: 1080px) {
+  html[dir="rtl"] .bhero-switch {
+    left: auto;
+    right: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  html[dir="rtl"] .bhero-switch {
+    left: auto;
+    right: 20px;
+  }
+}
+
+/* 2. Subpage Detail Heroes: dedicated forward-logo RTL renders for About & Contact */
+html[dir="rtl"] .detail-hero--about {
+  background-image:
+    linear-gradient(to left, rgba(11, 18, 36, 0.78) 0%, rgba(11, 18, 36, 0.35) 50%, rgba(11, 18, 36, 0.1) 80%),
+    linear-gradient(to top, rgba(11, 18, 36, 0.75) 0%, transparent 50%),
+    url('assets/images/about-hero-rtl.jpg') !important;
+}
+
+html[dir="rtl"] .detail-hero--contact {
+  background-image:
+    linear-gradient(to left, rgba(11, 18, 36, 0.78) 0%, rgba(11, 18, 36, 0.35) 50%, rgba(11, 18, 36, 0.1) 80%),
+    linear-gradient(to top, rgba(11, 18, 36, 0.75) 0%, transparent 50%),
+    url('assets/images/contact-hero-rtl.jpg') !important;
+}
+
+@media (max-width: 768px) {
+  html[dir="rtl"] .detail-hero--about,
+  html[dir="rtl"] .detail-hero--contact {
+    background-position: 30% center !important;
+  }
+}
+
+/* 3. Subpage Detail Heroes without embedded text (Liberté, Renaissance, Carrière): mirror image layer */
+.detail-hero--flip {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+html[dir="rtl"] .detail-hero--flip {
+  background: #0e1526 !important;
+}
+
+html[dir="rtl"] .detail-hero--flip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .detail-hero--liberte::before {
+  background-image: url('assets/catalogue/hero_page_liberte_-_1.jpg');
+  background-position: center 50%;
+}
+
+html[dir="rtl"] .detail-hero--renaissance::before {
+  background-image: url('assets/catalogue/renaissance/hero-renaissance.webp');
+  background-position: center center;
+}
+
+html[dir="rtl"] .detail-hero--carriere::before {
+  background-image: url('assets/catalogue/liberte__blo_img_4.jpg');
+  background-position: center 48%;
+}
+
+html[dir="rtl"] .detail-hero--flip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, rgba(16, 23, 39, 0.88) 0%, rgba(16, 23, 39, 0.38) 70%),
+    linear-gradient(to left, rgba(16, 23, 39, 0.55) 0%, rgba(16, 23, 39, 0) 60%);
+}
+
+/* 4. Home Residence Cards & Gallery Architectural Photos (excluding floor plans & logos) */
+html[dir="rtl"] .home-residence-cards .card img {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .home-residence-cards .card:hover img {
+  transform: scaleX(-1) scale(1.045);
+}
+
+html[dir="rtl"] .card strong {
+  left: auto;
+  right: 28px;
+}
+
+html[dir="rtl"] .card:hover strong {
+  transform: translateX(-6px);
+}
+
+html[dir="rtl"] .card-kicker {
+  left: auto;
+  right: 26px;
+}
+
+html[dir="rtl"] .gallery-card img:not([src*="/plans/"]) {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .gallery-card:hover img:not([src*="/plans/"]) {
+  transform: scaleX(-1) scale(1.05);
+}
+
+html[dir="rtl"] #lightbox.is-mirrored img {
+  transform: scaleX(-1);
+}
+
+/* ==========================================================================
+   SECTIONS, BORDERS, FORMS & FLOOR PLAN VIEWER RTL ADJUSTMENTS
+   ========================================================================== */
+html[dir="rtl"] .signature-stamp {
+  border-left: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 900px) {
+  html[dir="rtl"] .signature-stamp {
+    border-right: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
+
+html[dir="rtl"] .type-col {
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+html[dir="rtl"] .type-col:last-child {
+  border-left: 0;
+}
+
+html[dir="rtl"] .type-col::before {
+  transform-origin: right;
+}
+
+html[dir="rtl"] .majd-row-label {
+  margin-right: 0;
+  margin-left: 6px;
+  min-width: 72px;
+}
+
+html[dir="rtl"] .majd-inv-row strong {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .candidature-email-box {
+  border-left: 0 !important;
+  border-right: 3px solid var(--gold) !important;
+}
+
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] input[type="email"] {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .whatsapp-float {
+  right: auto;
+  left: 24px;
+}
+
+@media (max-width: 700px) {
+  html[dir="rtl"] .whatsapp-float {
+    right: auto;
+    left: 16px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1749,23 +2062,23 @@
           </li>
           <!-- Menu Déroulant Simplifié pour Nos Résidences -->
           <li class="bh-item bh-has-dropdown">
-            <a class="bh-link" href="#" aria-haspopup="true" aria-expanded="false" data-fr="Nos résidences" data-ar="إقاماتنا">
-              <span>Nos résidences</span>
+            <a class="bh-link" href="#" aria-haspopup="true" aria-expanded="false">
+              <span data-fr="Nos résidences" data-ar="إقاماتنا">Nos résidences</span>
               <svg class="bh-caret" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg>
             </a>
             <div class="bh-dropdown">
               <a class="bh-drop-item" href="liberte.html">
                 <span class="bh-drop-name" data-fr="Résidence Liberté" data-ar="إقامة الحرية">Résidence Liberté</span>
-                <span class="bh-drop-desc" data-fr="Belgaïd · 3 Blocs de Standing (F3 à F6)" data-ar="بلقايد · 3 مبان فاخرة (F3 إلى F6)">Belgaïd · 3 Blocs de Standing (F3 à F6)</span>
+                <span class="bh-drop-desc" data-fr="Belgaïd · 3 Blocs · Appartements F2 à F6 &amp; Duplex" data-ar="بلقايد · 3 عمارات · شقق من F2 إلى F6 ودوبلكس">Belgaïd · 3 Blocs · Appartements F2 à F6 &amp; Duplex</span>
               </a>
               <a class="bh-drop-item" href="renaissance.html">
                 <span class="bh-drop-name" data-fr="Résidence Renaissance" data-ar="إقامة رينيسانس">Résidence Renaissance</span>
-                <span class="bh-drop-desc" data-fr="Belgaïd · Attiques & Terrasses Panoramiques" data-ar="بلقايد · شقق علوية وشرفات بانورامية">Belgaïd · Attiques & Terrasses Panoramiques</span>
+                <span class="bh-drop-desc" data-fr="Belgaïd · Appartements F3 à F6 &amp; Attiques" data-ar="بلقايد · شقق من F3 إلى F6 وطوابق أتيك">Belgaïd · Appartements F3 à F6 &amp; Attiques</span>
               </a>
             </div>
           </li>
 <li class="bh-item">
-            <a class="bh-link" href="carriere.html" data-fr="Carrière" data-ar="وظائف">Carrière</a>
+            <a class="bh-link" href="carriere.html" data-fr="Carrière" data-ar="التوظيف">Carrière</a>
           </li>
           <li class="bh-item">
             <a class="bh-link" href="contact.html" data-fr="Contact" data-ar="اتصل بنا">Contact</a>
@@ -1776,11 +2089,11 @@
       <!-- Éléments de droite (Langue, Bouton CTA, Burger) -->
       <div class="bh-right">
         <button class="bh-lang" id="lang" aria-label="Changer la langue">AR</button>
-        <a class="bh-cta" href="contact.html" data-fr="Prendre Contact" data-ar="تواصل معنا">
-          <span class="bh-cta-text">Prendre Contact</span>
+        <a class="bh-cta" href="contact.html">
+          <span class="bh-cta-text" data-fr="Prendre Contact" data-ar="تواصل معنا">Prendre Contact</span>
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg>
         </a>
-        <button class="bh-burger" id="bh-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="bh-mobile">
+        <button class="bh-burger" id="bh-burger" type="button" aria-label="Ouvrir le menu" data-aria-fr="Ouvrir le menu" data-aria-ar="فتح القائمة" aria-expanded="false" aria-controls="bh-mobile">
           <span class="bh-bline"></span>
           <span class="bh-bline"></span>
           <span class="bh-bline"></span>
@@ -1801,25 +2114,25 @@
             </ul>
           </div>
         </li>
-<li><a class="bh-m-link" href="carriere.html" data-fr="Carrière" data-ar="وظائف">Carrière</a></li>
+<li><a class="bh-m-link" href="carriere.html" data-fr="Carrière" data-ar="التوظيف">Carrière</a></li>
         <li><a class="bh-m-link" href="contact.html" data-fr="Contact" data-ar="اتصل بنا">Contact</a></li>
       </ul>
-      <a class="bh-cta bh-m-cta" href="contact.html" data-fr="Prendre Contact" data-ar="تواصل معنا">
-        <span class="bh-cta-text">Prendre Contact</span>
+      <a class="bh-cta bh-m-cta" href="contact.html">
+        <span class="bh-cta-text" data-fr="Prendre Contact" data-ar="تواصل معنا">Prendre Contact</span>
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg>
       </a>
     </div>
   </header>
 
   <!-- Hero Résidence -->
-  <div class="detail-hero">
+  <div class="detail-hero detail-hero--flip detail-hero--liberte">
     <p class="eyebrow" data-fr="BELGAÏD – BIR EL DJIR, ORAN" data-ar="بلقايد – بئر الجير، وهران">BELGAÏD – BIR EL DJIR, ORAN</p>
-    <h1 data-fr="Résidence Liberté" data-ar="إقامة الحرية (Liberté)">Résidence Liberté</h1>
-    <p class="tagline" data-fr="Plus qu'une adresse, un cadre de vie harmonieux alliant confort résidentiel, terrasses panoramiques et commerces de proximité." data-ar="أكثر من مجرد عنوان، إطار عيش متناغم يجمع بين الراحة السكنية والتراسات البانورامية والمحلات القريبة.">Plus qu'une adresse, un cadre de vie harmonieux alliant confort résidentiel, terrasses panoramiques et commerces de proximité.</p>
+    <h1 data-fr="Résidence Liberté" data-ar="إقامة الحرية">Résidence Liberté</h1>
+    <p class="tagline" data-fr="Plus qu'une adresse, un cadre de vie harmonieux alliant confort résidentiel, terrasses panoramiques et commerces de proximité." data-ar="أكثر من مجرد عنوان؛ فضاء سكني متناغم يجمع بين الرفاهية العائلية، والتراسات البانورامية، والمرافق التجارية القريبة.">Plus qu'une adresse, un cadre de vie harmonieux alliant confort résidentiel, terrasses panoramiques et commerces de proximité.</p>
   </div>
 
   <div class="back-nav">
-    <a class="back" href="index.html#projects" data-fr="← Retour aux résidences" data-ar="← العودة إلى الإقامات">← Retour aux résidences</a>
+    <a class="back" href="index.html#projects" data-fr="← Retour aux résidences" data-ar="→ العودة إلى الإقامات">← Retour aux résidences</a>
   </div>
 
   <main>
@@ -1835,14 +2148,14 @@
 
       <div class="types-strip">
         <div class="type-col" data-goto-type="F2">
-          <span class="type-kicker" data-fr="Studio &amp; Suite" data-ar="عملي">Studio &amp; Suite</span>
+          <span class="type-kicker" data-fr="Studio &amp; Suite" data-ar="أستوديو عملي">Studio &amp; Suite</span>
           <h3>F2</h3>
           <div class="type-surface" data-fr="46 m² SU" data-ar="46 م² مساحة مفيدة">46 m² SU</div>
           <div class="type-meta" data-fr="52 m² SP · Bloc C" data-ar="52 م² إجمالية · العمارة C">52 m² SP · Bloc C</div>
         </div>
 
         <div class="type-col" data-goto-type="F3">
-          <span class="type-kicker" data-fr="Compact" data-ar="متوسط">Compact</span>
+          <span class="type-kicker" data-fr="Compact" data-ar="عملي متوازن">Compact</span>
           <h3>F3</h3>
           <div class="type-surface" data-fr="71 – 102 m² SU" data-ar="71 – 102 م² مساحة مفيدة">71 – 102 m² SU</div>
           <div class="type-meta" data-fr="83 – 112 m² SP · Blocs B &amp; C" data-ar="83 – 112 م² إجمالية · العمارتان B و C">83 – 112 m² SP · Blocs B &amp; C</div>
@@ -1907,17 +2220,17 @@
         <!-- Grille Principale : Visionneuse Plan à gauche + Fiche Catalogue à droite -->
         <div class="majd-plans-grid">
           <!-- Gauche : Visionneuse Interactive avec Contrôles Zoom -->
-          <div class="majd-plan-viewer" id="libertePlanViewer" title="Cliquez pour ouvrir en plein écran">
+          <div class="majd-plan-viewer" id="libertePlanViewer" title="Cliquez pour ouvrir en plein écran" data-title-fr="Cliquez pour ouvrir en plein écran" data-title-ar="انقر للعرض بملء الشاشة">
             <div class="majd-zoom-controls" onclick="event.stopPropagation();">
-              <button type="button" class="majd-zoom-btn" id="liberteZoomIn" title="Zoom +" aria-label="Zoom avant">+</button>
-              <button type="button" class="majd-zoom-btn" id="liberteZoomOut" title="Zoom -" aria-label="Zoom arrière">−</button>
-              <button type="button" class="majd-zoom-btn" id="liberteZoomReset" title="Réinitialiser" aria-label="Réinitialiser le zoom">⟲</button>
+              <button type="button" class="majd-zoom-btn" id="liberteZoomIn" title="Zoom +" data-title-fr="Zoom +" data-title-ar="تكبير" aria-label="Zoom avant" data-aria-fr="Zoom avant" data-aria-ar="تكبير">+</button>
+              <button type="button" class="majd-zoom-btn" id="liberteZoomOut" title="Zoom -" data-title-fr="Zoom -" data-title-ar="تصغير" aria-label="Zoom arrière" data-aria-fr="Zoom arrière" data-aria-ar="تصغير">−</button>
+              <button type="button" class="majd-zoom-btn" id="liberteZoomReset" title="Réinitialiser" data-title-fr="Réinitialiser" data-title-ar="إعادة الضبط" aria-label="Réinitialiser le zoom" data-aria-fr="Réinitialiser le zoom" data-aria-ar="إعادة ضبط التكبير">⟲</button>
             </div>
 
             <img id="libertePlanImg" src="assets/catalogue/liberte/plans/bloc-a-t4a-3d.jpg" alt="Plan Appartement — Résidence Liberté">
 
             <!-- Miniature pour basculer entre Plan 3D et Plan 2D du Catalogue -->
-            <div class="majd-unit-thumb-wrap" id="liberteThumbSwitch" title="Cliquez pour permuter Plan 3D / Plan 2D" onclick="event.stopPropagation();">
+            <div class="majd-unit-thumb-wrap" id="liberteThumbSwitch" title="Cliquez pour permuter Plan 3D / Plan 2D" data-title-fr="Cliquez pour permuter Plan 3D / Plan 2D" data-title-ar="انقر للتبديل بين المنظور 3D والمخطط 2D" onclick="event.stopPropagation();">
               <img id="liberteThumbImg" src="assets/catalogue/liberte/plans/bloc-a-t4a-2d.jpg" alt="Plan 2D & Surfaces">
               <span class="majd-unit-thumb-label" id="liberteThumbLabel" data-fr="Voir le Plan 2D côté" data-ar="عرض المخطط الثنائي 2D">Voir le Plan 2D côté</span>
             </div>
@@ -1933,7 +2246,7 @@
             <div>
               <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
                 <h3 id="libertePlanTitle">T4a</h3>
-                <button type="button" class="majd-bloc-unit-btn" id="liberteBackToType" style="display:none; flex-shrink:0; margin-top:2px;" data-fr="← Retour" data-ar="← عودة">← Retour</button>
+                <button type="button" class="majd-bloc-unit-btn" id="liberteBackToType" style="display:none; flex-shrink:0; margin-top:2px;" data-fr="← Retour" data-ar="→ عودة">← Retour</button>
               </div>
               <p class="majd-unit-code" id="libertePlanCode">BLOC A · NIVEAU : ÉTAGE 2+3+...+12</p>
 
@@ -2014,114 +2327,518 @@
     </section>
 
         <!-- Galerie Blocs, Étages & Espaces -->
-    <section>
+    <section id="galerie-catalogue" class="gallery-section">
       <div class="gallery-header-info">
         <p class="eyebrow" data-fr="GALERIE DU CATALOGUE" data-ar="معرض صور الكتيب الرسمي">GALERIE DU CATALOGUE</p>
         <h2 data-fr="Blocs, étages et espaces de la Résidence Liberté" data-ar="عمارات، طوابق ومساحات إقامة الحرية">Blocs, étages et espaces de la Résidence Liberté</h2>
-        <p style="color:#687080; margin:0;" data-fr="Vues des façades, plans d'étage et espaces extérieurs et intérieurs extraits du catalogue officiel. Cliquez sur une image pour l'agrandir." data-ar="صور الواجهات، مخططات الطوابق والمساحات الخارجية والداخلية المستخرجة من الكتيب الرسمي. انقر على أي صورة لتكبيرها.">Vues des façades, plans d'étage et espaces extérieurs et intérieurs extraits du catalogue officiel. Cliquez sur une image pour l'agrandir.</p>
+        <p style="color:#687080; margin:0;" data-fr="Vues des façades, plans de tous les étages, parkings et espaces extérieurs et professionnels extraits du catalogue officiel. Cliquez sur une image pour l'agrandir." data-ar="صور الواجهات، مخططات جميع الطوابق، المواقف والمساحات الخارجية والمهنية المستخرجة من الكتيب الرسمي. انقر على أي صورة لتكبيرها.">Vues des façades, plans de tous les étages, parkings et espaces extérieurs et professionnels extraits du catalogue officiel. Cliquez sur une image pour l'agrandir.</p>
       </div>
 
       <div class="gallery-wrapper">
         <div class="gallery-track">
           <div class="gallery-group">
             <div class="gallery-card">
-              <img src="assets/catalogue/liberte/liberte-facade-a.jpg" alt="Façade Bloc A — Résidence Liberté" loading="lazy">
+              <img src="assets/catalogue/liberte/liberte-facade-a.jpg" alt="Perspective générale et parvis — Bloc A" loading="lazy">
               <span class="gallery-card-badge" data-fr="Bloc A" data-ar="العمارة A">Bloc A</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Façade contemporaine — Bloc A" data-ar="واجهة عصرية — العمارة A">Façade contemporaine — Bloc A</div>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Perspective générale &amp; parvis — Bloc A (R+14)" data-ar="منظور عام وساحة — العمارة A (14 طابقاً)">Perspective générale &amp; parvis — Bloc A (R+14)</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/liberte/liberte-facade-b.jpg" alt="Façade Bloc B — Résidence Liberté" loading="lazy">
+              <img src="assets/catalogue/liberte/liberte-bloc-a-angle.jpg" alt="Élévation architecturale — Bloc A" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc A" data-ar="العمارة A">Bloc A</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Élévation architecturale — Bloc A" data-ar="الواجهة المعمارية — العمارة A">Élévation architecturale — Bloc A</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/liberte-facade-b.jpg" alt="Façade contemporaine — Bloc B" loading="lazy">
               <span class="gallery-card-badge" data-fr="Bloc B" data-ar="العمارة B">Bloc B</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Lignes architecturales — Bloc B" data-ar="خطوط معمارية — العمارة B">Lignes architecturales — Bloc B</div>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Façade contemporaine — Bloc B (R+14)" data-ar="واجهة عصرية — العمارة B (14 طابقاً)">Façade contemporaine — Bloc B (R+14)</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/liberte/liberte-facade-c.jpg" alt="Façade Bloc C — Résidence Liberté" loading="lazy">
+              <img src="assets/catalogue/liberte/liberte-facade-c.jpg" alt="Façade principale — Bloc C" loading="lazy">
               <span class="gallery-card-badge" data-fr="Bloc C" data-ar="العمارة C">Bloc C</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Élégance minérale — Bloc C" data-ar="أناقة التصميم — العمارة C">Élégance minérale — Bloc C</div>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Façade principale — Bloc C (R+8)" data-ar="الواجهة الرئيسية — العمارة C (8 طوابق)">Façade principale — Bloc C (R+8)</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/bloc_c.jpg" alt="Perspective d'angle — Blocs B et C" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Blocs B &amp; C" data-ar="العمارتان B و C">Blocs B &amp; C</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Perspective d'angle — Blocs B &amp; C" data-ar="منظور زاوية — العمارتان B و C">Perspective d'angle — Blocs B &amp; C</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/liberte-bloc-c-laterale.jpg" alt="Façade latérale et placette — Bloc C" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc C" data-ar="العمارة C">Bloc C</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Façade latérale &amp; placette — Bloc C" data-ar="الواجهة الجانبية والساحة — العمارة C">Façade latérale &amp; placette — Bloc C</div>
             </div>
             <div class="gallery-card">
               <img src="assets/catalogue/liberte/liberte-terrasses.jpg" alt="Terrasses et espaces extérieurs — Résidence Liberté" loading="lazy">
               <span class="gallery-card-badge" data-fr="Extérieur" data-ar="خارجي">Extérieur</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Terrasses panoramiques &amp; duplex" data-ar="تراسات بانورامية ودوبلكس">Terrasses panoramiques &amp; duplex</div>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Vue aérienne, cour &amp; terrasses végétalisées" data-ar="منظر علوي، فناء وتراسات خضراء">Vue aérienne, cour &amp; terrasses végétalisées</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/ext-05.jpg" alt="Espaces commerciaux et façade — Résidence Liberté" loading="lazy">
+              <img src="assets/catalogue/ext-05.jpg" alt="Bureaux et locaux commerciaux en RDC — Résidence Liberté" loading="lazy">
               <span class="gallery-card-badge" data-fr="Espaces Pro" data-ar="مساحات مهنية">Espaces Pro</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
               <div class="gallery-card-caption" data-fr="Bureaux &amp; locaux commerciaux en RDC" data-ar="مكاتب ومحلات تجارية في الطابق الأرضي">Bureaux &amp; locaux commerciaux en RDC</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/liberte/plans/bloc-a-niveau-etg2-12.jpg" alt="Plan d'étage Bloc A — Étage 2 à 12" loading="lazy">
-              <span class="gallery-card-badge" data-fr="Étage" data-ar="طابق">Étage</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Plan d'étage type — Bloc A" data-ar="مخطط طابق نموذجي — العمارة A">Plan d'étage type — Bloc A</div>
+              <img src="assets/catalogue/liberte/liberte-commerces-rdc.jpg" alt="Vitrines commerciales en pied d'immeuble — Résidence Liberté" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Espaces Pro" data-ar="مساحات مهنية">Espaces Pro</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Vitrines commerciales en pied d'immeuble" data-ar="واجهات تجارية في أسفل الإقامة">Vitrines commerciales en pied d'immeuble</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/liberte/plans/bloc-b-niveau-etg1-12.jpg" alt="Plan d'étage Bloc B — Étage 1 à 12" loading="lazy">
-              <span class="gallery-card-badge" data-fr="Étage" data-ar="طابق">Étage</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Plan d'étage type — Bloc B" data-ar="مخطط طابق نموذجي — العمارة B">Plan d'étage type — Bloc B</div>
+              <img src="assets/catalogue/liberte/plans/parking-sous-sol-2.jpg" alt="Plan 3D Parking — 2ème Sous-Sol" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Sous-Sol" data-ar="الطابق السفلي">Sous-Sol</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan 3D Parking — 2ème Sous-Sol" data-ar="مخطط ثلاثي الأبعاد للموقف — الطابق السفلي الثاني">Plan 3D Parking — 2ème Sous-Sol</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/liberte/plans/bloc-c-niveau-etg2-6.jpg" alt="Plan d'étage Bloc C — Étage 2 à 6" loading="lazy">
-              <span class="gallery-card-badge" data-fr="Étage" data-ar="طابق">Étage</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Plan d'étage type — Bloc C" data-ar="مخطط طابق نموذجي — العمارة C">Plan d'étage type — Bloc C</div>
+              <img src="assets/catalogue/liberte/plans/parking-sous-sol-1.jpg" alt="Plan 3D Parking — 1er Sous-Sol" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Sous-Sol" data-ar="الطابق السفلي">Sous-Sol</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan 3D Parking — 1er Sous-Sol" data-ar="مخطط ثلاثي الأبعاد للموقف — الطابق السفلي الأول">Plan 3D Parking — 1er Sous-Sol</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/parking-entresol.jpg" alt="Plan 3D Parking — Entre-Sol" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Entre-Sol" data-ar="تحت أرضي">Entre-Sol</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan 3D Parking — Entre-Sol" data-ar="مخطط ثلاثي الأبعاد للموقف — الطابق تحت الأرضي">Plan 3D Parking — Entre-Sol</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-a-niveau-rdc.jpg" alt="Plan du Rez-de-Chaussée — Bloc A" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc A · RDC" data-ar="العمارة A · الأرضي">Bloc A · RDC</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan du Rez-de-Chaussée — Bloc A" data-ar="مخطط الطابق الأرضي — العمارة A">Plan du Rez-de-Chaussée — Bloc A</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-a-niveau-etg1.jpg" alt="Plan du 1er Étage — Bloc A" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc A · Étage 1" data-ar="العمارة A · الطابق 1">Bloc A · Étage 1</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan du 1er Étage — Bloc A" data-ar="مخطط الطابق الأول — العمارة A">Plan du 1er Étage — Bloc A</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-a-niveau-etg2-12.jpg" alt="Plan d'étage courant 2 à 12 — Bloc A" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc A · Étages 2–12" data-ar="العمارة A · الطوابق 2–12">Bloc A · Étages 2–12</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan d'étage courant (2 à 12) — Bloc A" data-ar="مخطط الطوابق المتكررة (2 إلى 12) — العمارة A">Plan d'étage courant (2 à 12) — Bloc A</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-a-niveau-etg13.jpg" alt="Plan du 13ème Étage Duplex — Bloc A" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc A · Étage 13" data-ar="العمارة A · الطابق 13">Bloc A · Étage 13</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan du 13ème Étage (Duplex) — Bloc A" data-ar="مخطط الطابق 13 (دوبلكس) — العمارة A">Plan du 13ème Étage (Duplex) — Bloc A</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-a-niveau-etg14.jpg" alt="Plan du 14ème Étage Duplex — Bloc A" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc A · Étage 14" data-ar="العمارة A · الطابق 14">Bloc A · Étage 14</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan du 14ème Étage (Duplex) — Bloc A" data-ar="مخطط الطابق 14 (دوبلكس) — العمارة A">Plan du 14ème Étage (Duplex) — Bloc A</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-b-niveau-rdc.jpg" alt="Plan du Rez-de-Chaussée — Bloc B" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc B · RDC" data-ar="العمارة B · الأرضي">Bloc B · RDC</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan du Rez-de-Chaussée — Bloc B" data-ar="مخطط الطابق الأرضي — العمارة B">Plan du Rez-de-Chaussée — Bloc B</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-b-niveau-etg1-12.jpg" alt="Plan d'étage courant 1 à 12 — Bloc B" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc B · Étages 1–12" data-ar="العمارة B · الطوابق 1–12">Bloc B · Étages 1–12</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan d'étage courant (1 à 12) — Bloc B" data-ar="مخطط الطوابق المتكررة (1 إلى 12) — العمارة B">Plan d'étage courant (1 à 12) — Bloc B</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-b-niveau-etg13.jpg" alt="Plan du 13ème Étage Duplex — Bloc B" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc B · Étage 13" data-ar="العمارة B · الطابق 13">Bloc B · Étage 13</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan du 13ème Étage (Duplex) — Bloc B" data-ar="مخطط الطابق 13 (دوبلكس) — العمارة B">Plan du 13ème Étage (Duplex) — Bloc B</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-b-niveau-etg14.jpg" alt="Plan du 14ème Étage Duplex — Bloc B" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc B · Étage 14" data-ar="العمارة B · الطابق 14">Bloc B · Étage 14</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan du 14ème Étage (Duplex) — Bloc B" data-ar="مخطط الطابق 14 (دوبلكس) — العمارة B">Plan du 14ème Étage (Duplex) — Bloc B</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-c-niveau-rdc.jpg" alt="Plan du Rez-de-Chaussée — Bloc C" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc C · RDC" data-ar="العمارة C · الأرضي">Bloc C · RDC</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan du Rez-de-Chaussée — Bloc C" data-ar="مخطط الطابق الأرضي — العمارة C">Plan du Rez-de-Chaussée — Bloc C</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-c-niveau-etg1.jpg" alt="Plan du 1er Étage — Bloc C" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc C · Étage 1" data-ar="العمارة C · الطابق 1">Bloc C · Étage 1</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan du 1er Étage — Bloc C" data-ar="مخطط الطابق الأول — العمارة C">Plan du 1er Étage — Bloc C</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-c-niveau-etg2-6.jpg" alt="Plan d'étage courant 2 à 6 — Bloc C" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc C · Étages 2–6" data-ar="العمارة C · الطوابق 2–6">Bloc C · Étages 2–6</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan d'étage courant (2 à 6) — Bloc C" data-ar="مخطط الطوابق المتكررة (2 إلى 6) — العمارة C">Plan d'étage courant (2 à 6) — Bloc C</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-c-niveau-etg7-8.jpg" alt="Plan des Étages 7 et 8 Duplex — Bloc C" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc C · Étages 7–8" data-ar="العمارة C · الطابقان 7–8">Bloc C · Étages 7–8</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan des Étages 7 &amp; 8 (Duplex) — Bloc C" data-ar="مخطط الطابقين 7 و 8 (دوبلكس) — العمارة C">Plan des Étages 7 &amp; 8 (Duplex) — Bloc C</div>
             </div>
           </div>
           <!-- Groupe dupliqué pour boucle infinie sans saut -->
           <div class="gallery-group" aria-hidden="true">
             <div class="gallery-card">
-              <img src="assets/catalogue/liberte/liberte-facade-a.jpg" alt="Façade Bloc A — Résidence Liberté" loading="lazy">
+              <img src="assets/catalogue/liberte/liberte-facade-a.jpg" alt="Perspective générale et parvis — Bloc A" loading="lazy">
               <span class="gallery-card-badge" data-fr="Bloc A" data-ar="العمارة A">Bloc A</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Façade contemporaine — Bloc A" data-ar="واجهة عصرية — العمارة A">Façade contemporaine — Bloc A</div>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Perspective générale &amp; parvis — Bloc A (R+14)" data-ar="منظور عام وساحة — العمارة A (14 طابقاً)">Perspective générale &amp; parvis — Bloc A (R+14)</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/liberte/liberte-facade-b.jpg" alt="Façade Bloc B — Résidence Liberté" loading="lazy">
+              <img src="assets/catalogue/liberte/liberte-bloc-a-angle.jpg" alt="Élévation architecturale — Bloc A" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc A" data-ar="العمارة A">Bloc A</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Élévation architecturale — Bloc A" data-ar="الواجهة المعمارية — العمارة A">Élévation architecturale — Bloc A</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/liberte-facade-b.jpg" alt="Façade contemporaine — Bloc B" loading="lazy">
               <span class="gallery-card-badge" data-fr="Bloc B" data-ar="العمارة B">Bloc B</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Lignes architecturales — Bloc B" data-ar="خطوط معمارية — العمارة B">Lignes architecturales — Bloc B</div>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Façade contemporaine — Bloc B (R+14)" data-ar="واجهة عصرية — العمارة B (14 طابقاً)">Façade contemporaine — Bloc B (R+14)</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/liberte/liberte-facade-c.jpg" alt="Façade Bloc C — Résidence Liberté" loading="lazy">
+              <img src="assets/catalogue/liberte/liberte-facade-c.jpg" alt="Façade principale — Bloc C" loading="lazy">
               <span class="gallery-card-badge" data-fr="Bloc C" data-ar="العمارة C">Bloc C</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Élégance minérale — Bloc C" data-ar="أناقة التصميم — العمارة C">Élégance minérale — Bloc C</div>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Façade principale — Bloc C (R+8)" data-ar="الواجهة الرئيسية — العمارة C (8 طوابق)">Façade principale — Bloc C (R+8)</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/bloc_c.jpg" alt="Perspective d'angle — Blocs B et C" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Blocs B &amp; C" data-ar="العمارتان B و C">Blocs B &amp; C</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Perspective d'angle — Blocs B &amp; C" data-ar="منظور زاوية — العمارتان B و C">Perspective d'angle — Blocs B &amp; C</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/liberte-bloc-c-laterale.jpg" alt="Façade latérale et placette — Bloc C" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc C" data-ar="العمارة C">Bloc C</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Façade latérale &amp; placette — Bloc C" data-ar="الواجهة الجانبية والساحة — العمارة C">Façade latérale &amp; placette — Bloc C</div>
             </div>
             <div class="gallery-card">
               <img src="assets/catalogue/liberte/liberte-terrasses.jpg" alt="Terrasses et espaces extérieurs — Résidence Liberté" loading="lazy">
               <span class="gallery-card-badge" data-fr="Extérieur" data-ar="خارجي">Extérieur</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Terrasses panoramiques &amp; duplex" data-ar="تراسات بانورامية ودوبلكس">Terrasses panoramiques &amp; duplex</div>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Vue aérienne, cour &amp; terrasses végétalisées" data-ar="منظر علوي، فناء وتراسات خضراء">Vue aérienne, cour &amp; terrasses végétalisées</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/ext-05.jpg" alt="Espaces commerciaux et façade — Résidence Liberté" loading="lazy">
+              <img src="assets/catalogue/ext-05.jpg" alt="Bureaux et locaux commerciaux en RDC — Résidence Liberté" loading="lazy">
               <span class="gallery-card-badge" data-fr="Espaces Pro" data-ar="مساحات مهنية">Espaces Pro</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
               <div class="gallery-card-caption" data-fr="Bureaux &amp; locaux commerciaux en RDC" data-ar="مكاتب ومحلات تجارية في الطابق الأرضي">Bureaux &amp; locaux commerciaux en RDC</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/liberte/plans/bloc-a-niveau-etg2-12.jpg" alt="Plan d'étage Bloc A — Étage 2 à 12" loading="lazy">
-              <span class="gallery-card-badge" data-fr="Étage" data-ar="طابق">Étage</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Plan d'étage type — Bloc A" data-ar="مخطط طابق نموذجي — العمارة A">Plan d'étage type — Bloc A</div>
+              <img src="assets/catalogue/liberte/liberte-commerces-rdc.jpg" alt="Vitrines commerciales en pied d'immeuble — Résidence Liberté" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Espaces Pro" data-ar="مساحات مهنية">Espaces Pro</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Vitrines commerciales en pied d'immeuble" data-ar="واجهات تجارية في أسفل الإقامة">Vitrines commerciales en pied d'immeuble</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/liberte/plans/bloc-b-niveau-etg1-12.jpg" alt="Plan d'étage Bloc B — Étage 1 à 12" loading="lazy">
-              <span class="gallery-card-badge" data-fr="Étage" data-ar="طابق">Étage</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Plan d'étage type — Bloc B" data-ar="مخطط طابق نموذجي — العمارة B">Plan d'étage type — Bloc B</div>
+              <img src="assets/catalogue/liberte/plans/parking-sous-sol-2.jpg" alt="Plan 3D Parking — 2ème Sous-Sol" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Sous-Sol" data-ar="الطابق السفلي">Sous-Sol</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan 3D Parking — 2ème Sous-Sol" data-ar="مخطط ثلاثي الأبعاد للموقف — الطابق السفلي الثاني">Plan 3D Parking — 2ème Sous-Sol</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/liberte/plans/bloc-c-niveau-etg2-6.jpg" alt="Plan d'étage Bloc C — Étage 2 à 6" loading="lazy">
-              <span class="gallery-card-badge" data-fr="Étage" data-ar="طابق">Étage</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Plan d'étage type — Bloc C" data-ar="مخطط طابق نموذجي — العمارة C">Plan d'étage type — Bloc C</div>
+              <img src="assets/catalogue/liberte/plans/parking-sous-sol-1.jpg" alt="Plan 3D Parking — 1er Sous-Sol" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Sous-Sol" data-ar="الطابق السفلي">Sous-Sol</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan 3D Parking — 1er Sous-Sol" data-ar="مخطط ثلاثي الأبعاد للموقف — الطابق السفلي الأول">Plan 3D Parking — 1er Sous-Sol</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/parking-entresol.jpg" alt="Plan 3D Parking — Entre-Sol" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Entre-Sol" data-ar="تحت أرضي">Entre-Sol</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan 3D Parking — Entre-Sol" data-ar="مخطط ثلاثي الأبعاد للموقف — الطابق تحت الأرضي">Plan 3D Parking — Entre-Sol</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-a-niveau-rdc.jpg" alt="Plan du Rez-de-Chaussée — Bloc A" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc A · RDC" data-ar="العمارة A · الأرضي">Bloc A · RDC</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan du Rez-de-Chaussée — Bloc A" data-ar="مخطط الطابق الأرضي — العمارة A">Plan du Rez-de-Chaussée — Bloc A</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-a-niveau-etg1.jpg" alt="Plan du 1er Étage — Bloc A" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc A · Étage 1" data-ar="العمارة A · الطابق 1">Bloc A · Étage 1</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan du 1er Étage — Bloc A" data-ar="مخطط الطابق الأول — العمارة A">Plan du 1er Étage — Bloc A</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-a-niveau-etg2-12.jpg" alt="Plan d'étage courant 2 à 12 — Bloc A" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc A · Étages 2–12" data-ar="العمارة A · الطوابق 2–12">Bloc A · Étages 2–12</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan d'étage courant (2 à 12) — Bloc A" data-ar="مخطط الطوابق المتكررة (2 إلى 12) — العمارة A">Plan d'étage courant (2 à 12) — Bloc A</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-a-niveau-etg13.jpg" alt="Plan du 13ème Étage Duplex — Bloc A" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc A · Étage 13" data-ar="العمارة A · الطابق 13">Bloc A · Étage 13</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan du 13ème Étage (Duplex) — Bloc A" data-ar="مخطط الطابق 13 (دوبلكس) — العمارة A">Plan du 13ème Étage (Duplex) — Bloc A</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-a-niveau-etg14.jpg" alt="Plan du 14ème Étage Duplex — Bloc A" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc A · Étage 14" data-ar="العمارة A · الطابق 14">Bloc A · Étage 14</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan du 14ème Étage (Duplex) — Bloc A" data-ar="مخطط الطابق 14 (دوبلكس) — العمارة A">Plan du 14ème Étage (Duplex) — Bloc A</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-b-niveau-rdc.jpg" alt="Plan du Rez-de-Chaussée — Bloc B" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc B · RDC" data-ar="العمارة B · الأرضي">Bloc B · RDC</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan du Rez-de-Chaussée — Bloc B" data-ar="مخطط الطابق الأرضي — العمارة B">Plan du Rez-de-Chaussée — Bloc B</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-b-niveau-etg1-12.jpg" alt="Plan d'étage courant 1 à 12 — Bloc B" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc B · Étages 1–12" data-ar="العمارة B · الطوابق 1–12">Bloc B · Étages 1–12</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan d'étage courant (1 à 12) — Bloc B" data-ar="مخطط الطوابق المتكررة (1 إلى 12) — العمارة B">Plan d'étage courant (1 à 12) — Bloc B</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-b-niveau-etg13.jpg" alt="Plan du 13ème Étage Duplex — Bloc B" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc B · Étage 13" data-ar="العمارة B · الطابق 13">Bloc B · Étage 13</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan du 13ème Étage (Duplex) — Bloc B" data-ar="مخطط الطابق 13 (دوبلكس) — العمارة B">Plan du 13ème Étage (Duplex) — Bloc B</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-b-niveau-etg14.jpg" alt="Plan du 14ème Étage Duplex — Bloc B" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc B · Étage 14" data-ar="العمارة B · الطابق 14">Bloc B · Étage 14</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan du 14ème Étage (Duplex) — Bloc B" data-ar="مخطط الطابق 14 (دوبلكس) — العمارة B">Plan du 14ème Étage (Duplex) — Bloc B</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-c-niveau-rdc.jpg" alt="Plan du Rez-de-Chaussée — Bloc C" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc C · RDC" data-ar="العمارة C · الأرضي">Bloc C · RDC</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan du Rez-de-Chaussée — Bloc C" data-ar="مخطط الطابق الأرضي — العمارة C">Plan du Rez-de-Chaussée — Bloc C</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-c-niveau-etg1.jpg" alt="Plan du 1er Étage — Bloc C" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc C · Étage 1" data-ar="العمارة C · الطابق 1">Bloc C · Étage 1</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan du 1er Étage — Bloc C" data-ar="مخطط الطابق الأول — العمارة C">Plan du 1er Étage — Bloc C</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-c-niveau-etg2-6.jpg" alt="Plan d'étage courant 2 à 6 — Bloc C" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc C · Étages 2–6" data-ar="العمارة C · الطوابق 2–6">Bloc C · Étages 2–6</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan d'étage courant (2 à 6) — Bloc C" data-ar="مخطط الطوابق المتكررة (2 إلى 6) — العمارة C">Plan d'étage courant (2 à 6) — Bloc C</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/liberte/plans/bloc-c-niveau-etg7-8.jpg" alt="Plan des Étages 7 et 8 Duplex — Bloc C" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc C · Étages 7–8" data-ar="العمارة C · الطابقان 7–8">Bloc C · Étages 7–8</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan des Étages 7 &amp; 8 (Duplex) — Bloc C" data-ar="مخطط الطابقين 7 و 8 (دوبلكس) — العمارة C">Plan des Étages 7 &amp; 8 (Duplex) — Bloc C</div>
             </div>
           </div>
         </div>
@@ -2131,13 +2848,10 @@
       <div class="brochure-box">
         <div class="brochure-box-text">
           <h3 data-fr="Votre Projet à la Résidence Liberté commence ici" data-ar="مشروعكم في إقامة الحرية يبدأ هنا">Votre Projet à la Résidence Liberté commence ici</h3>
-          <p style="color:#555b67; margin:0;" data-fr="Recevez une proposition financière détaillée adaptée à votre typologie souhaitée (F3, F4, F5, Duplex)." data-ar="احصلوا على عرض أسعار تفصيلي يناسب اختياركم للشقة (F3، F4، F5، دوبلكس).">Recevez une proposition financière détaillée adaptée à votre typologie souhaitée (F3, F4, F5, Duplex).</p>
+          <p style="color:#555b67; margin:0;" data-fr="Recevez une proposition financière détaillée adaptée à votre typologie souhaitée (F2 à F6 &amp; Duplex)." data-ar="احصلوا على عرض أسعار تفصيلي يناسب اختياركم للشقة (من F2 إلى F6 ودوبلكس).">Recevez une proposition financière détaillée adaptée à votre typologie souhaitée (F2 à F6 &amp; Duplex).</p>
         </div>
         <div class="brochure-box-ctas">
-          <a class="btn-devis-cta" href="contact.html?projet=liberte#contact">
-            <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span data-fr="Demander un Devis ↗" data-ar="طلب عرض أسعار ↗">Demander un Devis ↗</span>
-          </a>
+          <a class="btn" href="contact.html?projet=liberte#contact" data-fr="Demander un Devis ↗" data-ar="طلب عرض أسعار ↖">Demander un Devis ↗</a>
         </div>
       </div>
     </section>
@@ -2149,14 +2863,14 @@
       <div class="location-map">
         <iframe src="https://maps.google.com/maps?q=35.7563166,-0.5400753&amp;z=17&amp;output=embed" title="Carte — Résidence Liberté" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
-      <a class="brochure" href="https://maps.app.goo.gl/u23bEXixHhYBVQg89" target="_blank" rel="noopener noreferrer" style="margin-top:24px;" data-fr="Ouvrir dans Google Maps ↗" data-ar="فتح في خرائط جوجل ↗">Ouvrir dans Google Maps ↗</a>
+      <a class="brochure" href="https://maps.app.goo.gl/u23bEXixHhYBVQg89" target="_blank" rel="noopener noreferrer" style="margin-top:24px;" data-fr="Ouvrir dans Google Maps ↗" data-ar="فتح في خرائط Google ↖">Ouvrir dans Google Maps ↗</a>
     </section>
   </main>
 
   <!-- Lightbox Modal -->
   <div id="lightbox">
-    <button id="close" aria-label="Fermer la photo">&times;</button>
-    <img src="" alt="Photo agrandie">
+    <button id="close" aria-label="Fermer la photo" data-aria-fr="Fermer la photo" data-aria-ar="إغلاق الصورة">&times;</button>
+    <img src="" alt="Photo agrandie" data-alt-fr="Photo agrandie" data-alt-ar="صورة مكبّرة">
   </div>
 
   <!-- Footer -->
@@ -2164,26 +2878,26 @@
     <div class="footer-main">
       <div class="footer-brand">
         <img src="assets/4.svg" alt="RADICE">
-        <p>L’architecture qui revient à l’essentiel.</p>
+        <p data-fr="L’architecture qui revient à l’essentiel." data-ar="هندسة معمارية تعود إلى الجوهر.">L’architecture qui revient à l’essentiel.</p>
       </div>
       <div>
-        <h3>Navigation</h3>
-        <a href="index.html">Accueil</a>
-        <a href="a-propos.html">À propos</a>
-        <a href="liberte.html">Résidence Liberté</a>
-        <a href="renaissance.html">Résidence Renaissance</a>
-        <a href="carriere.html">Carrière</a>
-        <a href="contact.html">Contact</a>
+        <h3 data-fr="Navigation" data-ar="روابط سريعة">Navigation</h3>
+        <a href="index.html" data-fr="Accueil" data-ar="الرئيسية">Accueil</a>
+        <a href="a-propos.html" data-fr="À propos" data-ar="من نحن">À propos</a>
+        <a href="liberte.html" data-fr="Résidence Liberté" data-ar="إقامة الحرية">Résidence Liberté</a>
+        <a href="renaissance.html" data-fr="Résidence Renaissance" data-ar="إقامة رينيسانس">Résidence Renaissance</a>
+        <a href="carriere.html" data-fr="Carrière" data-ar="التوظيف">Carrière</a>
+        <a href="contact.html" data-fr="Contact" data-ar="اتصل بنا">Contact</a>
       </div>
       <div>
-        <h3>Contact</h3>
-        <a href="tel:+213660673938"><span class="contact-item"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 6h6M10 18h4"/></svg><span>0660 67 39 38</span></span></a>
-        <a href="tel:+213658030820"><span class="contact-item"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 6h6M10 18h4"/></svg><span>0658 03 08 20</span></span></a>
-        <a href="mailto:info@radicepromotion.com"><span class="contact-item"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>info@radicepromotion.com</span></span></a>
-        <p class="footer-address"><span class="footer-address-icon"><svg viewBox="0 0 24 24"><path d="M12 21s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/></svg></span><span>311 Chemin de wilaya 75, Belgaïd, Bir El Djir, Oran</span></p>
+        <h3 data-fr="Contact" data-ar="معلومات التواصل">Contact</h3>
+        <a href="tel:+213660673938"><span class="contact-item"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 6h6M10 18h4"/></svg><span dir="ltr">0660 67 39 38</span></span></a>
+        <a href="tel:+213658030820"><span class="contact-item"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 6h6M10 18h4"/></svg><span dir="ltr">0658 03 08 20</span></span></a>
+        <a href="mailto:info@radicepromotion.com"><span class="contact-item"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span dir="ltr">info@radicepromotion.com</span></span></a>
+        <p class="footer-address"><span class="footer-address-icon"><svg viewBox="0 0 24 24"><path d="M12 21s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/></svg></span><span data-fr="311 Chemin de wilaya 75, Belgaïd, Bir El Djir, Oran" data-ar="311 الطريق الولائي رقم 75، بلقايد، بئر الجير، وهران">311 Chemin de wilaya 75, Belgaïd, Bir El Djir, Oran</span></p>
       </div>
       <div>
-        <h3>Suivez RADICE</h3>
+        <h3 data-fr="Suivez RADICE" data-ar="تابعوا راديس">Suivez RADICE</h3>
         <div class="social-icons">
           <a class="social-icon" href="https://www.instagram.com/radicepromotion/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span class="sr-only">Instagram</span></a>
           <a class="social-icon" href="https://web.facebook.com/people/Radice/61594361141129/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 21v-8h3l.5-3H14V8c0-.9.3-1.5 1.6-1.5h2V3.8c-.4-.1-1.5-.2-2.8-.2-2.8 0-4.7 1.7-4.7 4.9V10H7v3h3.1v8H14Z"/></svg><span class="sr-only">Facebook</span></a>
@@ -2191,12 +2905,12 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 RADICE Promotion Immobilière. Tous droits réservés.</span>
-      <a href="contact.html">Nous contacter</a>
+      <span data-fr="© 2026 RADICE Promotion Immobilière. Tous droits réservés." data-ar="© 2026 راديس للترقية العقارية. جميع الحقوق محفوظة.">© 2026 RADICE Promotion Immobilière. Tous droits réservés.</span>
+      <a href="contact.html" data-fr="Nous contacter" data-ar="تواصل معنا">Nous contacter</a>
     </div>
   </footer>
 
-  <a class="whatsapp-float" href="https://wa.me/213660673938" target="_blank" rel="noopener noreferrer" aria-label="Contacter RADICE sur WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.2A11.6 11.6 0 0 0 6 21.7L4.5 27l5.5-1.4A11.6 11.6 0 1 0 16 4.2Z"/><path d="M12.1 10.2c-.3-.6-1-.6-1.4-.1-.6.6-1.1 1.4-1 2.5.1 1.5 1.3 3.5 3 5.2 1.7 1.7 3.8 2.9 5.3 3 1.1.1 1.9-.4 2.5-1 .5-.5.4-1.2-.2-1.5l-2.2-1.1c-.4-.2-.8-.1-1.1.2l-.8.9a9 9 0 0 1-3.8-3.8l.9-.8c.3-.3.4-.7.2-1.1l-1.4-2.4Z" fill="#19255A"/></svg></a>
+  <a class="whatsapp-float" href="https://wa.me/213660673938" target="_blank" rel="noopener noreferrer" aria-label="Contacter RADICE sur WhatsApp" data-aria-fr="Contacter RADICE sur WhatsApp" data-aria-ar="تواصل مع راديس عبر واتساب"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.2A11.6 11.6 0 0 0 6 21.7L4.5 27l5.5-1.4A11.6 11.6 0 1 0 16 4.2Z"/><path d="M12.1 10.2c-.3-.6-1-.6-1.4-.1-.6.6-1.1 1.4-1 2.5.1 1.5 1.3 3.5 3 5.2 1.7 1.7 3.8 2.9 5.3 3 1.1.1 1.9-.4 2.5-1 .5-.5.4-1.2-.2-1.5l-2.2-1.1c-.4-.2-.8-.1-1.1.2l-.8.9a9 9 0 0 1-3.8-3.8l.9-.8c.3-.3.4-.7.2-1.1l-1.4-2.4Z" fill="#19255A"/></svg></a>
 
   <script>
         // =========================================================================
@@ -2290,6 +3004,8 @@
       card.addEventListener('click', () => {
         const img = card.querySelector('img');
         if (img && lb) {
+          const isPlanImg = img.getAttribute('src')?.includes('/plans/');
+          lb.classList.toggle('is-mirrored', !isPlanImg);
           lb.style.display = 'flex';
           lb.querySelector('img').src = img.src;
         }
@@ -2438,20 +3154,20 @@
           img3d: "assets/catalogue/liberte/plans/bloc-a-t4c-rdc-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-a-t4c-rdc-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "18 m²" },
-            { fr: "Salon", ar: "غرفة المعيشة", val: "17 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "18 m²" },
+            { fr: "Salon", ar: "صالون الاستقبال", val: "17 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "16 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "11 m²" },
             { fr: "SDE", ar: "حمام", val: "7 m²" },
             { fr: "Hall", ar: "بهو", val: "14 m²" },
             { fr: "Loggia", ar: "لوجيا", val: "6 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "3 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "92 m²", total: true },
-            { fr: "Cour (Utile)", ar: "فناء (المفيدة)", val: "33 m²" },
-            { fr: "Surface Totale + Cour (Utile)", ar: "المساحة الإجمالية + فناء (المفيدة)", val: "125 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "104 m²" },
-            { fr: "Cour (Plancher)", ar: "فناء (الأرضية)", val: "38 m²" },
-            { fr: "Surface Totale + Cour (Plancher)", ar: "المساحة الإجمالية + فناء (الأرضية)", val: "142 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "3 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "92 m²", total: true },
+            { fr: "Cour (Utile)", ar: "فناء خاص (مساحة مفيدة)", val: "33 m²" },
+            { fr: "Surface Totale + Cour (Utile)", ar: "المساحة الصافية + الفناء", val: "125 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "104 m²" },
+            { fr: "Cour (Plancher)", ar: "فناء خاص (مساحة مبنية)", val: "38 m²" },
+            { fr: "Surface Totale + Cour (Plancher)", ar: "المساحة الإجمالية المبنية + الفناء", val: "142 m²", total: true }
           ]
         },
         a_t4b: {
@@ -2461,20 +3177,20 @@
           img3d: "assets/catalogue/liberte/plans/bloc-a-t4b-etg1-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-a-t4b-etg1-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "24 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "24 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "20 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "13 m²" },
             { fr: "Chambre 3", ar: "غرفة 3", val: "16 m²" },
             { fr: "SDE", ar: "حمام", val: "5 m²" },
             { fr: "Hall", ar: "بهو", val: "23 m²" },
             { fr: "Balcon", ar: "شرفة", val: "12 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "3 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "116 m²", total: true },
-            { fr: "Cour (Utile)", ar: "فناء (المفيدة)", val: "14 m²" },
-            { fr: "Surface Totale + Cour (Utile)", ar: "المساحة الإجمالية + فناء (المفيدة)", val: "130 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "128 m²" },
-            { fr: "Cour (Plancher)", ar: "فناء (الأرضية)", val: "16 m²" },
-            { fr: "Surface Totale + Cour (Plancher)", ar: "المساحة الإجمالية + فناء (الأرضية)", val: "144 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "3 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "116 m²", total: true },
+            { fr: "Cour (Utile)", ar: "فناء خاص (مساحة مفيدة)", val: "14 m²" },
+            { fr: "Surface Totale + Cour (Utile)", ar: "المساحة الصافية + الفناء", val: "130 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "128 m²" },
+            { fr: "Cour (Plancher)", ar: "فناء خاص (مساحة مبنية)", val: "16 m²" },
+            { fr: "Surface Totale + Cour (Plancher)", ar: "المساحة الإجمالية المبنية + الفناء", val: "144 m²", total: true }
           ]
         },
         a_t5a: {
@@ -2484,7 +3200,7 @@
           img3d: "assets/catalogue/liberte/plans/bloc-a-t5a-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-a-t5a-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "24 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "24 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "24 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "17 m²" },
             { fr: "Chambre 3", ar: "غرفة 3", val: "16 m²" },
@@ -2492,9 +3208,9 @@
             { fr: "SDE", ar: "حمام", val: "7 m²" },
             { fr: "Hall", ar: "بهو", val: "15 m²" },
             { fr: "Balcon", ar: "شرفة", val: "10 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "4 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "128 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "142 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "4 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "128 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "142 m²", total: true }
           ]
         },
         a_t6c: {
@@ -2504,23 +3220,23 @@
           img3d: "assets/catalogue/liberte/plans/bloc-a-t6c-etg1-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-a-t6c-etg1-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "19 m²" },
-            { fr: "Salon", ar: "غرفة المعيشة", val: "16 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "19 m²" },
+            { fr: "Salon", ar: "صالون الاستقبال", val: "16 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "14 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "13 m²" },
             { fr: "Chambre 3", ar: "غرفة 3", val: "15 m²" },
             { fr: "Chambre 4", ar: "غرفة 4", val: "19 m²" },
             { fr: "SDE", ar: "حمام", val: "4 m²" },
-            { fr: "WC", ar: "مرحاض", val: "2 m²" },
+            { fr: "WC", ar: "دورة مياه", val: "2 m²" },
             { fr: "Hall", ar: "بهو", val: "18 m²" },
             { fr: "Balcon", ar: "شرفة", val: "5 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "6 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "131 m²", total: true },
-            { fr: "Terrasse (Utile)", ar: "سطح (المفيدة)", val: "91 m²" },
-            { fr: "Surface Totale + Terrasse (Utile)", ar: "المساحة الإجمالية + سطح (المفيدة)", val: "222 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "146 m²" },
-            { fr: "Terrasse (Plancher)", ar: "سطح (الأرضية)", val: "96 m²" },
-            { fr: "Surface Totale + Terrasse (Plancher)", ar: "المساحة الإجمالية + سطح (الأرضية)", val: "242 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "6 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "131 m²", total: true },
+            { fr: "Terrasse (Utile)", ar: "تراس (مساحة مفيدة)", val: "91 m²" },
+            { fr: "Surface Totale + Terrasse (Utile)", ar: "المساحة الصافية + التراس", val: "222 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "146 m²" },
+            { fr: "Terrasse (Plancher)", ar: "تراس (مساحة مبنية)", val: "96 m²" },
+            { fr: "Surface Totale + Terrasse (Plancher)", ar: "المساحة الإجمالية المبنية + التراس", val: "242 m²", total: true }
           ]
         },
         a_t4a: {
@@ -2530,16 +3246,16 @@
           img3d: "assets/catalogue/liberte/plans/bloc-a-t4a-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-a-t4a-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "28 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "28 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "20 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "13 m²" },
             { fr: "Chambre 3", ar: "غرفة 3", val: "16 m²" },
             { fr: "SDE", ar: "حمام", val: "5 m²" },
             { fr: "Hall", ar: "بهو", val: "23 m²" },
             { fr: "Balcon", ar: "شرفة", val: "6 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "3 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "114 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "127 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "3 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "114 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "127 m²", total: true }
           ]
         },
         a_t6a: {
@@ -2549,20 +3265,20 @@
           img3d: "assets/catalogue/liberte/plans/bloc-a-t6a-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-a-t6a-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "19 m²" },
-            { fr: "Salon", ar: "غرفة المعيشة", val: "16 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "19 m²" },
+            { fr: "Salon", ar: "صالون الاستقبال", val: "16 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "14 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "13 m²" },
             { fr: "Chambre 3", ar: "غرفة 3", val: "15 m²" },
             { fr: "Chambre 4", ar: "غرفة 4", val: "22 m²" },
             { fr: "SDE", ar: "حمام", val: "4 m²" },
-            { fr: "WC", ar: "مرحاض", val: "2 m²" },
+            { fr: "WC", ar: "دورة مياه", val: "2 m²" },
             { fr: "Hall", ar: "بهو", val: "18 m²" },
             { fr: "Balcon 1", ar: "شرفة 1", val: "9 m²" },
             { fr: "Balcon 2", ar: "شرفة 2", val: "5 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "7 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "144 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "159 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "7 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "144 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "159 m²", total: true }
           ]
         },
         a_t6b: {
@@ -2572,20 +3288,20 @@
           img3d: "assets/catalogue/liberte/plans/bloc-a-t6b-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-a-t6b-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "19 m²" },
-            { fr: "Salon", ar: "غرفة المعيشة", val: "16 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "19 m²" },
+            { fr: "Salon", ar: "صالون الاستقبال", val: "16 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "14 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "13 m²" },
             { fr: "Chambre 3", ar: "غرفة 3", val: "15 m²" },
             { fr: "Chambre 4", ar: "غرفة 4", val: "22 m²" },
             { fr: "SDE", ar: "حمام", val: "4 m²" },
-            { fr: "WC", ar: "مرحاض", val: "2 m²" },
+            { fr: "WC", ar: "دورة مياه", val: "2 m²" },
             { fr: "Hall", ar: "بهو", val: "18 m²" },
             { fr: "Balcon 1", ar: "شرفة 1", val: "5 m²" },
             { fr: "Balcon 2", ar: "شرفة 2", val: "8 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "7 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "143 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "157 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "7 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "143 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "157 m²", total: true }
           ]
         },
         a_t6d_13: {
@@ -2595,17 +3311,17 @@
           img3d: "assets/catalogue/liberte/plans/bloc-a-t6d-duplex-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-a-t6d-duplex-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "23 m²" },
-            { fr: "Salon", ar: "غرفة المعيشة", val: "19 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "23 m²" },
+            { fr: "Salon", ar: "صالون الاستقبال", val: "19 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "14 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "19 m²" },
             { fr: "SDE", ar: "حمام", val: "4 m²" },
-            { fr: "WC", ar: "مرحاض", val: "2 m²" },
+            { fr: "WC", ar: "دورة مياه", val: "2 m²" },
             { fr: "Hall", ar: "بهو", val: "32 m²" },
             { fr: "Balcon 1 & 2", ar: "شرفة 1 و 2", val: "6 m² + 5 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "5 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "129 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "144 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "5 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "129 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "144 m²", total: true }
           ]
         },
         a_t6d_14: {
@@ -2618,13 +3334,13 @@
             { fr: "Chambre 3", ar: "غرفة 3", val: "35 m²" },
             { fr: "Chambre 4", ar: "غرفة 4", val: "10 m²" },
             { fr: "Hall", ar: "بهو", val: "11 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "9 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "65 m²", total: true },
-            { fr: "Terrasse (Utile)", ar: "سطح (المفيدة)", val: "26 m²" },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "75 m²", total: true },
-            { fr: "Terrasse (Plancher)", ar: "سطح (الأرضية)", val: "28 m²" },
-            { fr: "Surface Appartement Totale (Utile)", ar: "مساحة الشقة الإجمالية (المفيدة)", val: "194 + 26 m²", total: true },
-            { fr: "Surface Appartement Totale (Plancher)", ar: "مساحة الشقة الإجمالية (الأرضية)", val: "219 + 28 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "9 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "65 m²", total: true },
+            { fr: "Terrasse (Utile)", ar: "تراس (مساحة مفيدة)", val: "26 m²" },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "75 m²", total: true },
+            { fr: "Terrasse (Plancher)", ar: "تراس (مساحة مبنية)", val: "28 m²" },
+            { fr: "Surface Appartement Totale (Utile)", ar: "إجمالي مساحة الدوبلكس (المفيدة)", val: "194 + 26 m²", total: true },
+            { fr: "Surface Appartement Totale (Plancher)", ar: "إجمالي مساحة الدوبلكس (المبنية)", val: "219 + 28 m²", total: true }
           ]
         },
         a_t6e_13: {
@@ -2634,15 +3350,15 @@
           img3d: "assets/catalogue/liberte/plans/bloc-a-t6e-duplex-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-a-t6e-duplex-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "19 m²" },
-            { fr: "Salon", ar: "غرفة المعيشة", val: "17 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "19 m²" },
+            { fr: "Salon", ar: "صالون الاستقبال", val: "17 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "13 m²" },
             { fr: "SDE", ar: "حمام", val: "4 m²" },
             { fr: "Hall", ar: "بهو", val: "43 m²" },
             { fr: "Balcon", ar: "شرفة", val: "9 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "3 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "108 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "120 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "3 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "108 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "120 m²", total: true }
           ]
         },
         a_t6e_14: {
@@ -2658,13 +3374,13 @@
             { fr: "SDE", ar: "حمام", val: "8 m²" },
             { fr: "Hall", ar: "بهو", val: "16 m²" },
             { fr: "Balcon", ar: "شرفة", val: "6 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "16 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "102 m²", total: true },
-            { fr: "Terrasse (Utile)", ar: "سطح (المفيدة)", val: "34 m²" },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "114 m²", total: true },
-            { fr: "Terrasse (Plancher)", ar: "سطح (الأرضية)", val: "37 m²" },
-            { fr: "Surface Appartement Totale (Utile)", ar: "مساحة الشقة الإجمالية (المفيدة)", val: "210 + 34 m²", total: true },
-            { fr: "Surface Appartement Totale (Plancher)", ar: "مساحة الشقة الإجمالية (الأرضية)", val: "234 + 37 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "16 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "102 m²", total: true },
+            { fr: "Terrasse (Utile)", ar: "تراس (مساحة مفيدة)", val: "34 m²" },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "114 m²", total: true },
+            { fr: "Terrasse (Plancher)", ar: "تراس (مساحة مبنية)", val: "37 m²" },
+            { fr: "Surface Appartement Totale (Utile)", ar: "إجمالي مساحة الدوبلكس (المفيدة)", val: "210 + 34 m²", total: true },
+            { fr: "Surface Appartement Totale (Plancher)", ar: "إجمالي مساحة الدوبلكس (المبنية)", val: "234 + 37 m²", total: true }
           ]
         },
         a_t6f_13: {
@@ -2674,16 +3390,16 @@
           img3d: "assets/catalogue/liberte/plans/bloc-a-t6f-duplex-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-a-t6f-duplex-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "24 m²" },
-            { fr: "Salon", ar: "غرفة المعيشة", val: "19 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "24 m²" },
+            { fr: "Salon", ar: "صالون الاستقبال", val: "19 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "16 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "11 m²" },
             { fr: "SDE", ar: "حمام", val: "7 m²" },
             { fr: "Hall", ar: "بهو", val: "27 m²" },
             { fr: "Balcon 1 & 2", ar: "شرفة 1 و 2", val: "5 m² + 4 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "4 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "117 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "132 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "4 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "117 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "132 m²", total: true }
           ]
         },
         a_t6f_14: {
@@ -2697,13 +3413,13 @@
             { fr: "Chambre 4", ar: "غرفة 4", val: "11 m²" },
             { fr: "SDE", ar: "حمام", val: "5 m²" },
             { fr: "Hall", ar: "بهو", val: "17 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "9 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "70 m²", total: true },
-            { fr: "Terrasse (Utile)", ar: "سطح (المفيدة)", val: "24 m²" },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "82 m²", total: true },
-            { fr: "Terrasse (Plancher)", ar: "سطح (الأرضية)", val: "27 m²" },
-            { fr: "Surface Appartement Totale (Utile)", ar: "مساحة الشقة الإجمالية (المفيدة)", val: "187 + 24 m²", total: true },
-            { fr: "Surface Appartement Totale (Plancher)", ar: "مساحة الشقة الإجمالية (الأرضية)", val: "214 + 27 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "9 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "70 m²", total: true },
+            { fr: "Terrasse (Utile)", ar: "تراس (مساحة مفيدة)", val: "24 m²" },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "82 m²", total: true },
+            { fr: "Terrasse (Plancher)", ar: "تراس (مساحة مبنية)", val: "27 m²" },
+            { fr: "Surface Appartement Totale (Utile)", ar: "إجمالي مساحة الدوبلكس (المفيدة)", val: "187 + 24 m²", total: true },
+            { fr: "Surface Appartement Totale (Plancher)", ar: "إجمالي مساحة الدوبلكس (المبنية)", val: "214 + 27 m²", total: true }
           ]
         },
 
@@ -2715,19 +3431,19 @@
           img3d: "assets/catalogue/liberte/plans/bloc-b-t4d-rdc-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-b-t4d-rdc-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "22 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "22 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "17 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "12 m²" },
             { fr: "Chambre 3", ar: "غرفة 3", val: "12 m²" },
             { fr: "SDE", ar: "حمام", val: "5 m²" },
             { fr: "Hall", ar: "بهو", val: "11 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "3 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "82 m²", total: true },
-            { fr: "Cour (Utile)", ar: "فناء (المفيدة)", val: "10 m²" },
-            { fr: "Surface Totale + Cour (Utile)", ar: "المساحة الإجمالية + فناء (المفيدة)", val: "92 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "98 m²" },
-            { fr: "Cour (Plancher)", ar: "فناء (الأرضية)", val: "12 m²" },
-            { fr: "Surface Totale + Cour (Plancher)", ar: "المساحة الإجمالية + فناء (الأرضية)", val: "110 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "3 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "82 m²", total: true },
+            { fr: "Cour (Utile)", ar: "فناء خاص (مساحة مفيدة)", val: "10 m²" },
+            { fr: "Surface Totale + Cour (Utile)", ar: "المساحة الصافية + الفناء", val: "92 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "98 m²" },
+            { fr: "Cour (Plancher)", ar: "فناء خاص (مساحة مبنية)", val: "12 m²" },
+            { fr: "Surface Totale + Cour (Plancher)", ar: "المساحة الإجمالية المبنية + الفناء", val: "110 m²", total: true }
           ]
         },
         b_t4e: {
@@ -2737,19 +3453,19 @@
           img3d: "assets/catalogue/liberte/plans/bloc-b-t4e-rdc-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-b-t4e-rdc-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "25 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "25 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "25 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "16 m²" },
             { fr: "Chambre 3", ar: "غرفة 3", val: "17 m²" },
             { fr: "SDE", ar: "حمام", val: "6 m²" },
             { fr: "Hall", ar: "بهو", val: "11 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "2 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "102 m²", total: true },
-            { fr: "Cour (Utile)", ar: "فناء (المفيدة)", val: "11 m²" },
-            { fr: "Surface Totale + Cour (Utile)", ar: "المساحة الإجمالية + فناء (المفيدة)", val: "113 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "117 m²" },
-            { fr: "Cour (Plancher)", ar: "فناء (الأرضية)", val: "11 m²" },
-            { fr: "Surface Totale + Cour (Plancher)", ar: "المساحة الإجمالية + فناء (الأرضية)", val: "128 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "2 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "102 m²", total: true },
+            { fr: "Cour (Utile)", ar: "فناء خاص (مساحة مفيدة)", val: "11 m²" },
+            { fr: "Surface Totale + Cour (Utile)", ar: "المساحة الصافية + الفناء", val: "113 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "117 m²" },
+            { fr: "Cour (Plancher)", ar: "فناء خاص (مساحة مبنية)", val: "11 m²" },
+            { fr: "Surface Totale + Cour (Plancher)", ar: "المساحة الإجمالية المبنية + الفناء", val: "128 m²", total: true }
           ]
         },
         b_t3a: {
@@ -2759,15 +3475,15 @@
           img3d: "assets/catalogue/liberte/plans/bloc-b-t3a-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-b-t3a-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "20 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "20 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "20 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "13 m²" },
             { fr: "SDE", ar: "حمام", val: "4 m²" },
             { fr: "Hall", ar: "بهو", val: "8 m²" },
             { fr: "Balcon", ar: "شرفة", val: "5 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "1 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "71 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "83 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "1 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "71 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "83 m²", total: true }
           ]
         },
         b_t4a: {
@@ -2777,7 +3493,7 @@
           img3d: "assets/catalogue/liberte/plans/bloc-b-t4a-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-b-t4a-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "24 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "24 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "22 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "12 m²" },
             { fr: "Chambre 3", ar: "غرفة 3", val: "16 m²" },
@@ -2785,9 +3501,9 @@
             { fr: "Hall", ar: "بهو", val: "9 m²" },
             { fr: "Balcon 1", ar: "شرفة 1", val: "3 m²" },
             { fr: "Balcon 2", ar: "شرفة 2", val: "7 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "2 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "101 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "114 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "2 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "101 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "114 m²", total: true }
           ]
         },
         b_t4b: {
@@ -2797,16 +3513,16 @@
           img3d: "assets/catalogue/liberte/plans/bloc-b-t4b-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-b-t4b-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "22 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "22 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "19 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "16 m²" },
             { fr: "Chambre 3", ar: "غرفة 3", val: "12 m²" },
             { fr: "SDE", ar: "حمام", val: "5 m²" },
             { fr: "Hall", ar: "بهو", val: "10 m²" },
             { fr: "Balcon", ar: "شرفة", val: "4 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "2 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "90 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "102 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "2 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "90 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "102 m²", total: true }
           ]
         },
         b_t4c: {
@@ -2816,7 +3532,7 @@
           img3d: "assets/catalogue/liberte/plans/bloc-b-t4c-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-b-t4c-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "24 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "24 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "22 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "12 m²" },
             { fr: "Chambre 3", ar: "غرفة 3", val: "16 m²" },
@@ -2824,9 +3540,9 @@
             { fr: "Hall", ar: "بهو", val: "9 m²" },
             { fr: "Balcon 1", ar: "شرفة 1", val: "3 m²" },
             { fr: "Balcon 2", ar: "شرفة 2", val: "3 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "2 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "97 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "110 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "2 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "97 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "110 m²", total: true }
           ]
         },
         b_t5a_13: {
@@ -2836,16 +3552,16 @@
           img3d: "assets/catalogue/liberte/plans/bloc-b-t5a-duplex-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-b-t5a-duplex-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "30 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "30 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "16 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "15 m²" },
             { fr: "SDE", ar: "حمام", val: "5 m²" },
             { fr: "Hall", ar: "بهو", val: "43 m²" },
             { fr: "Balcons 1 & 2", ar: "شرفة 1 و 2", val: "8 m² + 10 m²" },
             { fr: "Loggia", ar: "لوجيا", val: "5 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "3 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "135 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "153 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "3 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "135 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "153 m²", total: true }
           ]
         },
         b_t5a_14: {
@@ -2860,13 +3576,13 @@
             { fr: "SDE", ar: "حمام", val: "6 m²" },
             { fr: "Hall", ar: "بهو", val: "17 m²" },
             { fr: "Balcon 3", ar: "شرفة 3", val: "4 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "14 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "86 m²", total: true },
-            { fr: "Terrasse (Utile)", ar: "سطح (المفيدة)", val: "47 m²" },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "100 m²", total: true },
-            { fr: "Terrasse (Plancher)", ar: "سطح (الأرضية)", val: "51 m²" },
-            { fr: "Surface Appartement Totale (Utile)", ar: "مساحة الشقة الإجمالية (المفيدة)", val: "221 + 47 m²", total: true },
-            { fr: "Surface Appartement Totale (Plancher)", ar: "مساحة الشقة الإجمالية (الأرضية)", val: "253 + 51 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "14 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "86 m²", total: true },
+            { fr: "Terrasse (Utile)", ar: "تراس (مساحة مفيدة)", val: "47 m²" },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "100 m²", total: true },
+            { fr: "Terrasse (Plancher)", ar: "تراس (مساحة مبنية)", val: "51 m²" },
+            { fr: "Surface Appartement Totale (Utile)", ar: "إجمالي مساحة الدوبلكس (المفيدة)", val: "221 + 47 m²", total: true },
+            { fr: "Surface Appartement Totale (Plancher)", ar: "إجمالي مساحة الدوبلكس (المبنية)", val: "253 + 51 m²", total: true }
           ]
         },
         b_t6a_13: {
@@ -2876,16 +3592,16 @@
           img3d: "assets/catalogue/liberte/plans/bloc-b-t6a-duplex-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-b-t6a-duplex-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "21 m²" },
-            { fr: "Salon", ar: "غرفة المعيشة", val: "21 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "21 m²" },
+            { fr: "Salon", ar: "صالون الاستقبال", val: "21 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "17 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "17 m²" },
             { fr: "SDE", ar: "حمام", val: "5 m²" },
             { fr: "Hall", ar: "بهو", val: "26 m²" },
             { fr: "Balcon", ar: "شرفة", val: "18 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "3 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "128 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "143 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "3 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "128 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "143 m²", total: true }
           ]
         },
         b_t6a_14: {
@@ -2899,13 +3615,13 @@
             { fr: "Chambre 4", ar: "غرفة 4", val: "14 m²" },
             { fr: "SDE", ar: "حمام", val: "5 m²" },
             { fr: "Hall", ar: "بهو", val: "12 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "10 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "66 m²", total: true },
-            { fr: "Terrasse (Utile)", ar: "سطح (المفيدة)", val: "20 m²" },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "80 m²", total: true },
-            { fr: "Terrasse (Plancher)", ar: "سطح (الأرضية)", val: "21 m²" },
-            { fr: "Surface Appartement Totale (Utile)", ar: "مساحة الشقة الإجمالية (المفيدة)", val: "194 + 20 m²", total: true },
-            { fr: "Surface Appartement Totale (Plancher)", ar: "مساحة الشقة الإجمالية (الأرضية)", val: "223 + 21 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "10 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "66 m²", total: true },
+            { fr: "Terrasse (Utile)", ar: "تراس (مساحة مفيدة)", val: "20 m²" },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "80 m²", total: true },
+            { fr: "Terrasse (Plancher)", ar: "تراس (مساحة مبنية)", val: "21 m²" },
+            { fr: "Surface Appartement Totale (Utile)", ar: "إجمالي مساحة الدوبلكس (المفيدة)", val: "194 + 20 m²", total: true },
+            { fr: "Surface Appartement Totale (Plancher)", ar: "إجمالي مساحة الدوبلكس (المبنية)", val: "223 + 21 m²", total: true }
           ]
         },
 
@@ -2917,21 +3633,21 @@
           img3d: "assets/catalogue/liberte/plans/bloc-c-t4c-rdc-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-c-t4c-rdc-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "22 m²" },
-            { fr: "Salon", ar: "غرفة المعيشة", val: "20 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "22 m²" },
+            { fr: "Salon", ar: "صالون الاستقبال", val: "20 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "18 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "14 m²" },
             { fr: "SDE", ar: "حمام", val: "4 m²" },
-            { fr: "WC", ar: "مرحاض", val: "2 m²" },
+            { fr: "WC", ar: "دورة مياه", val: "2 m²" },
             { fr: "Hall", ar: "بهو", val: "11 m²" },
             { fr: "Loggia", ar: "لوجيا", val: "5 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "3 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "99 m²", total: true },
-            { fr: "Cour (Utile)", ar: "فناء (المفيدة)", val: "14 m²" },
-            { fr: "Surface Totale + Cour (Utile)", ar: "المساحة الإجمالية + فناء (المفيدة)", val: "113 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "112 m²" },
-            { fr: "Cour (Plancher)", ar: "فناء (الأرضية)", val: "16 m²" },
-            { fr: "Surface Totale + Cour (Plancher)", ar: "المساحة الإجمالية + فناء (الأرضية)", val: "128 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "3 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "99 m²", total: true },
+            { fr: "Cour (Utile)", ar: "فناء خاص (مساحة مفيدة)", val: "14 m²" },
+            { fr: "Surface Totale + Cour (Utile)", ar: "المساحة الصافية + الفناء", val: "113 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "112 m²" },
+            { fr: "Cour (Plancher)", ar: "فناء خاص (مساحة مبنية)", val: "16 m²" },
+            { fr: "Surface Totale + Cour (Plancher)", ar: "المساحة الإجمالية المبنية + الفناء", val: "128 m²", total: true }
           ]
         },
         c_f5b: {
@@ -2941,7 +3657,7 @@
           img3d: "assets/catalogue/liberte/plans/bloc-c-f5b-rdc-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-c-f5b-rdc-2d.jpg",
           rows: [
-            { fr: "Salon", ar: "غرفة المعيشة", val: "16 m²" },
+            { fr: "Salon", ar: "صالون الاستقبال", val: "16 m²" },
             { fr: "Cuisine", ar: "مطبخ", val: "17 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "24 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "12 m²" },
@@ -2950,9 +3666,9 @@
             { fr: "SDE", ar: "حمام", val: "4 m²" },
             { fr: "Hall", ar: "بهو", val: "18 m²" },
             { fr: "Loggia", ar: "لوجيا", val: "5 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "6 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "132 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "146 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "6 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "132 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "146 m²", total: true }
           ]
         },
         c_t2a: {
@@ -2962,14 +3678,14 @@
           img3d: "assets/catalogue/liberte/plans/bloc-c-t2a-etg1-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-c-t2a-etg1-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "19 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "19 m²" },
             { fr: "Chambre", ar: "غرفة", val: "12 m²" },
             { fr: "SDE", ar: "حمام", val: "5 m²" },
             { fr: "Hall", ar: "بهو", val: "5 m²" },
             { fr: "Balcon", ar: "شرفة", val: "4 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "1 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "46 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "52 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "1 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "46 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "52 m²", total: true }
           ]
         },
         c_t4a: {
@@ -2979,17 +3695,17 @@
           img3d: "assets/catalogue/liberte/plans/bloc-c-t4a-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-c-t4a-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "22 m²" },
-            { fr: "Salon", ar: "غرفة المعيشة", val: "22 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "22 m²" },
+            { fr: "Salon", ar: "صالون الاستقبال", val: "22 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "16 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "14 m²" },
             { fr: "SDE", ar: "حمام", val: "4 m²" },
-            { fr: "WC", ar: "مرحاض", val: "2 m²" },
+            { fr: "WC", ar: "دورة مياه", val: "2 m²" },
             { fr: "Hall", ar: "بهو", val: "11 m²" },
             { fr: "Balcon", ar: "شرفة", val: "6 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "5 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "102 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "114 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "5 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "102 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "114 m²", total: true }
           ]
         },
         c_f5a: {
@@ -2999,7 +3715,7 @@
           img3d: "assets/catalogue/liberte/plans/bloc-c-f5a-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-c-f5a-2d.jpg",
           rows: [
-            { fr: "Salon", ar: "غرفة المعيشة", val: "17 m²" },
+            { fr: "Salon", ar: "صالون الاستقبال", val: "17 m²" },
             { fr: "Cuisine", ar: "مطبخ", val: "17 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "16 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "10 m²" },
@@ -3008,9 +3724,9 @@
             { fr: "SDE 1 & SDE 2", ar: "حمام 1 و 2", val: "4 m² + 4 m²" },
             { fr: "Hall", ar: "بهو", val: "19 m²" },
             { fr: "Balcon 1 & 2", ar: "شرفة 1 و 2", val: "7 m² + 4 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "6 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "129 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "141 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "6 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "129 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "141 m²", total: true }
           ]
         },
         c_f4b: {
@@ -3020,18 +3736,18 @@
           img3d: "assets/catalogue/liberte/plans/bloc-c-f4b-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-c-f4b-2d.jpg",
           rows: [
-            { fr: "Salon", ar: "غرفة المعيشة", val: "17 m²" },
+            { fr: "Salon", ar: "صالون الاستقبال", val: "17 m²" },
             { fr: "Cuisine", ar: "مطبخ", val: "13 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "20 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "13 m²" },
             { fr: "Chambre 3", ar: "غرفة 3", val: "11 m²" },
             { fr: "SDE", ar: "حمام", val: "3 m²" },
-            { fr: "WC", ar: "مرحاض", val: "2 m²" },
+            { fr: "WC", ar: "دورة مياه", val: "2 m²" },
             { fr: "Hall", ar: "بهو", val: "18 m²" },
             { fr: "Balcon 1 & 2", ar: "شرفة 1 و 2", val: "4 m² + 5 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "4 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "110 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "121 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "4 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "110 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "121 m²", total: true }
           ]
         },
         c_f3a: {
@@ -3041,17 +3757,17 @@
           img3d: "assets/catalogue/liberte/plans/bloc-c-f3a-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-c-f3a-2d.jpg",
           rows: [
-            { fr: "Séjour + SAM", ar: "غرفة المعيشة + غرفة الطعام", val: "21 m²" },
+            { fr: "Séjour + SAM", ar: "فضاء معيشة وغرفة طعام", val: "21 m²" },
             { fr: "Cuisine", ar: "مطبخ", val: "13 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "25 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "15 m²" },
             { fr: "SDE", ar: "حمام", val: "3 m²" },
-            { fr: "WC", ar: "مرحاض", val: "3 m²" },
+            { fr: "WC", ar: "دورة مياه", val: "3 m²" },
             { fr: "Hall", ar: "بهو", val: "10 m²" },
             { fr: "Balcon", ar: "شرفة", val: "9 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "3 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "102 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "112 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "3 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "102 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "112 m²", total: true }
           ]
         },
         c_f3b: {
@@ -3061,17 +3777,17 @@
           img3d: "assets/catalogue/liberte/plans/bloc-c-f3b-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-c-f3b-2d.jpg",
           rows: [
-            { fr: "Salon", ar: "غرفة المعيشة", val: "18 m²" },
+            { fr: "Salon", ar: "صالون الاستقبال", val: "18 m²" },
             { fr: "Cuisine", ar: "مطبخ", val: "14 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "17 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "13 m²" },
             { fr: "SDE", ar: "حمام", val: "3 m²" },
-            { fr: "WC", ar: "مرحاض", val: "2 m²" },
+            { fr: "WC", ar: "دورة مياه", val: "2 m²" },
             { fr: "Hall", ar: "بهو", val: "12 m²" },
             { fr: "Balcon", ar: "شرفة", val: "6 m²" },
-            { fr: "Cloisons et Vides", ar: "حوائط", val: "4 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "89 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "101 m²", total: true }
+            { fr: "Cloisons et Vides", ar: "الجدران والفراغات التقنية", val: "4 m²" },
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "89 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "101 m²", total: true }
           ]
         },
         c_t4d: {
@@ -3081,19 +3797,19 @@
           img3d: "assets/catalogue/liberte/plans/bloc-c-t4d-duplex-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-c-t4d-duplex-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "21 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "21 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "22 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "16 m²" },
             { fr: "Chambre 3", ar: "غرفة 3", val: "14 m²" },
-            { fr: "SDE & WC", ar: "حمام ومرحاض", val: "4 m² + 2 m²" },
+            { fr: "SDE & WC", ar: "حمّام ودورة مياه", val: "4 m² + 2 m²" },
             { fr: "Hall", ar: "بهو", val: "14 m²" },
             { fr: "Balcon", ar: "شرفة", val: "7 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "103 m²", total: true },
-            { fr: "Terrasse (Utile)", ar: "سطح (المفيدة)", val: "93 m²" },
-            { fr: "Surface Totale + Terrasse (Utile)", ar: "المساحة الإجمالية + سطح (المفيدة)", val: "196 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "116 m²" },
-            { fr: "Terrasse (Plancher)", ar: "سطح (الأرضية)", val: "105 m²" },
-            { fr: "Surface Totale + Terrasse (Plancher)", ar: "المساحة الإجمالية + سطح (الأرضية)", val: "221 m²", total: true }
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "103 m²", total: true },
+            { fr: "Terrasse (Utile)", ar: "تراس (مساحة مفيدة)", val: "93 m²" },
+            { fr: "Surface Totale + Terrasse (Utile)", ar: "المساحة الصافية + التراس", val: "196 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "116 m²" },
+            { fr: "Terrasse (Plancher)", ar: "تراس (مساحة مبنية)", val: "105 m²" },
+            { fr: "Surface Totale + Terrasse (Plancher)", ar: "المساحة الإجمالية المبنية + التراس", val: "221 m²", total: true }
           ]
         },
         c_f4e: {
@@ -3103,20 +3819,20 @@
           img3d: "assets/catalogue/liberte/plans/bloc-c-f4e-duplex-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-c-f4e-duplex-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "18 m²" },
-            { fr: "Salon", ar: "غرفة المعيشة", val: "22 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "18 m²" },
+            { fr: "Salon", ar: "صالون الاستقبال", val: "22 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "32 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "13 m²" },
             { fr: "Chambre 3", ar: "غرفة 3", val: "17 m²" },
             { fr: "SDE", ar: "حمام", val: "4 m²" },
             { fr: "Hall", ar: "بهو", val: "27 m²" },
             { fr: "Balcon 1 & 2", ar: "شرفة 1 و 2", val: "11 m² + 8 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "156 m²", total: true },
-            { fr: "Terrasse (Utile)", ar: "سطح (المفيدة)", val: "148 m²" },
-            { fr: "Surface Totale + Terrasse (Utile)", ar: "المساحة الإجمالية + سطح (المفيدة)", val: "304 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "170 m²" },
-            { fr: "Terrasse (Plancher)", ar: "سطح (الأرضية)", val: "152 m²" },
-            { fr: "Surface Totale + Terrasse (Plancher)", ar: "المساحة الإجمالية + سطح (الأرضية)", val: "322 m²", total: true }
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "156 m²", total: true },
+            { fr: "Terrasse (Utile)", ar: "تراس (مساحة مفيدة)", val: "148 m²" },
+            { fr: "Surface Totale + Terrasse (Utile)", ar: "المساحة الصافية + التراس", val: "304 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "170 m²" },
+            { fr: "Terrasse (Plancher)", ar: "تراس (مساحة مبنية)", val: "152 m²" },
+            { fr: "Surface Totale + Terrasse (Plancher)", ar: "المساحة الإجمالية المبنية + التراس", val: "322 m²", total: true }
           ]
         },
         c_f4f: {
@@ -3126,20 +3842,20 @@
           img3d: "assets/catalogue/liberte/plans/bloc-c-f4f-duplex-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-c-f4f-duplex-2d.jpg",
           rows: [
-            { fr: "Séjour", ar: "غرفة المعيشة", val: "23 m²" },
+            { fr: "Séjour", ar: "فضاء معيشة", val: "23 m²" },
             { fr: "Cuisine", ar: "مطبخ", val: "13 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "27 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "14 m²" },
             { fr: "Chambre 3", ar: "غرفة 3", val: "23 m²" },
-            { fr: "SDE & WC", ar: "حمام ومرحاض", val: "3 m² + 3 m²" },
+            { fr: "SDE & WC", ar: "حمّام ودورة مياه", val: "3 m² + 3 m²" },
             { fr: "Hall & Dégagement", ar: "بهو", val: "17 m² + 4 m²" },
             { fr: "Balcon 1 & 2", ar: "شرفة 1 و 2", val: "10 m² + 7 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "148 m²", total: true },
-            { fr: "Terrasse (Utile)", ar: "سطح (المفيدة)", val: "115 m²" },
-            { fr: "Surface Totale + Terrasse (Utile)", ar: "المساحة الإجمالية + سطح (المفيدة)", val: "263 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "161 m²" },
-            { fr: "Terrasse (Plancher)", ar: "سطح (الأرضية)", val: "120 m²" },
-            { fr: "Surface Totale + Terrasse (Plancher)", ar: "المساحة الإجمالية + سطح (الأرضية)", val: "281 m²", total: true }
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "148 m²", total: true },
+            { fr: "Terrasse (Utile)", ar: "تراس (مساحة مفيدة)", val: "115 m²" },
+            { fr: "Surface Totale + Terrasse (Utile)", ar: "المساحة الصافية + التراس", val: "263 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "161 m²" },
+            { fr: "Terrasse (Plancher)", ar: "تراس (مساحة مبنية)", val: "120 m²" },
+            { fr: "Surface Totale + Terrasse (Plancher)", ar: "المساحة الإجمالية المبنية + التراس", val: "281 m²", total: true }
           ]
         },
         c_t4g: {
@@ -3149,19 +3865,19 @@
           img3d: "assets/catalogue/liberte/plans/bloc-c-t4g-duplex-3d.jpg",
           img2d: "assets/catalogue/liberte/plans/bloc-c-t4g-duplex-2d.jpg",
           rows: [
-            { fr: "Séjour + Cuisine", ar: "غرفة المعيشة + مطبخ", val: "20 m²" },
-            { fr: "Salon", ar: "غرفة المعيشة", val: "17 m²" },
+            { fr: "Séjour + Cuisine", ar: "فضاء معيشة ومطبخ", val: "20 m²" },
+            { fr: "Salon", ar: "صالون الاستقبال", val: "17 m²" },
             { fr: "Chambre 1", ar: "غرفة 1", val: "25 m²" },
             { fr: "Chambre 2", ar: "غرفة 2", val: "13 m²" },
             { fr: "SDE 1 & SDE 2", ar: "حمام 1 و 2", val: "5 m² + 4 m²" },
             { fr: "Hall", ar: "بهو", val: "25 m²" },
             { fr: "Balcon", ar: "شرفة", val: "10 m²" },
-            { fr: "Surface Totale (Utile)", ar: "المساحة الإجمالية (المفيدة)", val: "121 m²", total: true },
-            { fr: "Terrasse (Utile)", ar: "سطح (المفيدة)", val: "89 m²" },
-            { fr: "Surface Totale + Terrasse (Utile)", ar: "المساحة الإجمالية + سطح (المفيدة)", val: "210 m²", total: true },
-            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية (الأرضية)", val: "136 m²" },
-            { fr: "Terrasse (Plancher)", ar: "سطح (الأرضية)", val: "99 m²" },
-            { fr: "Surface Totale + Terrasse (Plancher)", ar: "المساحة الإجمالية + سطح (الأرضية)", val: "235 m²", total: true }
+            { fr: "Surface Totale (Utile)", ar: "المساحة الصافية المفيدة", val: "121 m²", total: true },
+            { fr: "Terrasse (Utile)", ar: "تراس (مساحة مفيدة)", val: "89 m²" },
+            { fr: "Surface Totale + Terrasse (Utile)", ar: "المساحة الصافية + التراس", val: "210 m²", total: true },
+            { fr: "Surface Totale (Plancher)", ar: "المساحة الإجمالية المبنية", val: "136 m²" },
+            { fr: "Terrasse (Plancher)", ar: "تراس (مساحة مبنية)", val: "99 m²" },
+            { fr: "Surface Totale + Terrasse (Plancher)", ar: "المساحة الإجمالية المبنية + التراس", val: "235 m²", total: true }
           ]
         }
       };
@@ -3247,14 +3963,14 @@
 
         if (backBtn) {
           backBtn.style.display = 'inline-flex';
-          backBtn.textContent = isAr ? '← عودة' : '← Retour';
+          backBtn.textContent = isAr ? '→ عودة' : '← Retour';
         }
 
         invList.classList.remove('is-bloc-view');
         invList.innerHTML = u.rows.map(r => `
           <div class="majd-inv-row${r.total ? ' is-total' : ''}">
             <span>${isAr ? r.ar : r.fr}</span>
-            <strong>${r.val}</strong>
+            <strong>${isAr ? r.val.replace(/m²/g, 'م²') : r.val}</strong>
           </div>
         `).join('');
       }
@@ -3381,6 +4097,7 @@
         viewer.addEventListener('click', () => {
           const lb = document.querySelector('#lightbox');
           if (lb && mainImg) {
+            lb.classList.remove('is-mirrored');
             lb.style.display = 'flex';
             lb.querySelector('img').src = mainImg.src;
           }
@@ -3400,19 +4117,131 @@
       };
     })();
 
-    // Bilingual Switcher
-    let arabic = false;
-    const langBtn = document.querySelector('#lang');
+  </script>
+  <script>
+(function () {
+  var STORAGE_KEY = 'radice_lang';
+
+  function getSavedLang() {
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === 'ar' || saved === 'fr') return saved;
+    } catch (e) {}
+    return 'fr';
+  }
+
+  function saveLang(lang) {
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch (e) {}
+  }
+
+  function applyLang(lang, persist) {
+    var isAr = (lang === 'ar');
+    if (persist !== false) {
+      saveLang(isAr ? 'ar' : 'fr');
+    }
+
+    document.documentElement.lang = isAr ? 'ar' : 'fr';
+    document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+    if (document.body) {
+      document.body.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+    }
+
+    var titleEl = document.querySelector('title[data-fr]');
+    if (titleEl) {
+      document.title = isAr ? (titleEl.dataset.ar || titleEl.dataset.fr) : titleEl.dataset.fr;
+    }
+
+    var langBtn = document.getElementById('lang');
     if (langBtn) {
-      langBtn.addEventListener('click', () => {
-        arabic = !arabic;
-        document.documentElement.lang = arabic ? 'ar' : 'fr';
-        document.documentElement.dir = arabic ? 'rtl' : 'ltr';
-        langBtn.textContent = arabic ? 'FR' : 'العربية';
-        document.querySelectorAll('[data-fr]').forEach(el => el.textContent = arabic ? el.dataset.ar : el.dataset.fr);
-        if (window.__refreshLibertePlans) window.__refreshLibertePlans();
+      langBtn.textContent = isAr ? 'FR' : 'AR';
+      langBtn.setAttribute('aria-label', isAr ? 'Passer le site en français' : 'تغيير اللغة إلى العربية');
+    }
+
+    document.querySelectorAll('[data-fr]').forEach(function (el) {
+      if (el.tagName === 'TITLE') return;
+      var nextVal = isAr ? el.dataset.ar : el.dataset.fr;
+      if (typeof nextVal !== 'string') return;
+
+      if (el.tagName === 'OPTION') {
+        el.textContent = nextVal;
+        return;
+      }
+
+      if (el.dataset.html === 'true' || nextVal.indexOf('<br') !== -1 || nextVal.indexOf('<span') !== -1) {
+        el.innerHTML = nextVal;
+      } else {
+        el.textContent = nextVal;
+      }
+    });
+
+    document.querySelectorAll('[data-placeholder-fr]').forEach(function (el) {
+      el.placeholder = isAr ? (el.dataset.placeholderAr || '') : (el.dataset.placeholderFr || '');
+    });
+
+    document.querySelectorAll('[data-title-fr]').forEach(function (el) {
+      el.title = isAr ? (el.dataset.titleAr || '') : (el.dataset.titleFr || '');
+    });
+
+    document.querySelectorAll('[data-aria-fr]').forEach(function (el) {
+      el.setAttribute('aria-label', isAr ? (el.dataset.ariaAr || '') : (el.dataset.ariaFr || ''));
+    });
+
+    document.querySelectorAll('[data-alt-fr]').forEach(function (el) {
+      el.alt = isAr ? (el.dataset.altAr || '') : (el.dataset.altFr || '');
+    });
+
+    if (typeof window.__refreshHeroLang === 'function') {
+      window.__refreshHeroLang(isAr);
+    }
+    if (typeof window.__refreshLibertePlans === 'function') {
+      window.__refreshLibertePlans();
+    }
+    if (typeof window.__refreshRenaissancePlans === 'function') {
+      window.__refreshRenaissancePlans();
+    }
+
+    document.documentElement.classList.remove('i18n-pending');
+  }
+
+  window.getRadiceLang = function () {
+    return document.documentElement.dir === 'rtl' ? 'ar' : 'fr';
+  };
+
+  window.setRadiceLang = function (lang) {
+    applyLang(lang === 'ar' ? 'ar' : 'fr', true);
+  };
+
+  function initLang() {
+    var current = getSavedLang();
+    applyLang(current, false);
+
+    var langBtn = document.getElementById('lang');
+    if (langBtn && !langBtn.dataset.langBound) {
+      langBtn.dataset.langBound = 'true';
+      langBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        var next = (window.getRadiceLang() === 'ar') ? 'fr' : 'ar';
+        applyLang(next, true);
       });
     }
+  }
+
+  // Execute immediately at the end of <body> before first paint (with DOMContentLoaded fallback if ever placed in <head>)
+  if (document.getElementById('lang') || document.body) {
+    initLang();
+  } else {
+    document.addEventListener('DOMContentLoaded', initLang);
+  }
+
+  window.addEventListener('storage', function (e) {
+    if (e.key === STORAGE_KEY && (e.newValue === 'ar' || e.newValue === 'fr')) {
+      applyLang(e.newValue, false);
+    }
+  });
+})();
+
   </script>
 </body>
 </html>

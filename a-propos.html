@@ -2,9 +2,48 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <script>
+    (function(){
+      var d = document.documentElement;
+      d.classList.add('is-loading');
+      var isAr = false;
+      try { isAr = localStorage.getItem('radice_lang') === 'ar'; } catch (e) {}
+      if (isAr) {
+        d.lang = 'ar';
+        d.dir = 'rtl';
+        var tr = function (el) {
+          if (el.id === 'lang') { el.textContent = 'FR'; return; }
+          if (el.tagName === 'TITLE' && el.dataset && el.dataset.ar) { document.title = el.dataset.ar; return; }
+          var v = el.dataset && el.dataset.ar;
+          if (typeof v !== 'string') return;
+          if (el.tagName === 'OPTION') { el.textContent = v; }
+          else if (el.dataset.html === 'true' || v.indexOf('<br') !== -1 || v.indexOf('<span') !== -1) { el.innerHTML = v; }
+          else { el.textContent = v; }
+        };
+        var mo = new MutationObserver(function (muts) {
+          for (var i = 0; i < muts.length; i++) {
+            var nodes = muts[i].addedNodes;
+            for (var j = 0; j < nodes.length; j++) {
+              var n = nodes[j];
+              if (n.nodeType !== 1) continue;
+              if (n.hasAttribute('data-fr') || n.id === 'lang') tr(n);
+              var kids = n.querySelectorAll ? n.querySelectorAll('[data-fr], #lang') : [];
+              for (var k = 0; k < kids.length; k++) tr(kids[k]);
+            }
+          }
+        });
+        mo.observe(d, { childList: true, subtree: true });
+        document.addEventListener('DOMContentLoaded', function () { mo.disconnect(); }, { once: true });
+      }
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { d.classList.remove('is-loading'); });
+      });
+      setTimeout(function () { d.classList.remove('is-loading'); }, 400);
+    })();
+  </script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Découvrez l'histoire, la vision et les valeurs de RADICE Promotion Immobilière : bâtir l'excellence architecturale et le bien-vivre durable.">
-  <title>À propos | RADICE Promotion Immobilière</title>
+  <title data-fr="À propos | RADICE Promotion Immobilière" data-ar="من نحن | راديس للترقية العقارية">À propos | RADICE Promotion Immobilière</title>
   <link rel="icon" type="image/svg+xml" href="assets/symbol-navy.svg" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/svg+xml" href="assets/symbol-white.svg" media="(prefers-color-scheme: dark)">
   <style>
@@ -950,6 +989,277 @@
       .footer-main { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
       .whatsapp-float { right: 16px; bottom: 16px; width: 50px; height: 50px; }
     }
+
+
+/* Prevent any transition/flip animation flash during initial page load */
+html.is-loading *,
+html.is-loading *::before,
+html.is-loading *::after {
+  transition: none !important;
+}
+
+/* ==========================================================================
+   RADICE — GLOBAL ARABIC (RTL) LAYOUT & IMAGE MIRRORING
+   ========================================================================== */
+
+html[dir="rtl"],
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .bh-lang,
+html[dir="rtl"] .bhero-tab-num,
+html[dir="rtl"] [dir="ltr"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ==========================================================================
+   HEADER, DROPDOWN & DIRECTIONAL ARROWS (RTL)
+   ========================================================================== */
+html[dir="rtl"] .bh-dropdown {
+  left: auto;
+  right: 0;
+  text-align: right;
+}
+
+html[dir="rtl"] .bh-drop-item {
+  transition: background .2s ease, padding-right .2s ease;
+}
+
+html[dir="rtl"] .bh-drop-item:hover,
+html[dir="rtl"] .bh-drop-item:focus-visible {
+  padding-left: 22px;
+  padding-right: 26px;
+}
+
+html[dir="rtl"] .bh-drop-name::after {
+  content: "←";
+  transform: translateX(4px);
+}
+
+html[dir="rtl"] .bh-drop-item:hover .bh-drop-name::after {
+  transform: translateX(0);
+}
+
+html[dir="rtl"] .bh-cta svg,
+html[dir="rtl"] .bhero-link svg {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .bh-cta:hover svg {
+  transform: scaleX(-1) translateX(-3px);
+}
+
+html[dir="rtl"] .bhero-link:hover svg {
+  transform: scaleX(-1) translateX(-4px);
+}
+
+html[dir="rtl"] .bh-sub {
+  padding-left: 0;
+  padding-right: 14px;
+}
+
+/* ==========================================================================
+   IMAGE & MEDIA MIRRORING IN ARABIC VERSION
+   ========================================================================== */
+
+/* 1. Home Hero Video & Poster: flip horizontally + flip gradient + move switcher to left */
+html[dir="rtl"] .bhero-media {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .bhero::after {
+  background:
+    linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.3) 45%, rgba(0,0,0,.15) 100%),
+    linear-gradient(to left, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 60%);
+}
+
+html[dir="rtl"] .bhero-switch {
+  right: auto;
+  left: 40px;
+}
+
+@media (max-width: 1080px) {
+  html[dir="rtl"] .bhero-switch {
+    left: auto;
+    right: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  html[dir="rtl"] .bhero-switch {
+    left: auto;
+    right: 20px;
+  }
+}
+
+/* 2. Subpage Detail Heroes: dedicated forward-logo RTL renders for About & Contact */
+html[dir="rtl"] .detail-hero--about {
+  background-image:
+    linear-gradient(to left, rgba(11, 18, 36, 0.78) 0%, rgba(11, 18, 36, 0.35) 50%, rgba(11, 18, 36, 0.1) 80%),
+    linear-gradient(to top, rgba(11, 18, 36, 0.75) 0%, transparent 50%),
+    url('assets/images/about-hero-rtl.jpg') !important;
+}
+
+html[dir="rtl"] .detail-hero--contact {
+  background-image:
+    linear-gradient(to left, rgba(11, 18, 36, 0.78) 0%, rgba(11, 18, 36, 0.35) 50%, rgba(11, 18, 36, 0.1) 80%),
+    linear-gradient(to top, rgba(11, 18, 36, 0.75) 0%, transparent 50%),
+    url('assets/images/contact-hero-rtl.jpg') !important;
+}
+
+@media (max-width: 768px) {
+  html[dir="rtl"] .detail-hero--about,
+  html[dir="rtl"] .detail-hero--contact {
+    background-position: 30% center !important;
+  }
+}
+
+/* 3. Subpage Detail Heroes without embedded text (Liberté, Renaissance, Carrière): mirror image layer */
+.detail-hero--flip {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+html[dir="rtl"] .detail-hero--flip {
+  background: #0e1526 !important;
+}
+
+html[dir="rtl"] .detail-hero--flip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .detail-hero--liberte::before {
+  background-image: url('assets/catalogue/hero_page_liberte_-_1.jpg');
+  background-position: center 50%;
+}
+
+html[dir="rtl"] .detail-hero--renaissance::before {
+  background-image: url('assets/catalogue/renaissance/hero-renaissance.webp');
+  background-position: center center;
+}
+
+html[dir="rtl"] .detail-hero--carriere::before {
+  background-image: url('assets/catalogue/liberte__blo_img_4.jpg');
+  background-position: center 48%;
+}
+
+html[dir="rtl"] .detail-hero--flip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, rgba(16, 23, 39, 0.88) 0%, rgba(16, 23, 39, 0.38) 70%),
+    linear-gradient(to left, rgba(16, 23, 39, 0.55) 0%, rgba(16, 23, 39, 0) 60%);
+}
+
+/* 4. Home Residence Cards & Gallery Architectural Photos (excluding floor plans & logos) */
+html[dir="rtl"] .home-residence-cards .card img {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .home-residence-cards .card:hover img {
+  transform: scaleX(-1) scale(1.045);
+}
+
+html[dir="rtl"] .card strong {
+  left: auto;
+  right: 28px;
+}
+
+html[dir="rtl"] .card:hover strong {
+  transform: translateX(-6px);
+}
+
+html[dir="rtl"] .card-kicker {
+  left: auto;
+  right: 26px;
+}
+
+html[dir="rtl"] .gallery-card img:not([src*="/plans/"]) {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .gallery-card:hover img:not([src*="/plans/"]) {
+  transform: scaleX(-1) scale(1.05);
+}
+
+html[dir="rtl"] #lightbox.is-mirrored img {
+  transform: scaleX(-1);
+}
+
+/* ==========================================================================
+   SECTIONS, BORDERS, FORMS & FLOOR PLAN VIEWER RTL ADJUSTMENTS
+   ========================================================================== */
+html[dir="rtl"] .signature-stamp {
+  border-left: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 900px) {
+  html[dir="rtl"] .signature-stamp {
+    border-right: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
+
+html[dir="rtl"] .type-col {
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+html[dir="rtl"] .type-col:last-child {
+  border-left: 0;
+}
+
+html[dir="rtl"] .type-col::before {
+  transform-origin: right;
+}
+
+html[dir="rtl"] .majd-row-label {
+  margin-right: 0;
+  margin-left: 6px;
+  min-width: 72px;
+}
+
+html[dir="rtl"] .majd-inv-row strong {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .candidature-email-box {
+  border-left: 0 !important;
+  border-right: 3px solid var(--gold) !important;
+}
+
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] input[type="email"] {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .whatsapp-float {
+  right: auto;
+  left: 24px;
+}
+
+@media (max-width: 700px) {
+  html[dir="rtl"] .whatsapp-float {
+    right: auto;
+    left: 16px;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -973,23 +1283,23 @@
           </li>
           <!-- Menu Déroulant Simplifié pour Nos Résidences -->
           <li class="bh-item bh-has-dropdown">
-            <a class="bh-link" href="#" aria-haspopup="true" aria-expanded="false" data-fr="Nos résidences" data-ar="إقاماتنا">
-              <span>Nos résidences</span>
+            <a class="bh-link" href="#" aria-haspopup="true" aria-expanded="false">
+              <span data-fr="Nos résidences" data-ar="إقاماتنا">Nos résidences</span>
               <svg class="bh-caret" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg>
             </a>
             <div class="bh-dropdown">
               <a class="bh-drop-item" href="liberte.html">
                 <span class="bh-drop-name" data-fr="Résidence Liberté" data-ar="إقامة الحرية">Résidence Liberté</span>
-                <span class="bh-drop-desc" data-fr="Belgaïd · 3 Blocs de Standing (F3 à F6)" data-ar="بلقايد · 3 مبان فاخرة (F3 إلى F6)">Belgaïd · 3 Blocs de Standing (F3 à F6)</span>
+                <span class="bh-drop-desc" data-fr="Belgaïd · 3 Blocs · Appartements F2 à F6 &amp; Duplex" data-ar="بلقايد · 3 عمارات · شقق من F2 إلى F6 ودوبلكس">Belgaïd · 3 Blocs · Appartements F2 à F6 &amp; Duplex</span>
               </a>
               <a class="bh-drop-item" href="renaissance.html">
                 <span class="bh-drop-name" data-fr="Résidence Renaissance" data-ar="إقامة رينيسانس">Résidence Renaissance</span>
-                <span class="bh-drop-desc" data-fr="Belgaïd · Attiques & Terrasses Panoramiques" data-ar="بلقايد · شقق علوية وشرفات بانورامية">Belgaïd · Attiques & Terrasses Panoramiques</span>
+                <span class="bh-drop-desc" data-fr="Belgaïd · Appartements F3 à F6 &amp; Attiques" data-ar="بلقايد · شقق من F3 إلى F6 وطوابق أتيك">Belgaïd · Appartements F3 à F6 &amp; Attiques</span>
               </a>
             </div>
           </li>
 <li class="bh-item">
-            <a class="bh-link" href="carriere.html" data-fr="Carrière" data-ar="وظائف">Carrière</a>
+            <a class="bh-link" href="carriere.html" data-fr="Carrière" data-ar="التوظيف">Carrière</a>
           </li>
           <li class="bh-item">
             <a class="bh-link" href="contact.html" data-fr="Contact" data-ar="اتصل بنا">Contact</a>
@@ -1000,11 +1310,11 @@
       <!-- Éléments de droite (Langue, Bouton CTA, Burger) -->
       <div class="bh-right">
         <button class="bh-lang" id="lang" aria-label="Changer la langue">AR</button>
-        <a class="bh-cta" href="contact.html" data-fr="Prendre Contact" data-ar="تواصل معنا">
-          <span class="bh-cta-text">Prendre Contact</span>
+        <a class="bh-cta" href="contact.html">
+          <span class="bh-cta-text" data-fr="Prendre Contact" data-ar="تواصل معنا">Prendre Contact</span>
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg>
         </a>
-        <button class="bh-burger" id="bh-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="bh-mobile">
+        <button class="bh-burger" id="bh-burger" type="button" aria-label="Ouvrir le menu" data-aria-fr="Ouvrir le menu" data-aria-ar="فتح القائمة" aria-expanded="false" aria-controls="bh-mobile">
           <span class="bh-bline"></span>
           <span class="bh-bline"></span>
           <span class="bh-bline"></span>
@@ -1025,21 +1335,21 @@
             </ul>
           </div>
         </li>
-<li><a class="bh-m-link" href="carriere.html" data-fr="Carrière" data-ar="وظائف">Carrière</a></li>
+<li><a class="bh-m-link" href="carriere.html" data-fr="Carrière" data-ar="التوظيف">Carrière</a></li>
         <li><a class="bh-m-link" href="contact.html" data-fr="Contact" data-ar="اتصل بنا">Contact</a></li>
       </ul>
-      <a class="bh-cta bh-m-cta" href="contact.html" data-fr="Prendre Contact" data-ar="تواصل معنا">
-        <span class="bh-cta-text">Prendre Contact</span>
+      <a class="bh-cta bh-m-cta" href="contact.html">
+        <span class="bh-cta-text" data-fr="Prendre Contact" data-ar="تواصل معنا">Prendre Contact</span>
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg>
       </a>
     </div>
   </header>
 
   <!-- Hero À propos -->
-  <div class="detail-hero">
-    <p class="eyebrow" data-fr="À PROPOS DE RADICE" data-ar="من نحن">À PROPOS DE RADICE</p>
-    <h1 data-fr="L’architecture qui revient à l’essentiel." data-ar="الهندسة المعمارية التي تعود إلى الجوهر.">L’architecture qui revient à l’essentiel.</h1>
-    <p class="tagline" data-fr="Fondée par un architecte chevronné, RADICE conçoit des projets résidentiels d’exception pensés pour le bien-vivre durable." data-ar="تأسست شركة راديس على يد مهندس معماري خبير، لتبتكر مشاريع سكنية استثنائية صممت للعيش الراقي والمستدام.">Fondée par un architecte chevronné, RADICE conçoit des projets résidentiels d’exception pensés pour le bien-vivre durable.</p>
+  <div class="detail-hero detail-hero--about">
+    <p class="eyebrow" data-fr="À PROPOS DE RADICE" data-ar="عن راديس">À PROPOS DE RADICE</p>
+    <h1 data-fr="L’architecture qui revient à l’essentiel." data-ar="هندسة معمارية تعود إلى الجوهر.">L’architecture qui revient à l’essentiel.</h1>
+    <p class="tagline" data-fr="Fondée par un architecte chevronné, RADICE conçoit des projets résidentiels d’exception pensés pour le bien-vivre durable." data-ar="تأسست راديس على يد مهندس معماري متمرس، لتبتكر إقامات سكنية راقية صُمّمت لرفاهية العيش المستدام.">Fondée par un architecte chevronné, RADICE conçoit des projets résidentiels d’exception pensés pour le bien-vivre durable.</p>
   </div>
 
   <main>
@@ -1047,21 +1357,21 @@
     <!-- 1. Qui Sommes-Nous (Who We Are) -->
     <section class="about-story" id="qui-sommes-nous">
       <div class="about-intro">
-        <p class="eyebrow" data-fr="QUI SOMMES-NOUS" data-ar="من نحن">QUI SOMMES-NOUS</p>
-        <h2 data-fr="Prendre racine dans la qualité et la rigueur." data-ar="التجذر في الجودة والإتقان.">Prendre racine dans la qualité et la rigueur.</h2>
-        <p class="about-deck" data-fr="Plus qu'un promoteur immobilier, un atelier d'architecture guidé par le respect des volumes, de la lumière et du bien-vivre familial." data-ar="أكثر من مجرد مطور عقاري، بل ورشة معمارية ترتكز على احترام المساحات والضوء والراحة العائلية.">Plus qu'un promoteur immobilier, un atelier d'architecture guidé par le respect des volumes, de la lumière et du bien-vivre familial.</p>
+        <p class="eyebrow" data-fr="QUI SOMMES-NOUS" data-ar="هُويّتنا">QUI SOMMES-NOUS</p>
+        <h2 data-fr="Prendre racine dans la qualité et la rigueur." data-ar="جذور راسخة في الجودة والإتقان.">Prendre racine dans la qualité et la rigueur.</h2>
+        <p class="about-deck" data-fr="Plus qu'un promoteur immobilier, un atelier d'architecture guidé par le respect des volumes, de la lumière et du bien-vivre familial." data-ar="أكثر من مجرد مرقٍّ عقاري؛ نحن دار تصميم معماري تُعلي من قيمة الفضاءات الرحبة، والإضاءة الطبيعية، وراحة العائلة.">Plus qu'un promoteur immobilier, un atelier d'architecture guidé par le respect des volumes, de la lumière et du bien-vivre familial.</p>
       </div>
 
       <div class="about-body">
-        <p data-fr="Fondée par un architecte chevronné fort de plus de 15 années d'expérience dans la conception de programmes d'envergure, RADICE Promotion Immobilière est née d'une conviction claire : replacer l'architecture au cœur de l'acte de construire." data-ar="تأسست شركة راديس للترقية العقارية على يد مهندس معماري خبير يتمتع بأكثر من 15 عاماً من الخبرة في تصميم المشاريع الكبرى، انطلاقاً من قناعة واضحة: إعادة الهندسة المعمارية إلى قلب عملية البناء.">Fondée par un architecte chevronné fort de plus de 15 années d'expérience dans la conception de programmes d'envergure, RADICE Promotion Immobilière est née d'une conviction claire : replacer l'architecture au cœur de l'acte de construire.</p>
-        <p data-fr="À travers nos résidences de prestige telles que Liberté et Renaissance à Oran, nous développons des adresses résidentielles d'exception qui allient esthétique contemporaine, matériaux nobles et confort durable." data-ar="من خلال إقاماتنا الفاخرة مثل الحرية ورينيسانس في وهران، نطور عناوين سكنية استثنائية تجمع بين الجمالية المعاصرة، المواد النبيلة والراحة المستدامة.">À travers nos résidences de prestige telles que Liberté et Renaissance à Oran, nous développons des adresses résidentielles d'exception qui allient esthétique contemporaine, matériaux nobles et confort durable.</p>
+        <p data-fr="Fondée par un architecte chevronné fort de plus de 15 années d'expérience dans la conception de programmes d'envergure, RADICE Promotion Immobilière est née d'une conviction claire : replacer l'architecture au cœur de l'acte de construire." data-ar="تأسست راديس للترقية العقارية على يد مهندس معماري متمرس يتمتع بأكثر من 15 عاماً من الخبرة في تصميم المشاريع السكنية الكبرى، انطلاقاً من قناعة راسخة: إعادة العمارة الأصيلة إلى جوهر فعل البناء.">Fondée par un architecte chevronné fort de plus de 15 années d'expérience dans la conception de programmes d'envergure, RADICE Promotion Immobilière est née d'une conviction claire : replacer l'architecture au cœur de l'acte de construire.</p>
+        <p data-fr="À travers nos résidences de prestige telles que Liberté et Renaissance à Oran, nous développons des adresses résidentielles d'exception qui allient esthétique contemporaine, matériaux nobles et confort durable." data-ar="من خلال إقاماتنا الراقية مثل «الحرية» و«رينيسانس» في وهران، نطوّر عناوين سكنية متفرّدة تجمع بين الجمالية المعاصرة، والخامات النبيلة، والراحة المستدامة.">À travers nos résidences de prestige telles que Liberté et Renaissance à Oran, nous développons des adresses résidentielles d'exception qui allient esthétique contemporaine, matériaux nobles et confort durable.</p>
 
         <div class="about-exp-badge">
-          <span class="about-exp-num"><em>+</em>15</span>
+          <span class="about-exp-num" dir="ltr"><em>+</em>15</span>
           <span class="about-exp-divider" aria-hidden="true"></span>
           <div class="about-exp-label">
-            <span class="about-exp-title" data-fr="Ans d'Expertise" data-ar="سنة من الخبرة">Ans d'Expertise</span>
-            <span class="about-exp-sub" data-fr="Conception &amp; Maîtrise Architecturale" data-ar="التصميم والإتقان المعماري">Conception &amp; Maîtrise Architecturale</span>
+            <span class="about-exp-title" data-fr="Ans d'Expertise" data-ar="عاماً من الخبرة">Ans d'Expertise</span>
+            <span class="about-exp-sub" data-fr="Conception &amp; Maîtrise Architecturale" data-ar="في التصميم والإتقان المعماري">Conception &amp; Maîtrise Architecturale</span>
           </div>
         </div>
       </div>
@@ -1071,7 +1381,7 @@
     <section class="about-pillars-section is-white" id="notre-vision">
       <div class="about-pillars-head">
         <p class="eyebrow" data-fr="NOTRE VISION" data-ar="رؤيتنا">NOTRE VISION</p>
-        <h2 data-fr="Bâtir pour les générations futures" data-ar="البناء لأجيال المستقبل">Bâtir pour les générations futures</h2>
+        <h2 data-fr="Bâtir pour les générations futures" data-ar="نبني لأجيال المستقبل">Bâtir pour les générations futures</h2>
       </div>
       <div class="icon-title-grid">
         <div class="icon-title-card">
@@ -1086,7 +1396,7 @@
               <circle class="accent-gold" cx="24" cy="36" r="4"/>
             </svg>
           </span>
-          <h3 data-fr="Architecture Intemporelle" data-ar="هندسة معمارية خالدة">Architecture Intemporelle</h3>
+          <h3 data-fr="Architecture Intemporelle" data-ar="عمارة أصيلة تتجاوز الزمن">Architecture Intemporelle</h3>
         </div>
         <div class="icon-title-card">
           <span class="icon-title-badge" aria-hidden="true">
@@ -1098,7 +1408,7 @@
               <path class="accent-gold" d="M24 11v2M15.5 15.5l1.5 1.5M32.5 15.5l-1.5 1.5M14 23h2M32 23h2M17 28l-3 5M31 28l3 5"/>
             </svg>
           </span>
-          <h3 data-fr="Harmonie &amp; Lumière Naturelle" data-ar="تناغم وإضاءة طبيعية">Harmonie &amp; Lumière Naturelle</h3>
+          <h3 data-fr="Harmonie &amp; Lumière Naturelle" data-ar="انسجام تام وإضاءة طبيعية">Harmonie &amp; Lumière Naturelle</h3>
         </div>
         <div class="icon-title-card">
           <span class="icon-title-badge" aria-hidden="true">
@@ -1110,7 +1420,7 @@
               <path class="accent-gold" d="M24 25c-2.5-2.5-5-1.5-5 1 0 2 2.5 3 5 2Zm0 0c2.5-2.5 5-1.5 5 1 0 2-2.5 3-5 2Z"/>
             </svg>
           </span>
-          <h3 data-fr="Habitat Pérenne &amp; Durable" data-ar="سكن دائم ومستدام">Habitat Pérenne &amp; Durable</h3>
+          <h3 data-fr="Habitat Pérenne &amp; Durable" data-ar="سكن راسخ ومستدام">Habitat Pérenne &amp; Durable</h3>
         </div>
       </div>
     </section>
@@ -1119,7 +1429,7 @@
     <section class="about-pillars-section is-navy" id="notre-expertise">
       <div class="about-pillars-head">
         <p class="eyebrow" data-fr="NOTRE EXPERTISE" data-ar="خبرتنا">NOTRE EXPERTISE</p>
-        <h2 data-fr="De l’esquisse à la réalisation" data-ar="من التصميم إلى الإنجاز">De l’esquisse à la réalisation</h2>
+        <h2 data-fr="De l’esquisse à la réalisation" data-ar="من الفكرة المعمارية إلى الإنجاز المتقن">De l’esquisse à la réalisation</h2>
       </div>
       <div class="icon-title-grid">
         <div class="icon-title-card">
@@ -1144,7 +1454,7 @@
               <circle class="accent-gold" cx="24" cy="20" r="2"/>
             </svg>
           </span>
-          <h3 data-fr="Matériaux Nobles &amp; Finitions" data-ar="مواد فاخرة وتشطيبات متقنة">Matériaux Nobles &amp; Finitions</h3>
+          <h3 data-fr="Matériaux Nobles &amp; Finitions" data-ar="خامات نبيلة وتشطيبات متقنة">Matériaux Nobles &amp; Finitions</h3>
         </div>
         <div class="icon-title-card">
           <span class="icon-title-badge" aria-hidden="true">
@@ -1156,7 +1466,7 @@
               <circle class="accent-gold" cx="24" cy="15" r="3.5"/>
             </svg>
           </span>
-          <h3 data-fr="Emplacements Stratégiques" data-ar="مواقع استراتيجية">Emplacements Stratégiques</h3>
+          <h3 data-fr="Emplacements Stratégiques" data-ar="مواقع استراتيجية مختارة">Emplacements Stratégiques</h3>
         </div>
       </div>
     </section>
@@ -1164,8 +1474,8 @@
     <!-- 4. Notre Mission (Sans carte, Icônes expressives + Titres uniquement) -->
     <section class="about-pillars-section is-pale" id="notre-mission">
       <div class="about-pillars-head">
-        <p class="eyebrow" data-fr="NOTRE MISSION" data-ar="مهمتنا">NOTRE MISSION</p>
-        <h2 data-fr="Nos engagements envers chaque acquéreur" data-ar="التزاماتنا تجاه كل مقتنٍ">Nos engagements envers chaque acquéreur</h2>
+        <p class="eyebrow" data-fr="NOTRE MISSION" data-ar="رسالتنا">NOTRE MISSION</p>
+        <h2 data-fr="Nos engagements envers chaque acquéreur" data-ar="التزاماتنا تجاه كل مالك">Nos engagements envers chaque acquéreur</h2>
       </div>
       <div class="icon-title-grid">
         <div class="icon-title-card">
@@ -1177,7 +1487,7 @@
               <path class="accent-gold" d="m21 26 2.2 2.2 4.8-4.8"/>
             </svg>
           </span>
-          <h3 data-fr="Confort &amp; Sécurité au Quotidien" data-ar="راحة وأمان يومي">Confort &amp; Sécurité au Quotidien</h3>
+          <h3 data-fr="Confort &amp; Sécurité au Quotidien" data-ar="راحة وأمان على مدار الساعة">Confort &amp; Sécurité au Quotidien</h3>
         </div>
         <div class="icon-title-card">
           <span class="icon-title-badge" aria-hidden="true">
@@ -1189,7 +1499,7 @@
               <path class="accent-gold" d="M22 15h14M32 15v4M36 15v3"/>
             </svg>
           </span>
-          <h3 data-fr="Écoute &amp; Accompagnement Dédié" data-ar="إصغاء ومرافقة مخصصة">Écoute &amp; Accompagnement Dédié</h3>
+          <h3 data-fr="Écoute &amp; Accompagnement Dédié" data-ar="إصغاء ومرافقة شخصية">Écoute &amp; Accompagnement Dédié</h3>
         </div>
         <div class="icon-title-card">
           <span class="icon-title-badge" aria-hidden="true">
@@ -1201,19 +1511,19 @@
               <path class="accent-gold" d="M29 6h7v7"/>
             </svg>
           </span>
-          <h3 data-fr="Forte Valeur Patrimoniale" data-ar="قيمة عقارية متنامية">Forte Valeur Patrimoniale</h3>
+          <h3 data-fr="Forte Valeur Patrimoniale" data-ar="قيمة عقارية واستثمارية مستدامة">Forte Valeur Patrimoniale</h3>
         </div>
       </div>
     </section>
 
     <!-- CTA -->
     <section class="about-story" style="background:#fff; text-align:center; display:block;">
-      <p class="eyebrow" data-fr="VOTRE PROCHAIN PROJET" data-ar="مشروعكم القادم">VOTRE PROCHAIN PROJET</p>
-      <h2 data-fr="Découvrez nos résidences et futurs projets" data-ar="اكتشفوا إقاماتنا ومشاريعنا القادمة">Découvrez nos résidences et futurs projets</h2>
-      <p style="max-width:600px; margin:0 auto 28px; color:#636875;" data-fr="Visitez les fiches détaillées de nos réalisations, consultez les plans et téléchargez les brochures officielles." data-ar="اطلعوا على التفاصيل الكاملة لمشاريعنا، وتصفحوا المخططات وحملوا الكتيبات الرسمية.">Visitez les fiches détaillées de nos réalisations, consultez les plans et téléchargez les brochures officielles.</p>
+      <p class="eyebrow" data-fr="VOTRE PROCHAIN PROJET" data-ar="وجهتكم السكنية القادمة">VOTRE PROCHAIN PROJET</p>
+      <h2 data-fr="Découvrez nos résidences et futurs projets" data-ar="اكتشفوا إقاماتنا ومشاريعنا الواعدة">Découvrez nos résidences et futurs projets</h2>
+      <p style="max-width:600px; margin:0 auto 28px; color:#636875;" data-fr="Visitez les fiches détaillées de nos réalisations, consultez les plans et demandez votre devis personnalisé." data-ar="تصفّحوا البطاقات التفصيلية لإقاماتنا، واطّلعوا على مخططات الشقق والمساحات المتوفرة.">Visitez les fiches détaillées de nos réalisations, consultez les plans et demandez votre devis personnalisé.</p>
       <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
-        <a class="btn" href="liberte.html" data-fr="Résidence Liberté ↗" data-ar="إقامة الحرية ↗">Résidence Liberté ↗</a>
-        <a class="btn" href="renaissance.html" data-fr="Résidence Renaissance ↗" data-ar="إقامة النهضة ↗">Résidence Renaissance ↗</a>
+        <a class="btn" href="liberte.html" data-fr="Résidence Liberté ↗" data-ar="إقامة الحرية ↖">Résidence Liberté ↗</a>
+        <a class="btn" href="renaissance.html" data-fr="Résidence Renaissance ↗" data-ar="إقامة رينيسانس ↖">Résidence Renaissance ↗</a>
       </div>
     </section>
   </main>
@@ -1223,26 +1533,26 @@
     <div class="footer-main">
       <div class="footer-brand">
         <img src="assets/4.svg" alt="RADICE">
-        <p>L’architecture qui revient à l’essentiel.</p>
+        <p data-fr="L’architecture qui revient à l’essentiel." data-ar="هندسة معمارية تعود إلى الجوهر.">L’architecture qui revient à l’essentiel.</p>
       </div>
       <div>
-        <h3>Navigation</h3>
-        <a href="index.html">Accueil</a>
-        <a href="a-propos.html">À propos</a>
-        <a href="liberte.html">Résidence Liberté</a>
-        <a href="renaissance.html">Résidence Renaissance</a>
-        <a href="carriere.html">Carrière</a>
-        <a href="contact.html">Contact</a>
+        <h3 data-fr="Navigation" data-ar="روابط سريعة">Navigation</h3>
+        <a href="index.html" data-fr="Accueil" data-ar="الرئيسية">Accueil</a>
+        <a href="a-propos.html" data-fr="À propos" data-ar="من نحن">À propos</a>
+        <a href="liberte.html" data-fr="Résidence Liberté" data-ar="إقامة الحرية">Résidence Liberté</a>
+        <a href="renaissance.html" data-fr="Résidence Renaissance" data-ar="إقامة رينيسانس">Résidence Renaissance</a>
+        <a href="carriere.html" data-fr="Carrière" data-ar="التوظيف">Carrière</a>
+        <a href="contact.html" data-fr="Contact" data-ar="اتصل بنا">Contact</a>
       </div>
       <div>
-        <h3>Contact</h3>
-        <a href="tel:+213660673938"><span class="contact-item"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 6h6M10 18h4"/></svg><span>0660 67 39 38</span></span></a>
-        <a href="tel:+213658030820"><span class="contact-item"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 6h6M10 18h4"/></svg><span>0658 03 08 20</span></span></a>
-        <a href="mailto:info@radicepromotion.com"><span class="contact-item"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>info@radicepromotion.com</span></span></a>
-        <p class="footer-address"><span class="footer-address-icon"><svg viewBox="0 0 24 24"><path d="M12 21s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/></svg></span><span>311 Chemin de wilaya 75, Belgaïd, Bir El Djir, Oran</span></p>
+        <h3 data-fr="Contact" data-ar="معلومات التواصل">Contact</h3>
+        <a href="tel:+213660673938"><span class="contact-item"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 6h6M10 18h4"/></svg><span dir="ltr">0660 67 39 38</span></span></a>
+        <a href="tel:+213658030820"><span class="contact-item"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 6h6M10 18h4"/></svg><span dir="ltr">0658 03 08 20</span></span></a>
+        <a href="mailto:info@radicepromotion.com"><span class="contact-item"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span dir="ltr">info@radicepromotion.com</span></span></a>
+        <p class="footer-address"><span class="footer-address-icon"><svg viewBox="0 0 24 24"><path d="M12 21s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/></svg></span><span data-fr="311 Chemin de wilaya 75, Belgaïd, Bir El Djir, Oran" data-ar="311 الطريق الولائي رقم 75، بلقايد، بئر الجير، وهران">311 Chemin de wilaya 75, Belgaïd, Bir El Djir, Oran</span></p>
       </div>
       <div>
-        <h3>Suivez RADICE</h3>
+        <h3 data-fr="Suivez RADICE" data-ar="تابعوا راديس">Suivez RADICE</h3>
         <div class="social-icons">
           <a class="social-icon" href="https://www.instagram.com/radicepromotion/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span class="sr-only">Instagram</span></a>
           <a class="social-icon" href="https://web.facebook.com/people/Radice/61594361141129/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 21v-8h3l.5-3H14V8c0-.9.3-1.5 1.6-1.5h2V3.8c-.4-.1-1.5-.2-2.8-.2-2.8 0-4.7 1.7-4.7 4.9V10H7v3h3.1v8H14Z"/></svg><span class="sr-only">Facebook</span></a>
@@ -1250,12 +1560,12 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 RADICE Promotion Immobilière. Tous droits réservés.</span>
-      <a href="contact.html">Nous contacter</a>
+      <span data-fr="© 2026 RADICE Promotion Immobilière. Tous droits réservés." data-ar="© 2026 راديس للترقية العقارية. جميع الحقوق محفوظة.">© 2026 RADICE Promotion Immobilière. Tous droits réservés.</span>
+      <a href="contact.html" data-fr="Nous contacter" data-ar="تواصل معنا">Nous contacter</a>
     </div>
   </footer>
 
-  <a class="whatsapp-float" href="https://wa.me/213660673938" target="_blank" rel="noopener noreferrer" aria-label="Contacter RADICE sur WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.2A11.6 11.6 0 0 0 6 21.7L4.5 27l5.5-1.4A11.6 11.6 0 1 0 16 4.2Z"/><path d="M12.1 10.2c-.3-.6-1-.6-1.4-.1-.6.6-1.1 1.4-1 2.5.1 1.5 1.3 3.5 3 5.2 1.7 1.7 3.8 2.9 5.3 3 1.1.1 1.9-.4 2.5-1 .5-.5.4-1.2-.2-1.5l-2.2-1.1c-.4-.2-.8-.1-1.1.2l-.8.9a9 9 0 0 1-3.8-3.8l.9-.8c.3-.3.4-.7.2-1.1l-1.4-2.4Z" fill="#19255A"/></svg></a>
+  <a class="whatsapp-float" href="https://wa.me/213660673938" target="_blank" rel="noopener noreferrer" aria-label="Contacter RADICE sur WhatsApp" data-aria-fr="Contacter RADICE sur WhatsApp" data-aria-ar="تواصل مع راديس عبر واتساب"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.2A11.6 11.6 0 0 0 6 21.7L4.5 27l5.5-1.4A11.6 11.6 0 1 0 16 4.2Z"/><path d="M12.1 10.2c-.3-.6-1-.6-1.4-.1-.6.6-1.1 1.4-1 2.5.1 1.5 1.3 3.5 3 5.2 1.7 1.7 3.8 2.9 5.3 3 1.1.1 1.9-.4 2.5-1 .5-.5.4-1.2-.2-1.5l-2.2-1.1c-.4-.2-.8-.1-1.1.2l-.8.9a9 9 0 0 1-3.8-3.8l.9-.8c.3-.3.4-.7.2-1.1l-1.4-2.4Z" fill="#19255A"/></svg></a>
 
   <script>
         // =========================================================================
@@ -1342,18 +1652,131 @@
         });
       });
     })();
+  </script>
+  <script>
+(function () {
+  var STORAGE_KEY = 'radice_lang';
 
-    let arabic = false;
-    const langBtn = document.querySelector('#lang');
+  function getSavedLang() {
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === 'ar' || saved === 'fr') return saved;
+    } catch (e) {}
+    return 'fr';
+  }
+
+  function saveLang(lang) {
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch (e) {}
+  }
+
+  function applyLang(lang, persist) {
+    var isAr = (lang === 'ar');
+    if (persist !== false) {
+      saveLang(isAr ? 'ar' : 'fr');
+    }
+
+    document.documentElement.lang = isAr ? 'ar' : 'fr';
+    document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+    if (document.body) {
+      document.body.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+    }
+
+    var titleEl = document.querySelector('title[data-fr]');
+    if (titleEl) {
+      document.title = isAr ? (titleEl.dataset.ar || titleEl.dataset.fr) : titleEl.dataset.fr;
+    }
+
+    var langBtn = document.getElementById('lang');
     if (langBtn) {
-      langBtn.addEventListener('click', () => {
-        arabic = !arabic;
-        document.documentElement.lang = arabic ? 'ar' : 'fr';
-        document.documentElement.dir = arabic ? 'rtl' : 'ltr';
-        langBtn.textContent = arabic ? 'FR' : 'العربية';
-        document.querySelectorAll('[data-fr]').forEach(el => el.textContent = arabic ? el.dataset.ar : el.dataset.fr);
+      langBtn.textContent = isAr ? 'FR' : 'AR';
+      langBtn.setAttribute('aria-label', isAr ? 'Passer le site en français' : 'تغيير اللغة إلى العربية');
+    }
+
+    document.querySelectorAll('[data-fr]').forEach(function (el) {
+      if (el.tagName === 'TITLE') return;
+      var nextVal = isAr ? el.dataset.ar : el.dataset.fr;
+      if (typeof nextVal !== 'string') return;
+
+      if (el.tagName === 'OPTION') {
+        el.textContent = nextVal;
+        return;
+      }
+
+      if (el.dataset.html === 'true' || nextVal.indexOf('<br') !== -1 || nextVal.indexOf('<span') !== -1) {
+        el.innerHTML = nextVal;
+      } else {
+        el.textContent = nextVal;
+      }
+    });
+
+    document.querySelectorAll('[data-placeholder-fr]').forEach(function (el) {
+      el.placeholder = isAr ? (el.dataset.placeholderAr || '') : (el.dataset.placeholderFr || '');
+    });
+
+    document.querySelectorAll('[data-title-fr]').forEach(function (el) {
+      el.title = isAr ? (el.dataset.titleAr || '') : (el.dataset.titleFr || '');
+    });
+
+    document.querySelectorAll('[data-aria-fr]').forEach(function (el) {
+      el.setAttribute('aria-label', isAr ? (el.dataset.ariaAr || '') : (el.dataset.ariaFr || ''));
+    });
+
+    document.querySelectorAll('[data-alt-fr]').forEach(function (el) {
+      el.alt = isAr ? (el.dataset.altAr || '') : (el.dataset.altFr || '');
+    });
+
+    if (typeof window.__refreshHeroLang === 'function') {
+      window.__refreshHeroLang(isAr);
+    }
+    if (typeof window.__refreshLibertePlans === 'function') {
+      window.__refreshLibertePlans();
+    }
+    if (typeof window.__refreshRenaissancePlans === 'function') {
+      window.__refreshRenaissancePlans();
+    }
+
+    document.documentElement.classList.remove('i18n-pending');
+  }
+
+  window.getRadiceLang = function () {
+    return document.documentElement.dir === 'rtl' ? 'ar' : 'fr';
+  };
+
+  window.setRadiceLang = function (lang) {
+    applyLang(lang === 'ar' ? 'ar' : 'fr', true);
+  };
+
+  function initLang() {
+    var current = getSavedLang();
+    applyLang(current, false);
+
+    var langBtn = document.getElementById('lang');
+    if (langBtn && !langBtn.dataset.langBound) {
+      langBtn.dataset.langBound = 'true';
+      langBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        var next = (window.getRadiceLang() === 'ar') ? 'fr' : 'ar';
+        applyLang(next, true);
       });
     }
+  }
+
+  // Execute immediately at the end of <body> before first paint (with DOMContentLoaded fallback if ever placed in <head>)
+  if (document.getElementById('lang') || document.body) {
+    initLang();
+  } else {
+    document.addEventListener('DOMContentLoaded', initLang);
+  }
+
+  window.addEventListener('storage', function (e) {
+    if (e.key === STORAGE_KEY && (e.newValue === 'ar' || e.newValue === 'fr')) {
+      applyLang(e.newValue, false);
+    }
+  });
+})();
+
   </script>
 </body>
 </html>

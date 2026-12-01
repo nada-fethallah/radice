@@ -4,6 +4,7 @@ assets/docs/*.pdf
 Compositions/
 *.docx
 *.pptx
+/1130*.mp4
 
 # Local helper scripts & editor/agent metadata
 *.ps1

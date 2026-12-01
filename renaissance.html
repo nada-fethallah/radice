@@ -2,9 +2,48 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <script>
+    (function(){
+      var d = document.documentElement;
+      d.classList.add('is-loading');
+      var isAr = false;
+      try { isAr = localStorage.getItem('radice_lang') === 'ar'; } catch (e) {}
+      if (isAr) {
+        d.lang = 'ar';
+        d.dir = 'rtl';
+        var tr = function (el) {
+          if (el.id === 'lang') { el.textContent = 'FR'; return; }
+          if (el.tagName === 'TITLE' && el.dataset && el.dataset.ar) { document.title = el.dataset.ar; return; }
+          var v = el.dataset && el.dataset.ar;
+          if (typeof v !== 'string') return;
+          if (el.tagName === 'OPTION') { el.textContent = v; }
+          else if (el.dataset.html === 'true' || v.indexOf('<br') !== -1 || v.indexOf('<span') !== -1) { el.innerHTML = v; }
+          else { el.textContent = v; }
+        };
+        var mo = new MutationObserver(function (muts) {
+          for (var i = 0; i < muts.length; i++) {
+            var nodes = muts[i].addedNodes;
+            for (var j = 0; j < nodes.length; j++) {
+              var n = nodes[j];
+              if (n.nodeType !== 1) continue;
+              if (n.hasAttribute('data-fr') || n.id === 'lang') tr(n);
+              var kids = n.querySelectorAll ? n.querySelectorAll('[data-fr], #lang') : [];
+              for (var k = 0; k < kids.length; k++) tr(kids[k]);
+            }
+          }
+        });
+        mo.observe(d, { childList: true, subtree: true });
+        document.addEventListener('DOMContentLoaded', function () { mo.disconnect(); }, { once: true });
+      }
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { d.classList.remove('is-loading'); });
+      });
+      setTimeout(function () { d.classList.remove('is-loading'); }, 400);
+    })();
+  </script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Résidence Renaissance à Belgaïd, Oran — 87 logements, 2 étages attiques, 2 sous-sols, appartements F3, F4, F5 et F6 avec terrasses.">
-  <title>Résidence Renaissance | RADICE Promotion Immobilière</title>
+  <title data-fr="Résidence Renaissance | RADICE Promotion Immobilière" data-ar="إقامة رينيسانس | راديس للترقية العقارية">Résidence Renaissance | RADICE Promotion Immobilière</title>
   <link rel="icon" type="image/svg+xml" href="assets/symbol-navy.svg" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/svg+xml" href="assets/symbol-white.svg" media="(prefers-color-scheme: dark)">
   <style>
@@ -853,7 +892,7 @@
     .gallery-track {
       display: flex;
       width: max-content;
-      animation: galleryAutoScroll 36s linear infinite;
+      animation: galleryAutoScroll 90s linear infinite;
       will-change: transform;
     }
 
@@ -919,6 +958,11 @@
       object-fit: cover;
       display: block;
       transition: transform 0.45s ease, filter 0.3s ease;
+    }
+    .gallery-card img[src*="/plans/"] {
+      object-fit: contain;
+      background: #2d3035;
+      padding: 8px;
     }
     .gallery-card:hover img {
       transform: scale(1.05);
@@ -1598,35 +1642,33 @@
       gap: 10px;
     }
 
-    .btn-devis-cta {
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 8px;
-      background: var(--gold);
-      color: #0b0f17 !important;
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+    .brochure-box .btn {
+      border: 0;
+      border-bottom: 1px solid var(--gold);
+      border-radius: 0;
+      padding: 10px 0;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      text-decoration: none;
+      text-decoration: none !important;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: all 0.2s ease;
+      gap: 16px;
+      background: transparent;
+      color: var(--blue) !important;
+      box-shadow: none;
+      white-space: nowrap;
+      transition: gap 0.2s ease, border-color 0.2s ease;
     }
 
-    .btn-devis-cta:hover {
-      background: #dfba88;
-      transform: translateY(-1px);
-    }
-
-    .btn-devis-cta svg {
-      width: 16px;
-      height: 16px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
+    .brochure-box .btn:hover {
+      gap: 22px;
+      background: transparent;
+      border-bottom-color: currentColor;
+      transform: none;
+      box-shadow: none;
     }
 
     @media (max-width: 960px) {
@@ -1654,6 +1696,277 @@
         right: 4px;
       }
     }
+
+
+/* Prevent any transition/flip animation flash during initial page load */
+html.is-loading *,
+html.is-loading *::before,
+html.is-loading *::after {
+  transition: none !important;
+}
+
+/* ==========================================================================
+   RADICE — GLOBAL ARABIC (RTL) LAYOUT & IMAGE MIRRORING
+   ========================================================================== */
+
+html[dir="rtl"],
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .bh-lang,
+html[dir="rtl"] .bhero-tab-num,
+html[dir="rtl"] [dir="ltr"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ==========================================================================
+   HEADER, DROPDOWN & DIRECTIONAL ARROWS (RTL)
+   ========================================================================== */
+html[dir="rtl"] .bh-dropdown {
+  left: auto;
+  right: 0;
+  text-align: right;
+}
+
+html[dir="rtl"] .bh-drop-item {
+  transition: background .2s ease, padding-right .2s ease;
+}
+
+html[dir="rtl"] .bh-drop-item:hover,
+html[dir="rtl"] .bh-drop-item:focus-visible {
+  padding-left: 22px;
+  padding-right: 26px;
+}
+
+html[dir="rtl"] .bh-drop-name::after {
+  content: "←";
+  transform: translateX(4px);
+}
+
+html[dir="rtl"] .bh-drop-item:hover .bh-drop-name::after {
+  transform: translateX(0);
+}
+
+html[dir="rtl"] .bh-cta svg,
+html[dir="rtl"] .bhero-link svg {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .bh-cta:hover svg {
+  transform: scaleX(-1) translateX(-3px);
+}
+
+html[dir="rtl"] .bhero-link:hover svg {
+  transform: scaleX(-1) translateX(-4px);
+}
+
+html[dir="rtl"] .bh-sub {
+  padding-left: 0;
+  padding-right: 14px;
+}
+
+/* ==========================================================================
+   IMAGE & MEDIA MIRRORING IN ARABIC VERSION
+   ========================================================================== */
+
+/* 1. Home Hero Video & Poster: flip horizontally + flip gradient + move switcher to left */
+html[dir="rtl"] .bhero-media {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .bhero::after {
+  background:
+    linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.3) 45%, rgba(0,0,0,.15) 100%),
+    linear-gradient(to left, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 60%);
+}
+
+html[dir="rtl"] .bhero-switch {
+  right: auto;
+  left: 40px;
+}
+
+@media (max-width: 1080px) {
+  html[dir="rtl"] .bhero-switch {
+    left: auto;
+    right: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  html[dir="rtl"] .bhero-switch {
+    left: auto;
+    right: 20px;
+  }
+}
+
+/* 2. Subpage Detail Heroes: dedicated forward-logo RTL renders for About & Contact */
+html[dir="rtl"] .detail-hero--about {
+  background-image:
+    linear-gradient(to left, rgba(11, 18, 36, 0.78) 0%, rgba(11, 18, 36, 0.35) 50%, rgba(11, 18, 36, 0.1) 80%),
+    linear-gradient(to top, rgba(11, 18, 36, 0.75) 0%, transparent 50%),
+    url('assets/images/about-hero-rtl.jpg') !important;
+}
+
+html[dir="rtl"] .detail-hero--contact {
+  background-image:
+    linear-gradient(to left, rgba(11, 18, 36, 0.78) 0%, rgba(11, 18, 36, 0.35) 50%, rgba(11, 18, 36, 0.1) 80%),
+    linear-gradient(to top, rgba(11, 18, 36, 0.75) 0%, transparent 50%),
+    url('assets/images/contact-hero-rtl.jpg') !important;
+}
+
+@media (max-width: 768px) {
+  html[dir="rtl"] .detail-hero--about,
+  html[dir="rtl"] .detail-hero--contact {
+    background-position: 30% center !important;
+  }
+}
+
+/* 3. Subpage Detail Heroes without embedded text (Liberté, Renaissance, Carrière): mirror image layer */
+.detail-hero--flip {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+html[dir="rtl"] .detail-hero--flip {
+  background: #0e1526 !important;
+}
+
+html[dir="rtl"] .detail-hero--flip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .detail-hero--liberte::before {
+  background-image: url('assets/catalogue/hero_page_liberte_-_1.jpg');
+  background-position: center 50%;
+}
+
+html[dir="rtl"] .detail-hero--renaissance::before {
+  background-image: url('assets/catalogue/renaissance/hero-renaissance.webp');
+  background-position: center center;
+}
+
+html[dir="rtl"] .detail-hero--carriere::before {
+  background-image: url('assets/catalogue/liberte__blo_img_4.jpg');
+  background-position: center 48%;
+}
+
+html[dir="rtl"] .detail-hero--flip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, rgba(16, 23, 39, 0.88) 0%, rgba(16, 23, 39, 0.38) 70%),
+    linear-gradient(to left, rgba(16, 23, 39, 0.55) 0%, rgba(16, 23, 39, 0) 60%);
+}
+
+/* 4. Home Residence Cards & Gallery Architectural Photos (excluding floor plans & logos) */
+html[dir="rtl"] .home-residence-cards .card img {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .home-residence-cards .card:hover img {
+  transform: scaleX(-1) scale(1.045);
+}
+
+html[dir="rtl"] .card strong {
+  left: auto;
+  right: 28px;
+}
+
+html[dir="rtl"] .card:hover strong {
+  transform: translateX(-6px);
+}
+
+html[dir="rtl"] .card-kicker {
+  left: auto;
+  right: 26px;
+}
+
+html[dir="rtl"] .gallery-card img:not([src*="/plans/"]):not([src*="renaissance-entree"]) {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .gallery-card:hover img:not([src*="/plans/"]):not([src*="renaissance-entree"]) {
+  transform: scaleX(-1) scale(1.05);
+}
+
+html[dir="rtl"] #lightbox.is-mirrored img {
+  transform: scaleX(-1);
+}
+
+/* ==========================================================================
+   SECTIONS, BORDERS, FORMS & FLOOR PLAN VIEWER RTL ADJUSTMENTS
+   ========================================================================== */
+html[dir="rtl"] .signature-stamp {
+  border-left: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 900px) {
+  html[dir="rtl"] .signature-stamp {
+    border-right: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
+
+html[dir="rtl"] .type-col {
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+html[dir="rtl"] .type-col:last-child {
+  border-left: 0;
+}
+
+html[dir="rtl"] .type-col::before {
+  transform-origin: right;
+}
+
+html[dir="rtl"] .majd-row-label {
+  margin-right: 0;
+  margin-left: 6px;
+  min-width: 72px;
+}
+
+html[dir="rtl"] .majd-inv-row strong {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .candidature-email-box {
+  border-left: 0 !important;
+  border-right: 3px solid var(--gold) !important;
+}
+
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] input[type="email"] {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .whatsapp-float {
+  right: auto;
+  left: 24px;
+}
+
+@media (max-width: 700px) {
+  html[dir="rtl"] .whatsapp-float {
+    right: auto;
+    left: 16px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1677,23 +1990,23 @@
           </li>
           <!-- Menu Déroulant Simplifié pour Nos Résidences -->
           <li class="bh-item bh-has-dropdown">
-            <a class="bh-link" href="#" aria-haspopup="true" aria-expanded="false" data-fr="Nos résidences" data-ar="إقاماتنا">
-              <span>Nos résidences</span>
+            <a class="bh-link" href="#" aria-haspopup="true" aria-expanded="false">
+              <span data-fr="Nos résidences" data-ar="إقاماتنا">Nos résidences</span>
               <svg class="bh-caret" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" stroke="currentColor" stroke-width="1.2"/></svg>
             </a>
             <div class="bh-dropdown">
               <a class="bh-drop-item" href="liberte.html">
                 <span class="bh-drop-name" data-fr="Résidence Liberté" data-ar="إقامة الحرية">Résidence Liberté</span>
-                <span class="bh-drop-desc" data-fr="Belgaïd · 3 Blocs de Standing (F3 à F6)" data-ar="بلقايد · 3 مبان فاخرة (F3 إلى F6)">Belgaïd · 3 Blocs de Standing (F3 à F6)</span>
+                <span class="bh-drop-desc" data-fr="Belgaïd · 3 Blocs · Appartements F2 à F6 &amp; Duplex" data-ar="بلقايد · 3 عمارات · شقق من F2 إلى F6 ودوبلكس">Belgaïd · 3 Blocs · Appartements F2 à F6 &amp; Duplex</span>
               </a>
               <a class="bh-drop-item" href="renaissance.html">
                 <span class="bh-drop-name" data-fr="Résidence Renaissance" data-ar="إقامة رينيسانس">Résidence Renaissance</span>
-                <span class="bh-drop-desc" data-fr="Belgaïd · Attiques & Terrasses Panoramiques" data-ar="بلقايد · شقق علوية وشرفات بانورامية">Belgaïd · Attiques & Terrasses Panoramiques</span>
+                <span class="bh-drop-desc" data-fr="Belgaïd · Appartements F3 à F6 &amp; Attiques" data-ar="بلقايد · شقق من F3 إلى F6 وطوابق أتيك">Belgaïd · Appartements F3 à F6 &amp; Attiques</span>
               </a>
             </div>
           </li>
 <li class="bh-item">
-            <a class="bh-link" href="carriere.html" data-fr="Carrière" data-ar="وظائف">Carrière</a>
+            <a class="bh-link" href="carriere.html" data-fr="Carrière" data-ar="التوظيف">Carrière</a>
           </li>
           <li class="bh-item">
             <a class="bh-link" href="contact.html" data-fr="Contact" data-ar="اتصل بنا">Contact</a>
@@ -1704,11 +2017,11 @@
       <!-- Éléments de droite (Langue, Bouton CTA, Burger) -->
       <div class="bh-right">
         <button class="bh-lang" id="lang" aria-label="Changer la langue">AR</button>
-        <a class="bh-cta" href="contact.html" data-fr="Prendre Contact" data-ar="تواصل معنا">
-          <span class="bh-cta-text">Prendre Contact</span>
+        <a class="bh-cta" href="contact.html">
+          <span class="bh-cta-text" data-fr="Prendre Contact" data-ar="تواصل معنا">Prendre Contact</span>
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg>
         </a>
-        <button class="bh-burger" id="bh-burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="bh-mobile">
+        <button class="bh-burger" id="bh-burger" type="button" aria-label="Ouvrir le menu" data-aria-fr="Ouvrir le menu" data-aria-ar="فتح القائمة" aria-expanded="false" aria-controls="bh-mobile">
           <span class="bh-bline"></span>
           <span class="bh-bline"></span>
           <span class="bh-bline"></span>
@@ -1729,25 +2042,25 @@
             </ul>
           </div>
         </li>
-<li><a class="bh-m-link" href="carriere.html" data-fr="Carrière" data-ar="وظائف">Carrière</a></li>
+<li><a class="bh-m-link" href="carriere.html" data-fr="Carrière" data-ar="التوظيف">Carrière</a></li>
         <li><a class="bh-m-link" href="contact.html" data-fr="Contact" data-ar="اتصل بنا">Contact</a></li>
       </ul>
-      <a class="bh-cta bh-m-cta" href="contact.html" data-fr="Prendre Contact" data-ar="تواصل معنا">
-        <span class="bh-cta-text">Prendre Contact</span>
+      <a class="bh-cta bh-m-cta" href="contact.html">
+        <span class="bh-cta-text" data-fr="Prendre Contact" data-ar="تواصل معنا">Prendre Contact</span>
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg>
       </a>
     </div>
   </header>
 
   <!-- Hero Résidence -->
-  <div class="detail-hero">
+  <div class="detail-hero detail-hero--flip detail-hero--renaissance">
     <p class="eyebrow" data-fr="BELGAÏD – ROUTE DE WILAYA N° 75 (W75), ORAN" data-ar="بلقايد – الطريق الولائي رقم 75، وهران">BELGAÏD – ROUTE DE WILAYA N° 75 (W75), ORAN</p>
-    <h1 data-fr="Résidence Renaissance" data-ar="إقامة رينيسانس (Renaissance)">Résidence Renaissance</h1>
+    <h1 data-fr="Résidence Renaissance" data-ar="إقامة رينيسانس">Résidence Renaissance</h1>
     <p class="tagline" data-fr="Une architecture contemporaine dédiée à la sérénité, entre cours privatives et terrasses panoramiques." data-ar="هندسة معاصرة مكرّسة للسكينة، بين الأفنية الخاصة والتراسات البانورامية.">Une architecture contemporaine dédiée à la sérénité, entre cours privatives et terrasses panoramiques.</p>
   </div>
 
   <div class="back-nav">
-    <a class="back" href="index.html#projects" data-fr="← Retour aux résidences" data-ar="← العودة إلى الإقامات">← Retour aux résidences</a>
+    <a class="back" href="index.html#projects" data-fr="← Retour aux résidences" data-ar="→ العودة إلى الإقامات">← Retour aux résidences</a>
   </div>
 
   <main>
@@ -1756,7 +2069,7 @@
       <div class="project-editorial">
         <div class="project-editorial-copy">
           <p class="eyebrow" data-fr="PRÉSENTATION DU PROJET" data-ar="تقديم المشروع">PRÉSENTATION DU PROJET</p>
-          <h2 data-fr="L'art de vivre, pièce par pièce." data-ar="فن العيش، غرفة بغرفة.">L'art de vivre, pièce par pièce.</h2>
+          <h2 data-fr="L'art de vivre, pièce par pièce." data-ar="فن العيش الراقي في كل تفصيل.">L'art de vivre, pièce par pièce.</h2>
           <p class="lead-copy" data-fr="Située à Belgaïd dans un quartier résidentiel calme et verdoyant, la Résidence Renaissance réunit 87 logements avec 2 étages attiques et 2 niveaux de sous-sol. Pensée pour la sérénité familiale, elle propose des appartements du F3 au F6, dont des logements en RDC avec cour privative et des attiques avec terrasses panoramiques." data-ar="تقع إقامة رينيسانس في بلقايد في حي سكني هادئ، وتضم 87 مسكناً مع طابقين علويين (أتيك) وطابقين سفليين. صُمّمت لراحة العائلات عبر شقق من F3 إلى F6، بما في ذلك شقق الطابق الأرضي بفناء خاص وشقق الأتيك بتراسات بانورامية.">Située à Belgaïd dans un quartier résidentiel calme et verdoyant, la Résidence Renaissance réunit 87 logements avec 2 étages attiques et 2 niveaux de sous-sol. Pensée pour la sérénité familiale, elle propose des appartements du F3 au F6, dont des logements en RDC avec cour privative et des attiques avec terrasses panoramiques.</p>
         </div>
       </div>
@@ -1827,17 +2140,17 @@
         <!-- Grille Principale : Visionneuse Plan à gauche + Fiche Catalogue à droite -->
         <div class="majd-plans-grid">
           <!-- Gauche : Visionneuse Interactive avec Contrôles Zoom -->
-          <div class="majd-plan-viewer" id="renaissancePlanViewer" title="Cliquez pour ouvrir en plein écran">
+          <div class="majd-plan-viewer" id="renaissancePlanViewer" title="Cliquez pour ouvrir en plein écran" data-title-fr="Cliquez pour ouvrir en plein écran" data-title-ar="انقر للعرض بملء الشاشة">
             <div class="majd-zoom-controls" onclick="event.stopPropagation();">
-              <button type="button" class="majd-zoom-btn" id="renaissanceZoomIn" title="Zoom +" aria-label="Zoom avant">+</button>
-              <button type="button" class="majd-zoom-btn" id="renaissanceZoomOut" title="Zoom -" aria-label="Zoom arrière">−</button>
-              <button type="button" class="majd-zoom-btn" id="renaissanceZoomReset" title="Réinitialiser" aria-label="Réinitialiser le zoom">⟲</button>
+              <button type="button" class="majd-zoom-btn" id="renaissanceZoomIn" title="Zoom +" data-title-fr="Zoom +" data-title-ar="تكبير" aria-label="Zoom avant" data-aria-fr="Zoom avant" data-aria-ar="تكبير">+</button>
+              <button type="button" class="majd-zoom-btn" id="renaissanceZoomOut" title="Zoom -" data-title-fr="Zoom -" data-title-ar="تصغير" aria-label="Zoom arrière" data-aria-fr="Zoom arrière" data-aria-ar="تصغير">−</button>
+              <button type="button" class="majd-zoom-btn" id="renaissanceZoomReset" title="Réinitialiser" data-title-fr="Réinitialiser" data-title-ar="إعادة الضبط" aria-label="Réinitialiser le zoom" data-aria-fr="Réinitialiser le zoom" data-aria-ar="إعادة ضبط التكبير">⟲</button>
             </div>
 
             <img id="renaissancePlanImg" src="assets/catalogue/renaissance/plans/f3-rdc-2d.jpg" alt="Plan Appartement — Résidence Renaissance">
 
             <!-- Miniature pour basculer entre Plan 2D et Vue 3D du Catalogue -->
-            <div class="majd-unit-thumb-wrap" id="renaissanceThumbSwitch" title="Cliquez pour permuter Plan 2D / Vue 3D" onclick="event.stopPropagation();">
+            <div class="majd-unit-thumb-wrap" id="renaissanceThumbSwitch" title="Cliquez pour permuter Plan 2D / Vue 3D" data-title-fr="Cliquez pour permuter Plan 2D / Vue 3D" data-title-ar="انقر للتبديل بين المخطط 2D والمنظور 3D" onclick="event.stopPropagation();">
               <img id="renaissanceThumbImg" src="assets/catalogue/renaissance/plans/f3-rdc-3d.jpg" alt="Vue 3D">
               <span class="majd-unit-thumb-label" id="renaissanceThumbLabel" data-fr="Voir la Vue 3D" data-ar="عرض المنظور الثلاثي 3D">Voir la Vue 3D</span>
             </div>
@@ -1853,7 +2166,7 @@
             <div>
               <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
                 <h3 id="renaissancePlanTitle">APPARTEMENT F3</h3>
-                <button type="button" class="majd-bloc-unit-btn" id="renaissanceBackToType" style="display:none; flex-shrink:0; margin-top:2px;" data-fr="← Retour" data-ar="← عودة">← Retour</button>
+                <button type="button" class="majd-bloc-unit-btn" id="renaissanceBackToType" style="display:none; flex-shrink:0; margin-top:2px;" data-fr="← Retour" data-ar="→ عودة">← Retour</button>
               </div>
               <p class="majd-unit-code" id="renaissancePlanCode">BLOC A · RDC</p>
 
@@ -1934,102 +2247,378 @@
     </section>
 
         <!-- Galerie Espaces Extérieurs & Intérieurs -->
-    <section>
+    <section id="galerie-catalogue" class="gallery-section">
       <div class="gallery-header-info">
         <p class="eyebrow" data-fr="GALERIE DU CATALOGUE" data-ar="معرض صور الكتيب الرسمي">GALERIE DU CATALOGUE</p>
         <h2 data-fr="Architecture et espaces de la Résidence Renaissance" data-ar="عمارة ومساحات إقامة رينيسانس">Architecture et espaces de la Résidence Renaissance</h2>
-        <p style="color:#687080; margin:0;" data-fr="Vues extérieures, entrée et espaces intérieurs extraits directement du catalogue officiel. Cliquez sur une image pour l'agrandir." data-ar="صور الواجهات والمدخل والفضاءات الداخلية المستخرجة مباشرة من الكتيب الرسمي. انقر على أي صورة لتكبيرها.">Vues extérieures, entrée et espaces intérieurs extraits directement du catalogue officiel. Cliquez sur une image pour l'agrandir.</p>
+        <p style="color:#687080; margin:0;" data-fr="Façades, attiques, plan de masse, espaces extérieurs, intérieurs et parkings extraits du catalogue officiel. Cliquez sur une image pour l'agrandir." data-ar="الواجهات، طوابق الأتيك، مخطط الكتلة، المساحات الخارجية والداخلية والمواقف المستخرجة من الكتيب الرسمي. انقر على أي صورة لتكبيرها.">Façades, attiques, plan de masse, espaces extérieurs, intérieurs et parkings extraits du catalogue officiel. Cliquez sur une image pour l'agrandir.</p>
       </div>
 
       <div class="gallery-wrapper">
-        <div class="gallery-track" style="animation-duration: 42s;">
+        <div class="gallery-track" style="animation-duration: 90s;">
           <div class="gallery-group">
             <div class="gallery-card">
-              <img src="assets/catalogue/renaissance/renaissance-exterior.jpg" alt="Perspective Résidence Renaissance" loading="lazy">
+              <img src="assets/catalogue/renaissance/renaissance-exterior.jpg" alt="Perspective générale — Résidence Renaissance" loading="lazy">
               <span class="gallery-card-badge" data-fr="Extérieur" data-ar="واجهة خارجية">Extérieur</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
               <div class="gallery-card-caption" data-fr="Perspective générale — Résidence Renaissance" data-ar="منظور عام — إقامة رينيسانس">Perspective générale — Résidence Renaissance</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/renaissance/renaissance-entree.jpg" alt="Entrée principale sécurisée — Résidence Renaissance" loading="lazy">
+              <img src="assets/catalogue/renaissance/renaissance-facade-bloc-a.jpg" alt="Façade contemporaine — Bloc A" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc A" data-ar="العمارة A">Bloc A</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Façade contemporaine — Bloc A" data-ar="واجهة عصرية — العمارة A">Façade contemporaine — Bloc A</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-vue-aerienne.jpg" alt="Vue aérienne des îlots et attiques — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Vue Aérienne" data-ar="منظر علوي">Vue Aérienne</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Vue aérienne des îlots &amp; étages attiques" data-ar="منظر علوي للعمارتين وطوابق الأتيك">Vue aérienne des îlots &amp; étages attiques</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-terrasse-attique.jpg" alt="Terrasse panoramique aménagée en attique — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Attique" data-ar="طابق أتيك">Attique</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Terrasse panoramique aménagée en attique" data-ar="تراس بانورامي مهيأ في طابق الأتيك">Terrasse panoramique aménagée en attique</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-entree.jpg?v=2" alt="Entrée principale sécurisée — Résidence Renaissance" loading="lazy">
               <span class="gallery-card-badge" data-fr="Entrée" data-ar="المدخل">Entrée</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Entrée principale sécurisée &amp; soignée" data-ar="مدخل رئيسي آمن ومصمم بعناية">Entrée principale sécurisée &amp; soignée</div>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Entrée principale sécurisée &amp; clôturée" data-ar="مدخل رئيسي آمن ومغلق">Entrée principale sécurisée &amp; clôturée</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-allee-interieure.jpg" alt="Allée piétonne centrale — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Cour Intérieure" data-ar="الفناء الداخلي">Cour Intérieure</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Allée piétonne centrale &amp; cœur d'îlot" data-ar="الممر المركزي للمشاة وقلب الإقامة">Allée piétonne centrale &amp; cœur d'îlot</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-cour-esplanade.jpg" alt="Esplanade résidentielle — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Esplanade" data-ar="الساحة الداخلية">Esplanade</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Esplanade résidentielle &amp; accès sécurisé" data-ar="الساحة السكنية والمدخل الآمن">Esplanade résidentielle &amp; accès sécurisé</div>
             </div>
             <div class="gallery-card">
               <img src="assets/catalogue/renaissance/renaissance-aire-de-jeux.jpg" alt="Aire de jeux — Résidence Renaissance" loading="lazy">
-              <span class="gallery-card-badge" data-fr="Extérieur" data-ar="خارجي">Extérieur</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Aire de jeux &amp; convivialité pour enfants" data-ar="فضاء ألعاب وترفيه للأطفال">Aire de jeux &amp; convivialité pour enfants</div>
+              <span class="gallery-card-badge" data-fr="Extérieur" data-ar="فضاء خارجي">Extérieur</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Aire de jeux aménagée au cœur de la résidence" data-ar="فضاء ألعاب مهيأ للأطفال وسط الإقامة">Aire de jeux aménagée au cœur de la résidence</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/renaissance/renaissance-salon.jpg" alt="Le Salon — Résidence Renaissance" loading="lazy">
-              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="داخلي">Intérieur</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Grand Salon lumineux &amp; finitions haut de gamme" data-ar="صالون فسيح ومشرق بتشطيبات راقية">Grand Salon lumineux &amp; finitions haut de gamme</div>
+              <img src="assets/catalogue/renaissance/plans/plan-masse.jpg" alt="Plan de masse — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Plan de Masse" data-ar="مخطط الكتلة">Plan de Masse</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan de masse &amp; implantation générale" data-ar="مخطط الكتلة والتوزيع العام للإقامة">Plan de masse &amp; implantation générale</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/renaissance/renaissance-cuisine.jpg" alt="La Cuisine — Résidence Renaissance" loading="lazy">
-              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="داخلي">Intérieur</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Cuisine équipée contemporaine" data-ar="مطبخ عصري مجهز">Cuisine équipée contemporaine</div>
+              <img src="assets/catalogue/renaissance/renaissance-salon.jpg" alt="Grand Salon — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="فضاء داخلي">Intérieur</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Grand salon baigné de lumière naturelle" data-ar="صالون فسيح غني بالإضاءة الطبيعية">Grand salon baigné de lumière naturelle</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/renaissance/renaissance-chambre.jpg" alt="Les Chambres — Résidence Renaissance" loading="lazy">
-              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="داخلي">Intérieur</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Chambre parentale spacieuse &amp; dressing" data-ar="غرفة نوم رئيسية واسعة مع غرفة ملابس">Chambre parentale spacieuse &amp; dressing</div>
+              <img src="assets/catalogue/renaissance/renaissance-sejour-tv.jpg" alt="Espace séjour et coin réception — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="فضاء داخلي">Intérieur</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Espace séjour &amp; coin réception" data-ar="فضاء المعيشة وركن الاستقبال">Espace séjour &amp; coin réception</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/renaissance/renaissance-sdb.jpg" alt="La Salle de Bain — Résidence Renaissance" loading="lazy">
-              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="داخلي">Intérieur</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Salle de bain moderne &amp; robinetterie soignée" data-ar="حمام عصري وتجهيزات صحية متميزة">Salle de bain moderne &amp; robinetterie soignée</div>
+              <img src="assets/catalogue/renaissance/renaissance-sejour-porte.jpg" alt="Séjour ouvert et menuiseries nobles — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="فضاء داخلي">Intérieur</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Séjour ouvert &amp; menuiseries nobles" data-ar="فضاء معيشة مفتوح وتشطيبات خشبية راقية">Séjour ouvert &amp; menuiseries nobles</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-coin-repas.jpg" alt="Coin repas lumineux et cuisine ouverte — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="فضاء داخلي">Intérieur</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Coin repas lumineux &amp; cuisine ouverte" data-ar="ركن طعام مشرق ومطبخ مفتوح">Coin repas lumineux &amp; cuisine ouverte</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-cuisine.jpg" alt="Cuisine équipée contemporaine — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="فضاء داخلي">Intérieur</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Cuisine équipée contemporaine" data-ar="مطبخ عصري مجهز بالكامل">Cuisine équipée contemporaine</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-chambre.jpg" alt="Suite parentale avec dressing — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="فضاء داخلي">Intérieur</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Suite parentale spacieuse avec dressing" data-ar="جناح نوم رئيسي واسع مع غرفة ملابس">Suite parentale spacieuse avec dressing</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-sdb.jpg" alt="Salle de bain moderne — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="فضاء داخلي">Intérieur</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Salle de bain moderne aux finitions soignées" data-ar="حمام عصري بتجهيزات صحية متميزة">Salle de bain moderne aux finitions soignées</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-parking-1.jpg" alt="Parking résidentiel sécurisé en sous-sol — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Sous-Sol" data-ar="الطابق السفلي">Sous-Sol</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Parking résidentiel sécurisé en sous-sol" data-ar="موقف سيارات سكني آمن في الطابق السفلي">Parking résidentiel sécurisé en sous-sol</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-parking-2.jpg" alt="Circulation et emplacements du parking souterrain — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Sous-Sol" data-ar="الطابق السفلي">Sous-Sol</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Circulation et emplacements du parking souterrain" data-ar="مسارات ومواقف الطابق السفلي">Circulation et emplacements du parking souterrain</div>
             </div>
           </div>
           <!-- Groupe dupliqué pour boucle infinie sans saut -->
           <div class="gallery-group" aria-hidden="true">
             <div class="gallery-card">
-              <img src="assets/catalogue/renaissance/renaissance-exterior.jpg" alt="Perspective Résidence Renaissance" loading="lazy">
+              <img src="assets/catalogue/renaissance/renaissance-exterior.jpg" alt="Perspective générale — Résidence Renaissance" loading="lazy">
               <span class="gallery-card-badge" data-fr="Extérieur" data-ar="واجهة خارجية">Extérieur</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
               <div class="gallery-card-caption" data-fr="Perspective générale — Résidence Renaissance" data-ar="منظور عام — إقامة رينيسانس">Perspective générale — Résidence Renaissance</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/renaissance/renaissance-entree.jpg" alt="Entrée principale sécurisée — Résidence Renaissance" loading="lazy">
+              <img src="assets/catalogue/renaissance/renaissance-facade-bloc-a.jpg" alt="Façade contemporaine — Bloc A" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Bloc A" data-ar="العمارة A">Bloc A</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Façade contemporaine — Bloc A" data-ar="واجهة عصرية — العمارة A">Façade contemporaine — Bloc A</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-vue-aerienne.jpg" alt="Vue aérienne des îlots et attiques — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Vue Aérienne" data-ar="منظر علوي">Vue Aérienne</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Vue aérienne des îlots &amp; étages attiques" data-ar="منظر علوي للعمارتين وطوابق الأتيك">Vue aérienne des îlots &amp; étages attiques</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-terrasse-attique.jpg" alt="Terrasse panoramique aménagée en attique — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Attique" data-ar="طابق أتيك">Attique</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Terrasse panoramique aménagée en attique" data-ar="تراس بانورامي مهيأ في طابق الأتيك">Terrasse panoramique aménagée en attique</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-entree.jpg?v=2" alt="Entrée principale sécurisée — Résidence Renaissance" loading="lazy">
               <span class="gallery-card-badge" data-fr="Entrée" data-ar="المدخل">Entrée</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Entrée principale sécurisée &amp; soignée" data-ar="مدخل رئيسي آمن ومصمم بعناية">Entrée principale sécurisée &amp; soignée</div>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Entrée principale sécurisée &amp; clôturée" data-ar="مدخل رئيسي آمن ومغلق">Entrée principale sécurisée &amp; clôturée</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-allee-interieure.jpg" alt="Allée piétonne centrale — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Cour Intérieure" data-ar="الفناء الداخلي">Cour Intérieure</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Allée piétonne centrale &amp; cœur d'îlot" data-ar="الممر المركزي للمشاة وقلب الإقامة">Allée piétonne centrale &amp; cœur d'îlot</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-cour-esplanade.jpg" alt="Esplanade résidentielle — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Esplanade" data-ar="الساحة الداخلية">Esplanade</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Esplanade résidentielle &amp; accès sécurisé" data-ar="الساحة السكنية والمدخل الآمن">Esplanade résidentielle &amp; accès sécurisé</div>
             </div>
             <div class="gallery-card">
               <img src="assets/catalogue/renaissance/renaissance-aire-de-jeux.jpg" alt="Aire de jeux — Résidence Renaissance" loading="lazy">
-              <span class="gallery-card-badge" data-fr="Extérieur" data-ar="خارجي">Extérieur</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Aire de jeux &amp; convivialité pour enfants" data-ar="فضاء ألعاب وترفيه للأطفال">Aire de jeux &amp; convivialité pour enfants</div>
+              <span class="gallery-card-badge" data-fr="Extérieur" data-ar="فضاء خارجي">Extérieur</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Aire de jeux aménagée au cœur de la résidence" data-ar="فضاء ألعاب مهيأ للأطفال وسط الإقامة">Aire de jeux aménagée au cœur de la résidence</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/renaissance/renaissance-salon.jpg" alt="Le Salon — Résidence Renaissance" loading="lazy">
-              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="داخلي">Intérieur</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Grand Salon lumineux &amp; finitions haut de gamme" data-ar="صالون فسيح ومشرق بتشطيبات راقية">Grand Salon lumineux &amp; finitions haut de gamme</div>
+              <img src="assets/catalogue/renaissance/plans/plan-masse.jpg" alt="Plan de masse — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Plan de Masse" data-ar="مخطط الكتلة">Plan de Masse</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Plan de masse &amp; implantation générale" data-ar="مخطط الكتلة والتوزيع العام للإقامة">Plan de masse &amp; implantation générale</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/renaissance/renaissance-cuisine.jpg" alt="La Cuisine — Résidence Renaissance" loading="lazy">
-              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="داخلي">Intérieur</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Cuisine équipée contemporaine" data-ar="مطبخ عصري مجهز">Cuisine équipée contemporaine</div>
+              <img src="assets/catalogue/renaissance/renaissance-salon.jpg" alt="Grand Salon — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="فضاء داخلي">Intérieur</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Grand salon baigné de lumière naturelle" data-ar="صالون فسيح غني بالإضاءة الطبيعية">Grand salon baigné de lumière naturelle</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/renaissance/renaissance-chambre.jpg" alt="Les Chambres — Résidence Renaissance" loading="lazy">
-              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="داخلي">Intérieur</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Chambre parentale spacieuse &amp; dressing" data-ar="غرفة نوم رئيسية واسعة مع غرفة ملابس">Chambre parentale spacieuse &amp; dressing</div>
+              <img src="assets/catalogue/renaissance/renaissance-sejour-tv.jpg" alt="Espace séjour et coin réception — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="فضاء داخلي">Intérieur</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Espace séjour &amp; coin réception" data-ar="فضاء المعيشة وركن الاستقبال">Espace séjour &amp; coin réception</div>
             </div>
             <div class="gallery-card">
-              <img src="assets/catalogue/renaissance/renaissance-sdb.jpg" alt="La Salle de Bain — Résidence Renaissance" loading="lazy">
-              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="داخلي">Intérieur</span>
-              <span class="gallery-card-zoom-icon"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
-              <div class="gallery-card-caption" data-fr="Salle de bain moderne &amp; robinetterie soignée" data-ar="حمام عصري وتجهيزات صحية متميزة">Salle de bain moderne &amp; robinetterie soignée</div>
+              <img src="assets/catalogue/renaissance/renaissance-sejour-porte.jpg" alt="Séjour ouvert et menuiseries nobles — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="فضاء داخلي">Intérieur</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Séjour ouvert &amp; menuiseries nobles" data-ar="فضاء معيشة مفتوح وتشطيبات خشبية راقية">Séjour ouvert &amp; menuiseries nobles</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-coin-repas.jpg" alt="Coin repas lumineux et cuisine ouverte — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="فضاء داخلي">Intérieur</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Coin repas lumineux &amp; cuisine ouverte" data-ar="ركن طعام مشرق ومطبخ مفتوح">Coin repas lumineux &amp; cuisine ouverte</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-cuisine.jpg" alt="Cuisine équipée contemporaine — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="فضاء داخلي">Intérieur</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Cuisine équipée contemporaine" data-ar="مطبخ عصري مجهز بالكامل">Cuisine équipée contemporaine</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-chambre.jpg" alt="Suite parentale avec dressing — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="فضاء داخلي">Intérieur</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Suite parentale spacieuse avec dressing" data-ar="جناح نوم رئيسي واسع مع غرفة ملابس">Suite parentale spacieuse avec dressing</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-sdb.jpg" alt="Salle de bain moderne — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Intérieur" data-ar="فضاء داخلي">Intérieur</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Salle de bain moderne aux finitions soignées" data-ar="حمام عصري بتجهيزات صحية متميزة">Salle de bain moderne aux finitions soignées</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-parking-1.jpg" alt="Parking résidentiel sécurisé en sous-sol — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Sous-Sol" data-ar="الطابق السفلي">Sous-Sol</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Parking résidentiel sécurisé en sous-sol" data-ar="موقف سيارات سكني آمن في الطابق السفلي">Parking résidentiel sécurisé en sous-sol</div>
+            </div>
+            <div class="gallery-card">
+              <img src="assets/catalogue/renaissance/renaissance-parking-2.jpg" alt="Circulation et emplacements du parking souterrain — Résidence Renaissance" loading="lazy">
+              <span class="gallery-card-badge" data-fr="Sous-Sol" data-ar="الطابق السفلي">Sous-Sol</span>
+              <span class="gallery-card-zoom-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </span>
+              <div class="gallery-card-caption" data-fr="Circulation et emplacements du parking souterrain" data-ar="مسارات ومواقف الطابق السفلي">Circulation et emplacements du parking souterrain</div>
             </div>
           </div>
         </div>
@@ -2042,10 +2631,7 @@
           <p style="color:#555b67; margin:0;" data-fr="Recevez une proposition financière détaillée adaptée à votre choix (F3, F4, F5, F6 Attique)." data-ar="احصلوا على عرض أسعار تفصيلي يناسب اختياركم للشقة (F3، F4، F5، F6 أتيك).">Recevez une proposition financière détaillée adaptée à votre choix (F3, F4, F5, F6 Attique).</p>
         </div>
         <div class="brochure-box-ctas">
-          <a class="btn-devis-cta" href="contact.html?projet=renaissance#contact">
-            <svg viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span data-fr="Demander un Devis ↗" data-ar="طلب عرض أسعار ↗">Demander un Devis ↗</span>
-          </a>
+          <a class="btn" href="contact.html?projet=renaissance#contact" data-fr="Demander un Devis ↗" data-ar="طلب عرض أسعار ↖">Demander un Devis ↗</a>
         </div>
       </div>
     </section>
@@ -2058,14 +2644,14 @@
       <div class="location-map">
         <iframe src="https://maps.google.com/maps?q=35.7566268,-0.5415758&amp;z=17&amp;output=embed" title="Carte — Résidence Renaissance" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
-      <a class="brochure" href="https://maps.app.goo.gl/vrAW8Qb65X4HXrMG6" target="_blank" rel="noopener noreferrer" style="margin-top:24px;" data-fr="Ouvrir dans Google Maps ↗" data-ar="فتح في خرائط جوجل ↗">Ouvrir dans Google Maps ↗</a>
+      <a class="brochure" href="https://maps.app.goo.gl/vrAW8Qb65X4HXrMG6" target="_blank" rel="noopener noreferrer" style="margin-top:24px;" data-fr="Ouvrir dans Google Maps ↗" data-ar="فتح في خرائط Google ↖">Ouvrir dans Google Maps ↗</a>
     </section>
   </main>
 
   <!-- Lightbox Modal -->
   <div id="lightbox">
-    <button id="close" aria-label="Fermer la photo">&times;</button>
-    <img src="" alt="Photo agrandie">
+    <button id="close" aria-label="Fermer la photo" data-aria-fr="Fermer la photo" data-aria-ar="إغلاق الصورة">&times;</button>
+    <img src="" alt="Photo agrandie" data-alt-fr="Photo agrandie" data-alt-ar="صورة مكبّرة">
   </div>
 
   <!-- Footer -->
@@ -2073,26 +2659,26 @@
     <div class="footer-main">
       <div class="footer-brand">
         <img src="assets/4.svg" alt="RADICE">
-        <p>L’architecture qui revient à l’essentiel.</p>
+        <p data-fr="L’architecture qui revient à l’essentiel." data-ar="هندسة معمارية تعود إلى الجوهر.">L’architecture qui revient à l’essentiel.</p>
       </div>
       <div>
-        <h3>Navigation</h3>
-        <a href="index.html">Accueil</a>
-        <a href="a-propos.html">À propos</a>
-        <a href="liberte.html">Résidence Liberté</a>
-        <a href="renaissance.html">Résidence Renaissance</a>
-        <a href="carriere.html">Carrière</a>
-        <a href="contact.html">Contact</a>
+        <h3 data-fr="Navigation" data-ar="روابط سريعة">Navigation</h3>
+        <a href="index.html" data-fr="Accueil" data-ar="الرئيسية">Accueil</a>
+        <a href="a-propos.html" data-fr="À propos" data-ar="من نحن">À propos</a>
+        <a href="liberte.html" data-fr="Résidence Liberté" data-ar="إقامة الحرية">Résidence Liberté</a>
+        <a href="renaissance.html" data-fr="Résidence Renaissance" data-ar="إقامة رينيسانس">Résidence Renaissance</a>
+        <a href="carriere.html" data-fr="Carrière" data-ar="التوظيف">Carrière</a>
+        <a href="contact.html" data-fr="Contact" data-ar="اتصل بنا">Contact</a>
       </div>
       <div>
-        <h3>Contact</h3>
-        <a href="tel:+213660673938"><span class="contact-item"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 6h6M10 18h4"/></svg><span>0660 67 39 38</span></span></a>
-        <a href="tel:+213658030820"><span class="contact-item"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 6h6M10 18h4"/></svg><span>0658 03 08 20</span></span></a>
-        <a href="mailto:info@radicepromotion.com"><span class="contact-item"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>info@radicepromotion.com</span></span></a>
-        <p class="footer-address"><span class="footer-address-icon"><svg viewBox="0 0 24 24"><path d="M12 21s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/></svg></span><span>311 Chemin de wilaya 75, Belgaïd, Bir El Djir, Oran</span></p>
+        <h3 data-fr="Contact" data-ar="معلومات التواصل">Contact</h3>
+        <a href="tel:+213660673938"><span class="contact-item"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 6h6M10 18h4"/></svg><span dir="ltr">0660 67 39 38</span></span></a>
+        <a href="tel:+213658030820"><span class="contact-item"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 6h6M10 18h4"/></svg><span dir="ltr">0658 03 08 20</span></span></a>
+        <a href="mailto:info@radicepromotion.com"><span class="contact-item"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span dir="ltr">info@radicepromotion.com</span></span></a>
+        <p class="footer-address"><span class="footer-address-icon"><svg viewBox="0 0 24 24"><path d="M12 21s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/></svg></span><span data-fr="311 Chemin de wilaya 75, Belgaïd, Bir El Djir, Oran" data-ar="311 الطريق الولائي رقم 75، بلقايد، بئر الجير، وهران">311 Chemin de wilaya 75, Belgaïd, Bir El Djir, Oran</span></p>
       </div>
       <div>
-        <h3>Suivez RADICE</h3>
+        <h3 data-fr="Suivez RADICE" data-ar="تابعوا راديس">Suivez RADICE</h3>
         <div class="social-icons">
           <a class="social-icon" href="https://www.instagram.com/radicepromotion/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span class="sr-only">Instagram</span></a>
           <a class="social-icon" href="https://web.facebook.com/people/Radice/61594361141129/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 21v-8h3l.5-3H14V8c0-.9.3-1.5 1.6-1.5h2V3.8c-.4-.1-1.5-.2-2.8-.2-2.8 0-4.7 1.7-4.7 4.9V10H7v3h3.1v8H14Z"/></svg><span class="sr-only">Facebook</span></a>
@@ -2100,12 +2686,12 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 RADICE Promotion Immobilière. Tous droits réservés.</span>
-      <a href="contact.html">Nous contacter</a>
+      <span data-fr="© 2026 RADICE Promotion Immobilière. Tous droits réservés." data-ar="© 2026 راديس للترقية العقارية. جميع الحقوق محفوظة.">© 2026 RADICE Promotion Immobilière. Tous droits réservés.</span>
+      <a href="contact.html" data-fr="Nous contacter" data-ar="تواصل معنا">Nous contacter</a>
     </div>
   </footer>
 
-  <a class="whatsapp-float" href="https://wa.me/213660673938" target="_blank" rel="noopener noreferrer" aria-label="Contacter RADICE sur WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.2A11.6 11.6 0 0 0 6 21.7L4.5 27l5.5-1.4A11.6 11.6 0 1 0 16 4.2Z"/><path d="M12.1 10.2c-.3-.6-1-.6-1.4-.1-.6.6-1.1 1.4-1 2.5.1 1.5 1.3 3.5 3 5.2 1.7 1.7 3.8 2.9 5.3 3 1.1.1 1.9-.4 2.5-1 .5-.5.4-1.2-.2-1.5l-2.2-1.1c-.4-.2-.8-.1-1.1.2l-.8.9a9 9 0 0 1-3.8-3.8l.9-.8c.3-.3.4-.7.2-1.1l-1.4-2.4Z" fill="#19255A"/></svg></a>
+  <a class="whatsapp-float" href="https://wa.me/213660673938" target="_blank" rel="noopener noreferrer" aria-label="Contacter RADICE sur WhatsApp" data-aria-fr="Contacter RADICE sur WhatsApp" data-aria-ar="تواصل مع راديس عبر واتساب"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.2A11.6 11.6 0 0 0 6 21.7L4.5 27l5.5-1.4A11.6 11.6 0 1 0 16 4.2Z"/><path d="M12.1 10.2c-.3-.6-1-.6-1.4-.1-.6.6-1.1 1.4-1 2.5.1 1.5 1.3 3.5 3 5.2 1.7 1.7 3.8 2.9 5.3 3 1.1.1 1.9-.4 2.5-1 .5-.5.4-1.2-.2-1.5l-2.2-1.1c-.4-.2-.8-.1-1.1.2l-.8.9a9 9 0 0 1-3.8-3.8l.9-.8c.3-.3.4-.7.2-1.1l-1.4-2.4Z" fill="#19255A"/></svg></a>
 
   <script>
         // =========================================================================
@@ -2199,6 +2785,9 @@
       card.addEventListener('click', () => {
         const img = card.querySelector('img');
         if (img && lb) {
+          const srcAttr = img.getAttribute('src') || '';
+          const noMirror = srcAttr.includes('/plans/') || srcAttr.includes('renaissance-entree');
+          lb.classList.toggle('is-mirrored', !noMirror);
           lb.style.display = 'flex';
           lb.querySelector('img').src = img.src;
         }
@@ -2459,16 +3048,41 @@
 
         if (backBtn) {
           backBtn.style.display = 'inline-flex';
-          backBtn.textContent = isAr ? '← عودة' : '← Retour';
+          backBtn.textContent = isAr ? '→ عودة' : '← Retour';
         }
 
+        const arValMap = {
+          "BLOC A": "العمارة A",
+          "RDC": "الطابق الأرضي",
+          "DU 1ER AU 5ÈME ÉTAGE": "من الطابق الأول إلى الخامس",
+          "1ER ÉTAGE ATTIQUE": "الطابق الأتيك الأول",
+          "2ÈME ÉTAGE ATTIQUE": "الطابق الأتيك الثاني",
+          "APPARTEMENT F3": "شقة F3",
+          "APPARTEMENT F4": "شقة F4",
+          "APPARTEMENT F5": "شقة F5",
+          "APPARTEMENT F6": "شقة F6",
+          "COUR, SALON, CUISINE, 3 CHAMBRES, 2 S.D.B, WC": "فناء خاص، صالون، مطبخ، 3 غرف، حمّامان، دورة مياه",
+          "SALON, CUISINE, 2 CHAMBRES, S.D.B, HALL, 2 BALCONS": "صالون، مطبخ، غرفتان، حمّام، بهو، شرفتان",
+          "SALON, CUISINE, 3 CHAMBRES, 2 S.D.B, WC, BALCON": "صالون، مطبخ، 3 غرف، حمّامان، دورة مياه، شرفة",
+          "SALON, CUISINE, 3 CHAMBRES, 2 S.D.B, WC, HALL, 2 BALCONS": "صالون، مطبخ، 3 غرف، حمّامان، دورة مياه، بهو، شرفتان",
+          "SALON, CUISINE, 4 CHAMBRES, 2 S.D.B, WC, DRSS, HALL, BALCON": "صالون، مطبخ، 4 غرف، حمّامان، دورة مياه، غرفة ملابس، بهو، شرفة",
+          "TERRASSE, SALON, CUISINE, 5 CHAMBRES, 3 S.D.B, WC, DRSS, RANGEMENT, BALCON": "تراس بانورامي، صالون، مطبخ، 5 غرف، 3 حمّامات، دورة مياه، غرفة ملابس، مخزن، شرفة",
+          "TERRASSE, SALON, CUISINE, 3 CHAMBRES, 2 S.D.B": "تراس بانورامي، صالون، مطبخ، 3 غرف، حمّامان",
+          "TERRASSE, SALON, CUISINE, 4 CHAMBRES, 3 S.D.B, WC, DRSS, RANGEMENT": "تراس بانورامي، صالون، مطبخ، 4 غرف، 3 حمّامات، دورة مياه، غرفة ملابس، مخزن",
+          "SALON, CUISINE, 3 CHAMBRES, 2 S.D.B, BALCON": "صالون، مطبخ، 3 غرف، حمّامان، شرفة"
+        };
+
         invList.classList.remove('is-bloc-view');
-        invList.innerHTML = u.rows.map(r => `
+        invList.innerHTML = u.rows.map(r => {
+          const dispVal = isAr ? (arValMap[r.val] || r.val.replace(/M²/gi, 'م²')) : r.val;
+          const isRtlText = isAr && !!arValMap[r.val];
+          return `
           <div class="majd-inv-row${r.total ? ' is-total' : ''}">
             <span>${isAr ? r.ar : r.fr}</span>
-            <strong>${r.val}</strong>
+            <strong${isRtlText ? ' style="direction:rtl; text-align:left;"' : ''}>${dispVal}</strong>
           </div>
-        `).join('');
+        `;
+        }).join('');
       }
 
       function renderTypeOverview(typeKey) {
@@ -2591,6 +3205,7 @@
         viewer.addEventListener('click', () => {
           const lb = document.querySelector('#lightbox');
           if (lb && mainImg) {
+            lb.classList.remove('is-mirrored');
             lb.style.display = 'flex';
             lb.querySelector('img').src = mainImg.src;
           }
@@ -2609,19 +3224,131 @@
       };
     })();
 
-    // Bilingual Switcher
-    let arabic = false;
-    const langBtn = document.querySelector('#lang');
+  </script>
+  <script>
+(function () {
+  var STORAGE_KEY = 'radice_lang';
+
+  function getSavedLang() {
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === 'ar' || saved === 'fr') return saved;
+    } catch (e) {}
+    return 'fr';
+  }
+
+  function saveLang(lang) {
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch (e) {}
+  }
+
+  function applyLang(lang, persist) {
+    var isAr = (lang === 'ar');
+    if (persist !== false) {
+      saveLang(isAr ? 'ar' : 'fr');
+    }
+
+    document.documentElement.lang = isAr ? 'ar' : 'fr';
+    document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+    if (document.body) {
+      document.body.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+    }
+
+    var titleEl = document.querySelector('title[data-fr]');
+    if (titleEl) {
+      document.title = isAr ? (titleEl.dataset.ar || titleEl.dataset.fr) : titleEl.dataset.fr;
+    }
+
+    var langBtn = document.getElementById('lang');
     if (langBtn) {
-      langBtn.addEventListener('click', () => {
-        arabic = !arabic;
-        document.documentElement.lang = arabic ? 'ar' : 'fr';
-        document.documentElement.dir = arabic ? 'rtl' : 'ltr';
-        langBtn.textContent = arabic ? 'FR' : 'العربية';
-        document.querySelectorAll('[data-fr]').forEach(el => el.textContent = arabic ? el.dataset.ar : el.dataset.fr);
-        if (window.__refreshRenaissancePlans) window.__refreshRenaissancePlans();
+      langBtn.textContent = isAr ? 'FR' : 'AR';
+      langBtn.setAttribute('aria-label', isAr ? 'Passer le site en français' : 'تغيير اللغة إلى العربية');
+    }
+
+    document.querySelectorAll('[data-fr]').forEach(function (el) {
+      if (el.tagName === 'TITLE') return;
+      var nextVal = isAr ? el.dataset.ar : el.dataset.fr;
+      if (typeof nextVal !== 'string') return;
+
+      if (el.tagName === 'OPTION') {
+        el.textContent = nextVal;
+        return;
+      }
+
+      if (el.dataset.html === 'true' || nextVal.indexOf('<br') !== -1 || nextVal.indexOf('<span') !== -1) {
+        el.innerHTML = nextVal;
+      } else {
+        el.textContent = nextVal;
+      }
+    });
+
+    document.querySelectorAll('[data-placeholder-fr]').forEach(function (el) {
+      el.placeholder = isAr ? (el.dataset.placeholderAr || '') : (el.dataset.placeholderFr || '');
+    });
+
+    document.querySelectorAll('[data-title-fr]').forEach(function (el) {
+      el.title = isAr ? (el.dataset.titleAr || '') : (el.dataset.titleFr || '');
+    });
+
+    document.querySelectorAll('[data-aria-fr]').forEach(function (el) {
+      el.setAttribute('aria-label', isAr ? (el.dataset.ariaAr || '') : (el.dataset.ariaFr || ''));
+    });
+
+    document.querySelectorAll('[data-alt-fr]').forEach(function (el) {
+      el.alt = isAr ? (el.dataset.altAr || '') : (el.dataset.altFr || '');
+    });
+
+    if (typeof window.__refreshHeroLang === 'function') {
+      window.__refreshHeroLang(isAr);
+    }
+    if (typeof window.__refreshLibertePlans === 'function') {
+      window.__refreshLibertePlans();
+    }
+    if (typeof window.__refreshRenaissancePlans === 'function') {
+      window.__refreshRenaissancePlans();
+    }
+
+    document.documentElement.classList.remove('i18n-pending');
+  }
+
+  window.getRadiceLang = function () {
+    return document.documentElement.dir === 'rtl' ? 'ar' : 'fr';
+  };
+
+  window.setRadiceLang = function (lang) {
+    applyLang(lang === 'ar' ? 'ar' : 'fr', true);
+  };
+
+  function initLang() {
+    var current = getSavedLang();
+    applyLang(current, false);
+
+    var langBtn = document.getElementById('lang');
+    if (langBtn && !langBtn.dataset.langBound) {
+      langBtn.dataset.langBound = 'true';
+      langBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        var next = (window.getRadiceLang() === 'ar') ? 'fr' : 'ar';
+        applyLang(next, true);
       });
     }
+  }
+
+  // Execute immediately at the end of <body> before first paint (with DOMContentLoaded fallback if ever placed in <head>)
+  if (document.getElementById('lang') || document.body) {
+    initLang();
+  } else {
+    document.addEventListener('DOMContentLoaded', initLang);
+  }
+
+  window.addEventListener('storage', function (e) {
+    if (e.key === STORAGE_KEY && (e.newValue === 'ar' || e.newValue === 'fr')) {
+      applyLang(e.newValue, false);
+    }
+  });
+})();
+
   </script>
 </body>
 </html>

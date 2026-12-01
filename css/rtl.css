@@ -1,0 +1,270 @@
+/* ==========================================================================
+   RADICE — GLOBAL ARABIC (RTL) LAYOUT & IMAGE MIRRORING
+   ========================================================================== */
+
+html[dir="rtl"],
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .bh-lang,
+html[dir="rtl"] .bhero-tab-num,
+html[dir="rtl"] [dir="ltr"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ==========================================================================
+   HEADER, DROPDOWN & DIRECTIONAL ARROWS (RTL)
+   ========================================================================== */
+html[dir="rtl"] .bh-dropdown {
+  left: auto;
+  right: 0;
+  text-align: right;
+}
+
+html[dir="rtl"] .bh-drop-item {
+  transition: background .2s ease, padding-right .2s ease;
+}
+
+html[dir="rtl"] .bh-drop-item:hover,
+html[dir="rtl"] .bh-drop-item:focus-visible {
+  padding-left: 22px;
+  padding-right: 26px;
+}
+
+html[dir="rtl"] .bh-drop-name::after {
+  content: "←";
+  transform: translateX(4px);
+}
+
+html[dir="rtl"] .bh-drop-item:hover .bh-drop-name::after {
+  transform: translateX(0);
+}
+
+html[dir="rtl"] .bh-cta svg,
+html[dir="rtl"] .bhero-link svg {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .bh-cta:hover svg {
+  transform: scaleX(-1) translateX(-3px);
+}
+
+html[dir="rtl"] .bhero-link:hover svg {
+  transform: scaleX(-1) translateX(-4px);
+}
+
+html[dir="rtl"] .bh-sub {
+  padding-left: 0;
+  padding-right: 14px;
+}
+
+/* ==========================================================================
+   IMAGE & MEDIA MIRRORING IN ARABIC VERSION
+   ========================================================================== */
+
+/* 1. Home Hero Video & Poster: keep video un-mirrored (contains RADICE logo), flip gradient + move switcher to left */
+html[dir="rtl"] .bhero-media {
+  transform: none;
+}
+
+html[dir="rtl"] .bhero::after {
+  background:
+    linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.3) 45%, rgba(0,0,0,.15) 100%),
+    linear-gradient(to left, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 60%);
+}
+
+html[dir="rtl"] .bhero-switch {
+  right: auto;
+  left: 40px;
+}
+
+@media (max-width: 1080px) {
+  html[dir="rtl"] .bhero-switch {
+    left: auto;
+    right: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  html[dir="rtl"] .bhero-switch {
+    left: auto;
+    right: 20px;
+  }
+}
+
+/* 2. Subpage Detail Heroes: dedicated forward-logo RTL renders for About & Contact */
+html[dir="rtl"] .detail-hero--about {
+  background-image:
+    linear-gradient(to left, rgba(11, 18, 36, 0.78) 0%, rgba(11, 18, 36, 0.35) 50%, rgba(11, 18, 36, 0.1) 80%),
+    linear-gradient(to top, rgba(11, 18, 36, 0.75) 0%, transparent 50%),
+    url('../assets/images/about-hero-rtl.jpg') !important;
+}
+
+html[dir="rtl"] .detail-hero--contact {
+  background-image:
+    linear-gradient(to left, rgba(11, 18, 36, 0.78) 0%, rgba(11, 18, 36, 0.35) 50%, rgba(11, 18, 36, 0.1) 80%),
+    linear-gradient(to top, rgba(11, 18, 36, 0.75) 0%, transparent 50%),
+    url('../assets/images/contact-hero-rtl.jpg?v=4') !important;
+}
+
+@media (max-width: 768px) {
+  html[dir="rtl"] .detail-hero--about,
+  html[dir="rtl"] .detail-hero--contact {
+    background-position: 30% center !important;
+  }
+}
+
+/* 3. Subpage Detail Heroes without embedded text (Liberté, Renaissance, Carrière): mirror image layer */
+.detail-hero--flip {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+html[dir="rtl"] .detail-hero--flip {
+  background: #0e1526 !important;
+}
+
+html[dir="rtl"] .detail-hero--flip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .detail-hero--liberte::before {
+  background-image: url('../assets/catalogue/hero_page_liberte_-_1.jpg');
+  background-position: center 50%;
+}
+
+html[dir="rtl"] .detail-hero--renaissance::before {
+  background-image: url('../assets/catalogue/renaissance/hero-renaissance.webp');
+  background-position: center center;
+}
+
+html[dir="rtl"] .detail-hero--carriere {
+  background-image:
+    linear-gradient(to left, rgba(11, 18, 36, 0.78) 0%, rgba(11, 18, 36, 0.32) 48%, rgba(11, 18, 36, 0.08) 78%),
+    linear-gradient(to top, rgba(11, 18, 36, 0.72) 0%, transparent 48%),
+    url('../assets/images/carriere-hero-rtl.jpg?v=4') !important;
+  background-position: left center !important;
+}
+
+@media (max-width: 768px) {
+  html[dir="rtl"] .detail-hero--carriere {
+    background-position: 28% center !important;
+  }
+}
+
+html[dir="rtl"] .detail-hero--flip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, rgba(16, 23, 39, 0.88) 0%, rgba(16, 23, 39, 0.38) 70%),
+    linear-gradient(to left, rgba(16, 23, 39, 0.55) 0%, rgba(16, 23, 39, 0) 60%);
+}
+
+/* 4. Home Residence Cards & Gallery Architectural Photos (excluding floor plans & logos) */
+html[dir="rtl"] .home-residence-cards .card img {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .home-residence-cards .card:hover img {
+  transform: scaleX(-1) scale(1.045);
+}
+
+html[dir="rtl"] .card strong {
+  left: auto;
+  right: 28px;
+}
+
+html[dir="rtl"] .card:hover strong {
+  transform: translateX(-6px);
+}
+
+html[dir="rtl"] .card-kicker {
+  left: auto;
+  right: 26px;
+}
+
+html[dir="rtl"] .gallery-card img:not([src*="/plans/"]):not([src*="renaissance-entree"]) {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .gallery-card:hover img:not([src*="/plans/"]):not([src*="renaissance-entree"]) {
+  transform: scaleX(-1) scale(1.05);
+}
+
+html[dir="rtl"] #lightbox.is-mirrored img {
+  transform: scaleX(-1);
+}
+
+/* ==========================================================================
+   SECTIONS, BORDERS, FORMS & FLOOR PLAN VIEWER RTL ADJUSTMENTS
+   ========================================================================== */
+html[dir="rtl"] .signature-stamp {
+  border-left: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 900px) {
+  html[dir="rtl"] .signature-stamp {
+    border-right: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
+
+html[dir="rtl"] .type-col {
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+html[dir="rtl"] .type-col:last-child {
+  border-left: 0;
+}
+
+html[dir="rtl"] .type-col::before {
+  transform-origin: right;
+}
+
+html[dir="rtl"] .majd-row-label {
+  margin-right: 0;
+  margin-left: 6px;
+  min-width: 72px;
+}
+
+html[dir="rtl"] .majd-inv-row strong {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .candidature-email-box {
+  border-left: 0 !important;
+  border-right: 3px solid var(--gold) !important;
+}
+
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] input[type="email"] {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] .whatsapp-float {
+  right: auto;
+  left: 24px;
+}
+
+@media (max-width: 700px) {
+  html[dir="rtl"] .whatsapp-float {
+    right: auto;
+    left: 16px;
+  }
+}
